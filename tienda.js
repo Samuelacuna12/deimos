@@ -262,13 +262,17 @@ function switchVariant(v){
 }
 $$('[data-variant]').forEach(b=>b.onclick=()=>switchVariant(m.variantes.find(v=>v.id===b.dataset.variant)));
 $('[data-inspect]').onclick=async()=>{
-  activate3D();go('mecanismo');
-  const selector=w?'[data-dm-view=atras]':'[data-obj=explode]';
-  for(let i=0;i<130&&!$(selector,model)&&!model.classList.contains('sinwebgl');i++)await new Promise(res=>setTimeout(res,100));
-  if(!$(selector,model))return;
-  await new Promise(res=>setTimeout(res,reduced?70:620));
+  activate3D();
+  model.scrollIntoView({behavior:'instant',block:'start'});
+  const control=()=>w?$('.dm3d-ready [data-dm-view=atras]',model):
+    model.classList.contains('loaded')&&$('[data-obj=explode]',model);
+  for(let i=0;i<130&&!control()&&!model.classList.contains('sinwebgl');i++)await new Promise(res=>setTimeout(res,100));
+  if(!control())return;
+  await new Promise(res=>requestAnimationFrame(()=>requestAnimationFrame(res)));
+  const rect=model.getBoundingClientRect();
+  if(rect.bottom<=0||rect.top>=innerHeight)return;
   if(!w)$('[data-obj=reset]',model)?.click();
-  $(selector,model)?.click()
+  control()?.click()
 };
 const swipe=$('#hero-media');let start;
 swipe.addEventListener('touchstart',e=>{start=e.touches[0]},{passive:true});
