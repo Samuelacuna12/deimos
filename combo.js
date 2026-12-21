@@ -40,6 +40,7 @@
 
   function foto(producto) {
     const img = crear('img', 'foto');
+    img.dataset.tipo = producto.categoria;
     img.alt = ''; // El nombre contiguo identifica cada artículo.
     img.width = img.height = 480;
     img.loading = 'lazy';
@@ -82,32 +83,32 @@
     root.classList.remove('combo-raiz');
     const opciones = Array.from(new Map(lista.filter(p => p.sku !== m.sku).map(p => [p.sku, p])).values());
     if (opciones.length < 2) return;
-    const seleccion = proponer(m, opciones);
+    const recomendadas = proponer(m, opciones);
+    const seleccion = recomendadas.slice(0, 2);
+    let tercera = recomendadas[2];
     const uid = 'combo-' + (++instancia);
     const maximo = Math.min(4, opciones.length + 1);
 
     root.classList.add('combo-raiz');
     const cabecera = crear('div', 'cabecera');
-    const intro = crear('div', 'intro');
-    const titulo = crear('h2', 'titulo', 'Arma tu conjunto');
+    const titulo = crear('h2', 'titulo');
     titulo.id = uid + '-titulo';
     root.setAttribute('aria-labelledby', titulo.id);
-    intro.append(titulo, crear('p', 'bajada', 'Elige dos o tres piezas para acompañar tu selección.'));
-    const anadir = boton('ampliar', 'Añadir una cuarta pieza', () => abrir(3));
+    const anadir = boton('ampliar', 'Añadir una cuarta pieza', () => abrir(seleccion.length));
     anadir.append(icono('sumar'), crear('span', 'enlace', 'Añadir una cuarta pieza'));
-    cabecera.append(intro, anadir);
+
 
     const fila = crear('div', 'fila');
     const pie = crear('div', 'pie');
     const resumen = crear('div', 'resumen');
     resumen.setAttribute('role', 'status');
     resumen.setAttribute('aria-atomic', 'true');
-    const comprar = boton('comprar', 'Agregar el conjunto al bolso', () => {
+    const comprar = boton('comprar', 'Agregar a la bolsa', () => {
       const skus = seleccion.filter(Boolean).map(p => p.sku);
-      if (skus.length >= 3 && skus.length <= 4 && new Set(skus).size === skus.length) agregar(skus);
+      if (skus.length >= 2 && skus.length <= 4 && new Set(skus).size === skus.length) agregar(skus);
     });
-    comprar.append(document.createTextNode('Agregar al bolso'), icono('flecha'));
-    pie.append(resumen, comprar);
+    comprar.append(document.createTextNode('Agregar a la bolsa'), icono('flecha'));
+    pie.append(resumen, comprar, crear('p', 'bajada', 'Personaliza cada pieza en la bolsa.'), anadir);
 
     const dialogo = crear('dialog', 'dialogo');
     const interior = crear('div', 'interior');
@@ -125,7 +126,28 @@
     dialogo.addEventListener('click', evento => {
       if (evento.target === dialogo) dialogo.close();
     });
+    const size=crear('div','size');
+    for(const num of [2,3]){
+      const porcentaje = num === 2 ? 20 : 30;
+      const b=boton('cantidad-btn',num+' piezas con '+porcentaje+' % de descuento',()=>elegir(num));
+      b.textContent=num+' piezas · −'+porcentaje+' %';
+      b.dataset.unidades=num;
+      size.append(b);
+    }
+    size.setAttribute('role','group');
+    size.setAttribute('aria-label','Número de piezas');
+    cabecera.append(titulo, size);
     root.append(cabecera, fila, pie, dialogo);
+    function grupo(num){
+      const unicas=new Map([...seleccion.filter(Boolean),tercera,...recomendadas,...opciones].map(p=>[p.sku,p]));
+      return Array.from(unicas.values()).slice(0,num)
+    }
+    function elegir(num){
+      if (num !== 2 && num !== 3) return;
+      if (seleccion[2]) tercera = seleccion[2];
+      seleccion.splice(0,seleccion.length,...grupo(num));pintar();
+    }
+    root.addEventListener('oferta',e=>elegir(Number(e.detail)));
     function selector(clase, etiqueta, indice) {
       const b = boton(clase, etiqueta, () => abrir(indice));
       b.setAttribute('aria-haspopup', 'dialog');
@@ -154,7 +176,7 @@
     }
 
     function retirar(indice) {
-      if (seleccion.length === 4) seleccion.splice(indice, 1);
+      if (seleccion.length >= 3) seleccion.splice(indice, 1);
       else seleccion[indice] = null;
       pintar(indice);
     }
@@ -162,7 +184,13 @@
     function pintar(foco) {
       const elegidas = seleccion.filter(Boolean);
       const cantidad = elegidas.length;
-      anadir.hidden = cantidad !== 3 || maximo < 4;
+      const nivel = cantidad >= 3 ? 3 : 2;
+      titulo.textContent = nivel === 3 ? 'Compra 3 y ahorra 30 %' : 'Compra 2 y ahorra 20 %';
+      anadir.hidden = cantidad < 2 || cantidad >= maximo;
+      const extra = cantidad === 2 ? 'Elegir una tercera pieza' : 'Añadir una cuarta pieza';
+      anadir.querySelector('.combo-enlace').textContent=extra;
+      anadir.setAttribute('aria-label',extra);
+      for(const b of root.querySelectorAll('[data-unidades]'))b.setAttribute('aria-pressed',+b.dataset.unidades===nivel);
       fila.dataset.columnas = seleccion.length;
       fila.replaceChildren();
       seleccion.forEach((p, indice) => {
@@ -178,7 +206,7 @@
           const acciones = crear('div', 'acciones');
           if (!indice) {
             hueco.append(foto(p));
-            acciones.append(crear('span', 'principal', 'Principal'));
+            acciones.append(crear('span', 'principal', 'Tu elección'));
           } else {
             const cambiar = 'Cambiar ' + p.nombre;
             const imagen = crear('label', 'ver');
@@ -188,7 +216,7 @@
             control = selector('cambiar', cambiar, indice);
             control.id = imagen.htmlFor;
             control.append(crear('span', 'enlace', 'Cambiar'));
-            const quitar = boton('quitar', 'Retirar ' + p.nombre + ' del conjunto', () => retirar(indice));
+            const quitar = boton('quitar', 'Retirar ' + p.nombre, () => retirar(indice));
             quitar.append(icono('quitar'));
             acciones.append(control, quitar);
           }
@@ -197,12 +225,23 @@
         if (control) control.dataset.indice = indice;
         fila.append(espacio);
       });
-      const total = elegidas.reduce((suma, p) => suma + Number(p.precioObjetivoCOP), 0);
-      const indicacion = cantidad < 3
-        ? (cantidad === 2 ? 'Elige una pieza más' : 'Elige dos piezas más')
-        : 'Total de ' + cantidad + ' piezas';
-      resumen.replaceChildren(crear('span', 'cantidad', indicacion), crear('span', 'total', precio(total)));
-      comprar.disabled = cantidad < 3;
+      const {subtotal, descuento, total, porcentaje} = deimosTotal(elegidas);
+      const ahorro = crear('div', 'ahorro');
+      if (descuento) {
+        ahorro.append(crear('s','antes',precio(subtotal)), crear('span','rebaja','Ahorras '+precio(descuento)));
+      } else ahorro.append(crear('span','cantidad','Elige una segunda pieza'));
+      resumen.replaceChildren(crear('span','leyenda',cantidad === 1 ? 'Una pieza' : 'Total por '+cantidad+' piezas'), crear('span','total',precio(total)), ahorro);
+      comprar.disabled = cantidad < 2;
+      comprar.firstChild.textContent = cantidad === 1 ? 'Agregar a la bolsa' : 'Agregar '+cantidad+' piezas a la bolsa';
+      comprar.setAttribute('aria-label', comprar.firstChild.textContent + (descuento ? ' con '+porcentaje+' % de descuento' : ''));
+      for (const b of document.querySelectorAll('[data-tier]')) {
+        const num = Number(b.dataset.tier);
+        const piezas = grupo(num);
+        const sum = deimosTotal(piezas);
+        b.setAttribute('aria-label','Compra '+num+' y ahorra '+sum.porcentaje+' %. '+piezas.map(p=>p.nombre).join(' y ')+'. Total '+precio(sum.total));
+        const text = b.querySelector('small');
+        if (text) text.textContent = precio(sum.total);
+      }
       if (foco) {
         const siguiente = fila.querySelector('[data-indice="' + foco + '"]') || anadir;
         siguiente.focus({preventScroll: true});

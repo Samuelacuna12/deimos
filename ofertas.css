@@ -1,0 +1,102 @@
+#complementos {
+  --extra-gap:clamp(12px,1.3vw,24px);
+  --extra-font:"Helvetica Neue",Helvetica,Arial,sans-serif;
+  font:400 14px/1.4 var(--extra-font);
+  background:#fff;
+  color:#080808;
+  padding:clamp(22px,2.2vw,38px) var(--gutter,4vw) clamp(24px,3vw,52px);
+  border-block:1px solid #ddd;
+}
+#complementos:empty { display:none; }
+#complementos .extra-head { display:flex; align-items:center; gap:22px; margin-bottom:20px; }
+#complementos .extra-head h2 { margin-right:auto; }
+#complementos .extra-tabs { display:flex; align-items:center; gap:clamp(12px,1.7vw,28px); }
+#complementos button {
+  appearance:none;
+  font:600 12px/1.25 var(--extra-font);
+  color:inherit;
+  text-transform:uppercase;
+  letter-spacing:.02em;
+  touch-action:manipulation;
+  background:transparent;
+  padding:0;
+  margin:0;
+  border:0;
+  border-radius:0;
+  cursor:pointer;
+}
+#complementos button:focus-visible, #complementos a:focus-visible { outline:2px solid #080808; outline-offset:-2px; }
+#complementos .extra-tabs button { padding:12px 0 10px; border-bottom:2px solid transparent; color:#595959; white-space:nowrap; }
+#complementos .extra-tabs button[aria-pressed=true] { border-bottom-color:#080808; color:#080808; }
+#complementos .extra-nav { display:flex; gap:2px; }
+#complementos .extra-nav button { width:37px; height:40px; display:grid; place-items:center; }
+#complementos .extra-nav button:disabled { opacity:.25; cursor:default; }
+#complementos svg { width:19px; height:19px; fill:none; stroke:currentColor; stroke-width:1.6; }
+#complementos .extra-list {
+  display:grid;
+  grid-auto-flow:column;
+  grid-auto-columns:calc((100% - 3 * var(--extra-gap)) / 4);
+  gap:var(--extra-gap);
+  scroll-snap-type:x mandatory;
+  overscroll-behavior-inline:contain;
+  overflow-x:auto;
+  scrollbar-width:none;
+}
+#complementos .extra-list::-webkit-scrollbar { display:none; }
+#complementos article {
+  display:flex;
+  min-width:0;
+  flex-direction:column;
+  scroll-snap-align:start;
+  align-items:stretch;
+  position:relative;
+}
+#complementos .extra-link { flex:1; display:flex; flex-direction:column; color:#080808; text-decoration:none; }
+#complementos .extra-photo { height:clamp(138px,min(16vw,22svh),242px); background:#f7f7f7; overflow:hidden; }
+#complementos .extra-photo img { display:block; width:100%; height:100%; object-fit:contain; }
+#complementos article[data-tipo="relojes"] .extra-photo img { mix-blend-mode:multiply; }
+#complementos .extra-info { display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:baseline; gap:4px 8px; padding:13px 0 14px; }
+#complementos .extra-type { grid-column:1/-1; font-size:11px; line-height:1.35; color:#555; }
+#complementos h3 { font:700 15px/1.16 var(--extra-font); letter-spacing:-.015em; text-transform:uppercase; overflow-wrap:anywhere; }
+#complementos .extra-price { font-size:13px; color:#222; white-space:nowrap; }
+#complementos article button {
+  width:100%;
+  border:1px solid #080808;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  gap:9px;
+  min-height:40px;
+}
+#complementos article button svg { width:14px; height:14px; stroke-width:2; }
+#complementos .extra-meta { margin:18px 0 0; color:#555; font:400 12px/1.5 var(--extra-font); }
+@media(max-width:1120px) {
+  #complementos .extra-head { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:8px; margin-bottom:15px; }
+  #complementos .extra-tabs { grid-column:1/-1; grid-row:2; gap:20px; }
+  #complementos .extra-nav { grid-row:1; grid-column:2; }
+  #complementos .extra-info { grid-template-columns:1fr; }
+  #complementos .extra-type { font-size:11px; }
+}
+@media(max-width:760px) {
+  #complementos { padding-top:18px; }
+  #complementos .extra-tabs { gap:14px; justify-content:space-between; overflow-x:auto; scrollbar-width:none; }
+  #complementos .extra-tabs button { font-size:11px; padding-block:10px 8px; }
+  #complementos .extra-nav { gap:0; }
+  #complementos .extra-nav button { width:32px; }
+  #complementos .extra-list { grid-auto-columns:44%; }
+  #complementos .extra-photo { height:clamp(116px,31vw,172px); }
+  #complementos .extra-info { padding:10px 0; }
+  #complementos article button { font-size:11px; }
+  #complementos h3 { font-size:13px; }
+  #complementos .extra-price { font-size:12px; }
+  #complementos .extra-meta { font-size:11px; margin-top:14px; }
+}
+@media(hover:hover) {
+  #complementos article button:hover { color:white; background:#080808; }
+  #complementos .extra-tabs button:hover { border-bottom-color:#aaa; }
+  #complementos .extra-link:hover img { transform:scale(1.04); }
+}
+@media(prefers-reduced-motion:no-preference) {
+  #complementos article button { transition:background-color .16s,color .16s; }
+  #complementos .extra-link img { transition:transform .32s; }
+}

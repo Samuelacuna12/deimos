@@ -1,14 +1,28 @@
 const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict');
 process.chdir(path.join(__dirname,'..'));
-global.window={};
+global.window=global;
 require('../catalogo.js');
 const all=window.catalogo;
+require('../promociones.js');
+assert.equal(correasExtra.length,9);
+
+const prueba=(cantidad,extras=[])=>deimosTotal([{sku:'DM-A01',cantidad},...extras]);
+const base=all.find(p=>p.sku==='DM-A01').precioObjetivoCOP;
+assert.equal(prueba(1).porcentaje,0);
+assert.equal(prueba(2).total,2*base-Math.round(base*0.4));
+assert.equal(prueba(3).total,3*base-Math.round(base*0.9));
+assert.equal(prueba(3,[{sku:'DP-GRANO'}]).total,prueba(3).total+69000);
+assert.equal(prueba(4).porcentaje,30);
+assert.equal(prueba(1,[{sku:'DP-GRANO'}]).porcentaje,0);
+assert.equal(prueba(1,[{sku:all.find(m=>m.categoria==='lentes').sku}]).porcentaje,20);
 assert.equal(new Set(all.map(m=>m.sku)).size,45);
 assert.equal(new Set(all.map(m=>m.url)).size,45);
 assert.deepEqual(['relojes','lentes','bolsos','carteras'].map(c=>all.filter(p=>p.categoria===c).length),[15,10,10,10]);
 const check=f=>assert.ok(fs.existsSync(f)&&fs.statSync(f).isFile(),f);
 function inspect(o){if(!o||typeof o!=='object')return;for(const [k,v] of Object.entries(o))if(k==='src'||k==='src480')check(v);else inspect(v)}
+correasExtra.forEach(item=>inspect(item.imagenes));
 for(let m of all){
+ if(m.categoria==='relojes')for(const suffix of ['','-alfa','-lado'])check('media/enteros/'+m.sku+suffix+'.webp');
  assert.ok(m.precioObjetivoCOP>0);assert.equal(m.variantes.length,m.categoria==='relojes'?6:3);
  inspect(m);
  const page=fs.readFileSync(m.url,'utf8');

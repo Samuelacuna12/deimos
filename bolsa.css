@@ -1,12 +1,10 @@
 html:has(.bolsa-dialogo[open]) { overflow: hidden; }
 dialog.bolsa-dialogo {
-  --bolsa-serif: var(--serif, Cochin, Baskerville, Georgia, serif);
-  --bolsa-sans: var(--sans, "Helvetica Neue", Helvetica, Arial, sans-serif);
-  --bolsa-vino: var(--wine, #681d1a);
-  --bolsa-papel: var(--paper, #faf8f4);
-  --bolsa-tinta: var(--ink, #211d1a);
-  --bolsa-suave: #6a615a;
-  --bolsa-linea: rgb(33 29 26 / 19%);
+  --bolsa-sans: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --bolsa-papel: white;
+  --bolsa-tinta: #050505;
+  --bolsa-suave: #555;
+  --bolsa-linea: #ddd;
   --bolsa-margen: clamp(20px, 5vw, 36px);
   --bolsa-img: clamp(83px, 24vw, 115px);
   --bolsa-gap: clamp(15px, 4vw, 24px);
@@ -54,7 +52,7 @@ dialog.bolsa-dialogo {
   touch-action: manipulation;
 }
 .bolsa-dialogo :is(button,a,select,textarea):focus-visible {
-  outline: 2px solid var(--bolsa-vino);
+  outline: 2px solid var(--bolsa-tinta);
   outline-offset: 2px;
 }
 .bolsa-dialogo .bolsa-icono {
@@ -68,7 +66,8 @@ dialog.bolsa-dialogo {
   pointer-events: none;
 }
 .bolsa-interior { display: flex; flex-direction: column; height: 100%; }
-.bolsa-cabecera, .bolsa-balance, .bolsa-controles, .bolsa-contador, .bolsa-rotulo {
+.bolsa-cabecera, .bolsa-controles, .bolsa-contador, .bolsa-rotulo,
+.bolsa-bruto, .bolsa-descuento, .bolsa-neto, .bolsa-promo {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -81,9 +80,9 @@ dialog.bolsa-dialogo {
 .bolsa-dialogo .bolsa-titulo {
   margin: 0;
   color: inherit;
-  font: 400 clamp(32px, 4.5vw, 42px)/1.1 var(--bolsa-serif);
+  font: 700 clamp(24px, 4.5vw, 31px)/1.1 var(--bolsa-sans);
   letter-spacing: -.03em;
-  text-transform: none;
+  text-transform: uppercase;
 }
 .bolsa-dialogo .bolsa-cerrar {
   flex-direction: row-reverse;
@@ -118,11 +117,11 @@ dialog.bolsa-dialogo {
   width: var(--bolsa-img);
   height: var(--bolsa-img);
   object-fit: contain;
-  background: #eee9e2;
+  background: #f7f7f7;
 }
 .bolsa-datos { display: flex; flex-direction: column; gap: 4px; }
 .bolsa-sku { color: var(--bolsa-suave); font-size: 10px; letter-spacing: .12em; }
-.bolsa-nombre { font: 400 26px/1.1 var(--bolsa-serif); letter-spacing: -.02em; overflow-wrap: anywhere; }
+.bolsa-nombre { font: 700 17px/1.2 var(--bolsa-sans); text-transform: uppercase; letter-spacing: -.02em; overflow-wrap: anywhere; }
 .bolsa-subtotal { padding-top: 21px; white-space: nowrap; font-size: 13px; font-variant-numeric: tabular-nums; }
 .bolsa-opciones, .bolsa-controles { grid-column: 1 / -1; min-width: 0; }
 .bolsa-rotulo {
@@ -162,14 +161,39 @@ dialog.bolsa-dialogo {
   padding: 22px var(--bolsa-margen) max(24px,env(safe-area-inset-bottom));
   border-top: 1px solid var(--bolsa-linea);
 }
-.bolsa-balance { gap: 14px; margin-bottom: 20px; }
+.bolsa-promo {
+  gap: 14px;
+  margin: -22px calc(-1 * var(--bolsa-margen)) 16px;
+  padding: 8px var(--bolsa-margen);
+  background: #f3f3f3;
+  color: var(--bolsa-tinta);
+  font-size: 14px;
+}
+.bolsa-invitacion { text-wrap: balance; }
+.bolsa-dialogo .bolsa-completar {
+  flex: none;
+  min-height: 44px;
+  font-size: 13px;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.bolsa-balance { display: grid; gap: 6px; margin-bottom: 16px; font-size: 13px; }
+.bolsa-bruto, .bolsa-descuento, .bolsa-neto { gap: 12px; }
+.bolsa-bruto-valor, .bolsa-descuento-valor { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.bolsa-descuento { color: var(--bolsa-tinta); font-weight: 500; }
+.bolsa-dialogo .bolsa-exclusion { color: var(--bolsa-suave); font: 400 12px/1.35 var(--bolsa-sans); margin: 0; }
+.bolsa-neto { padding-top: 12px; margin-top: 5px; border-top: 1px solid var(--bolsa-linea); }
 .bolsa-rotulo-total { font-size: 14px; }
-.bolsa-total { white-space: nowrap; font: 400 clamp(21px,5.8vw,28px)/1.15 var(--bolsa-serif); }
+.bolsa-total { white-space: nowrap; font: 700 clamp(18px,4.6vw,22px)/1.15 var(--bolsa-sans); }
 .bolsa-dialogo :is(.bolsa-enviar,.bolsa-volver) {
   width: 100%;
   min-height: 52px;
   padding: 10px 22px;
-  background: var(--bolsa-vino);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: .03em;
+  text-transform: uppercase;
+  background: var(--bolsa-tinta);
   color: var(--bolsa-papel);
 }
 .bolsa-dialogo .bolsa-descargar { width: 100%; min-height: 46px; margin-top: 4px; font-size: 13px; }
@@ -179,17 +203,21 @@ dialog.bolsa-dialogo {
   text-align: center;
   color: var(--bolsa-suave);
 }
-.bolsa-dialogo .bolsa-mensaje { color: var(--bolsa-vino); }
+.bolsa-dialogo .bolsa-mensaje { color: var(--bolsa-tinta); }
 .bolsa-mensaje:empty { display: none; }
 .bolsa-dialogo .bolsa-aviso { margin: 0; padding: 6px var(--bolsa-margen) max(12px,env(safe-area-inset-bottom)); }
 .bolsa-copia { width: 100%; margin-top: 10px; padding: 8px; color: inherit; background: white; border: 1px solid var(--bolsa-linea); border-radius: 0; font: 14px/1.25 var(--bolsa-sans); }
 .bolsa-vacia { display: grid; height: 100%; align-content: center; justify-items: center; gap: 24px; padding-bottom: 8vh; }
-.bolsa-dialogo .bolsa-sin-piezas { margin: 0; font: 400 29px/1.2 var(--bolsa-serif); text-align: center; }
+.bolsa-dialogo .bolsa-sin-piezas { margin: 0; font: 600 24px/1.2 var(--bolsa-sans); text-align: center; }
 .bolsa-dialogo .bolsa-volver { width: auto; padding-inline: 32px; }
 @media (max-width:460px) {
+  .bolsa-pie { padding-block: 16px max(14px,env(safe-area-inset-bottom)); }
+  .bolsa-promo { margin-block: -16px 14px; font-size: 13px; }
+  .bolsa-dialogo .bolsa-completar { font-size: 12px; }
+  .bolsa-balance { margin-bottom: 12px; }
   .bolsa-pieza { grid-template-columns: minmax(0,1fr); row-gap: 3px; }
   .bolsa-subtotal { padding-top: 2px; }
-  .bolsa-nombre { font-size: 24px; }
+  .bolsa-nombre { font-size: 17px; }
   .bolsa-rotulo-total { font-size: 13px; }
   .bolsa-controles { margin-top: 2px; }
 }
@@ -197,21 +225,25 @@ dialog.bolsa-dialogo {
   dialog.bolsa-dialogo { --bolsa-img: 73px; --bolsa-margen: 15px; }
   .bolsa-dialogo :is(.bolsa-menos,.bolsa-mas) { width: 34px; }
   .bolsa-dialogo .bolsa-quitar { font-size: 11px; }
-  .bolsa-balance { gap: 10px; }
+  .bolsa-balance { font-size: 12px; }
+  .bolsa-bruto, .bolsa-descuento, .bolsa-neto, .bolsa-promo { gap: 8px; }
 }
 @media (max-height:600px) {
   .bolsa-interior { overflow-y: auto; overscroll-behavior: contain; }
   .bolsa-cabecera { position: sticky; top: 0; z-index: 1; padding-block: 8px; background: var(--bolsa-papel); }
   .bolsa-lista { flex: 1 0 auto; overflow: visible; }
   .bolsa-pie { padding-block: 16px; }
+  .bolsa-promo { margin-top: -16px; }
 }
 @media (hover:hover) {
-  .bolsa-dialogo :is(.bolsa-enviar,.bolsa-volver):hover { background-color: var(--bolsa-tinta); }
+  .bolsa-dialogo :is(.bolsa-enviar,.bolsa-volver):hover { background-color: #333; }
   .bolsa-dialogo :is(.bolsa-quitar,.bolsa-cerrar,.bolsa-descargar,.bolsa-mas,.bolsa-menos:enabled):hover,
-  .bolsa-dialogo a:hover .bolsa-nombre { color: var(--bolsa-vino); }
+  .bolsa-dialogo a:hover .bolsa-nombre { color: var(--bolsa-tinta); }
 }
 @media (prefers-reduced-motion:no-preference) {
   .bolsa-dialogo[open] { animation: bolsa-entrada .26s cubic-bezier(.23,.65,.3,1); }
   .bolsa-dialogo button { transition: background-color .18s,color .18s; }
   @keyframes bolsa-entrada { from { transform: translateX(45px); opacity: 0; } }
 }
+
+.bolsa-pieza[data-tipo="relojes"] .bolsa-imagen { filter: contrast(1.08) brightness(1.09); }

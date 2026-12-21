@@ -43,13 +43,19 @@
     return nodo;
   }
 
-  const catalogo = () => Array.isArray(window.catalogo) ? window.catalogo : [];
+  const catalogo = () => [
+    ...(Array.isArray(window.catalogo) ? window.catalogo : []),
+    ...(Array.isArray(window.correasExtra) ? window.correasExtra : [])
+  ];
   const buscar = sku => catalogo().find(p => p.sku === sku);
   const variantes = p => Array.isArray(p.variantes) ? p.variantes : [];
   const variante = (p, id) => variantes(p).find(v => v.id === id) || variantes(p)[0];
+  const acabado = (p, v) => v?.nombre && !p.nombre.includes(v.nombre) ? v.nombre : '';
   const unidades = () => lineas.reduce((n, l) => n + l.cantidad, 0);
   const importe = l => Number(buscar(l.sku).precioObjetivoCOP) * l.cantidad;
-  const total = () => lineas.reduce((n, l) => n + importe(l), 0);
+  const importes = () => window.deimosTotal(lineas);
+  const conCorreas = () => lineas.some(l => buscar(l.sku)?.categoria === 'correas');
+  const avisoCorreas = 'Las correas adicionales quedan fuera del descuento.';
   const misma = (a, b) => a.sku === b.sku && a.variante === b.variante;
 
   // Conservar únicamente las referencias. El nombre, la foto y el importe proceden del catálogo actual.
@@ -98,10 +104,15 @@
     const texto = ['DEIMOS · Mi selección', ''];
     for (const linea of lineas) {
       const p = buscar(linea.sku), v = variante(p, linea.variante);
-      texto.push([p.nombre, p.sku, v?.nombre].filter(Boolean).join(' · '),
+      texto.push([p.nombre, p.sku, acabado(p, v)].filter(Boolean).join(' · '),
         linea.cantidad + ' × ' + dinero(p.precioObjetivoCOP) + ' = ' + dinero(importe(linea)), '');
     }
-    texto.push('Total estimado · ' + dinero(total()), '', 'Selección de referencia. Sin pedido ni cobro.');
+    const {subtotal, descuento, total, porcentaje} = importes();
+    texto.push('Subtotal · ' + dinero(subtotal));
+    if (descuento) texto.push('Descuento del ' + porcentaje + ' % · -' + dinero(descuento));
+    texto.push('Total estimado · ' + dinero(total));
+    if (conCorreas()) texto.push(avisoCorreas);
+    texto.push('', 'Selección de referencia. Sin pedido ni cobro.');
     return texto.join('\n');
   }
   function descargar() {
@@ -155,6 +166,19 @@
     cabecera.append(titulo, cerrar);
     const lista = crear('div', 'lista');
     const pie = crear('div', 'pie');
+    const promo = crear('div','promo');
+    const invitar = boton('completar','Ver más piezas', () => {
+      dialogo.close();
+      const seccion = document.getElementById('complementos');
+      if (seccion) {
+        if (!seccion.hasAttribute('tabindex')) seccion.tabIndex = -1;
+        seccion.focus({preventScroll:true});
+        seccion.scrollIntoView({block:'start'});
+      } else {
+        window.location.assign(new URL('relojes/index.html', document.baseURI).href);
+      }
+    }, null, 'Ver más piezas');
+    promo.append(crear('span','invitacion'), invitar);
     const balance = crear('div', 'balance');
     balance.setAttribute('role','status');
     balance.setAttribute('aria-atomic','true');
@@ -167,7 +191,7 @@
     copia.readOnly = true;
     copia.hidden = true;
     copia.setAttribute('aria-label','Resumen de la selección');
-    pie.append(balance, envio, guardarTexto, mensaje, copia,
+    pie.append(promo, balance, envio, guardarTexto, mensaje, copia,
       crear('p','nota','Compartir o descargar tu selección no genera pedidos ni cobros.'));
     const aviso = crear('p','aviso','El navegador solo conserva la selección en esta página.');
     interior.append(cabecera, lista, pie, aviso);
@@ -176,7 +200,7 @@
     dialogo.addEventListener('click', e => {
       if (e.target === dialogo) dialogo.close();
     });
-    return {dialogo, cerrar, lista, pie, balance, enviar:envio, mensaje, copia, aviso};
+    return {dialogo, cerrar, lista, pie, promo, balance, enviar:envio, mensaje, copia, aviso};
   }
 
   function actualizar(indice, control) {
@@ -191,8 +215,13 @@
   function fila(linea, indice) {
     const p = buscar(linea.sku), v = variante(p, linea.variante);
     const articulo = crear('article', 'pieza');
+    articulo.dataset.tipo = p.categoria;
     const enlace = crear(p.url ? 'a' : 'div', 'enlace');
-    if (p.url) enlace.href = p.url + '?variante=' + encodeURIComponent(v.id);
+    if (p.url) {
+      const url = new URL(p.url, document.baseURI);
+      if (v?.id) url.searchParams.set('variante', v.id);
+      enlace.href = url.href;
+    }
     const imagen = crear('img','imagen');
     imagen.src = v?.src480 || v?.src || p.imagenes.frente.src480 || p.imagenes.frente.src;
     imagen.alt = '';
@@ -221,16 +250,17 @@
       }
       rotulo.append(selector, icono('elegir'));
       opciones.append(rotulo);
-    } else if (v?.nombre) opciones.append(crear('span','acabado',v.nombre));
+    } else if (acabado(p, v)) opciones.append(crear('span','acabado',v.nombre));
+    else opciones.hidden = true;
     const controles = crear('div', 'controles');
     const contador = crear('div','contador');
-    const articuloActual = [p.nombre, v?.nombre].filter(Boolean).join(', ');
+    const articuloActual = [p.nombre, acabado(p, v)].filter(Boolean).join(', ');
     const menos = boton('menos', 'Restar una unidad de ' + articuloActual, () => {
       if (linea.cantidad > 1) { linea.cantidad--; actualizar(indice, 'menos'); }
     },'restar');
     menos.disabled = linea.cantidad === 1;
     const mas = boton('mas','Sumar una unidad de ' + articuloActual, () => {
-      if (Number.isSafeInteger(total() + Number(p.precioObjetivoCOP))) {
+      if (Number.isSafeInteger(importes().subtotal + Number(p.precioObjetivoCOP))) {
         linea.cantidad++;
         actualizar(indice, 'mas');
       }
@@ -245,7 +275,7 @@
     return articulo;
   }
   function pintar() {
-    const {lista, pie, balance, aviso, copia, mensaje} = panel;
+    const {lista, pie, promo, balance, aviso, copia, mensaje} = panel;
     const n = unidades();
     mensaje.textContent = '';
     copia.hidden = true;
@@ -259,8 +289,22 @@
       return;
     }
     lista.replaceChildren(...lineas.map(fila));
-    balance.replaceChildren(crear('span','rotulo-total','Total estimado · ' + n + (n === 1 ? ' pieza' : ' piezas')),
-      crear('span','total',dinero(total())));
+    const {subtotal, descuento, total, piezas, porcentaje} = importes();
+    promo.hidden = piezas !== 1 && piezas !== 2;
+    promo.querySelector('.bolsa-invitacion').textContent = piezas === 2
+      ? 'Añade una tercera pieza y ahorra el 30 % en las tres.'
+      : 'Añade otra pieza y ahorra el 20 % en ambas.';
+    const detalle = (clase, titulo, valor) => {
+      const renglon = crear('div', clase);
+      renglon.append(crear('span','rotulo-' + clase, titulo), crear('span',clase + '-valor',valor));
+      return renglon;
+    };
+    balance.replaceChildren(detalle('bruto','Subtotal · ' + n + (n === 1 ? ' pieza' : ' piezas'), dinero(subtotal)));
+    if (descuento) balance.append(detalle('descuento', 'Descuento del ' + porcentaje + ' %', '-' + dinero(descuento)));
+    if (conCorreas()) balance.append(crear('p','exclusion', avisoCorreas));
+    const neto = crear('div','neto');
+    neto.append(crear('span','rotulo-total','Total estimado'), crear('span','total',dinero(total)));
+    balance.append(neto);
   }
 
   window.deimosBolsa = function deimosBolsa(articulos = []) {

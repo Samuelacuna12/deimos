@@ -2,7 +2,13 @@
 
 [Ver la colección interactiva](https://yosoysamuelacuna.com/deimos/)
 
-Esta presentación previa reúne 15 relojes automáticos, 10 pares de lentes, 10 bolsos y 10 carteras. Las 45 fichas disponen de una dirección propia. Cada una incluye variantes, conjuntos de tres o cuatro piezas, vista tridimensional, detalles de construcción y preguntas frecuentes.
+Esta presentación previa reúne 15 relojes automáticos, 10 pares de lentes, 10 bolsos y 10 carteras. Las 45 fichas disponen de una dirección propia. Cada una incluye variantes, opciones de compra de dos o tres piezas, complementos, vista tridimensional, detalles de construcción y preguntas frecuentes.
+
+La portada sigue a Ónix desde la esfera hasta el mecanismo y continúa con el universo ecuestre de la colección. Los movimientos de cámara responden al desplazamiento de la página.
+
+## Promociones de prueba
+
+La bolsa aplica un 20 % a dos piezas y un 30 % desde tres. Admite mezclar categorías y repetir modelos. Las nueve opciones de correa adicional se cobran aparte y quedan fuera del cálculo. Las fichas proponen combinaciones editables. La lógica compartida está en `promociones.js`.
 
 ## Uso
 
@@ -12,8 +18,8 @@ Abre `index.html` en un navegador moderno. Para conservar la bolsa y los favorit
 
 - `fuente/datos.json` contiene los datos de diseño, las opciones y los precios de referencia en pesos colombianos. El SKU identifica cada pieza. El parámetro de URL `variante` conserva la elección al compartir una ficha.
 - `fuente/crear.cjs` genera las páginas y `catalogo.js`. Ejecuta `node fuente/crear.cjs` después de modificar los textos o los precios. Las imágenes se distribuyen ya preparadas.
-- `fuente/relojeria` y `fuente/objetos` contienen el código Three.js del despiece y de los visores. Para compilar todas las páginas y los dos visores, ejecuta `npm ci` y después `npm run build` dentro de `fuente`, con Node 20 o posterior.
-- `node fuente/verificar.cjs` revisa las rutas, los SKU, las variantes y los archivos necesarios.
+- `fuente/relojeria` y `fuente/objetos` contienen el código Three.js del despiece y de los visores. Para compilar todas las páginas, los visores y la secuencia de portada de `fuente/cine`, ejecuta `npm ci` y después `npm run build` dentro de `fuente`, con Node 20 o posterior.
+- `node fuente/verificar.cjs` comprueba las promociones y revisa las rutas, los SKU, las variantes y los archivos necesarios.
 - GitHub Pages sirve la raíz de `main`. El sitio funciona dentro del subdirectorio `/deimos/`.
 
 ## Alcance de esta presentación

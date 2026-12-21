@@ -4,7 +4,7 @@
   "private": true,
   "description": "Colección DEIMOS",
   "scripts": {
-    "build": "node crear.cjs && node relojeria/build.cjs .. && node accesorios.cjs"
+    "build": "node crear.cjs && node relojeria/build.cjs .. && node accesorios.cjs && node cine/build.cjs && node verificar.cjs"
   },
   "dependencies": {
     "three": "0.180.0"

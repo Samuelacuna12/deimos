@@ -363,3 +363,5 @@ body:has(#mecanismo.is-visible) #quickbuy{transform:translateY(110%);visibility:
  .slide-copy h1{font-size:7.8vw}
 }
 
+.cat-offer{padding:13px var(--gutter);text-align:center;background:var(--wine);color:#fff6ed;font-size:13px;letter-spacing:.015em;margin:0 calc(-1 * var(--gutter))}
+@media(max-width:600px){.cat-offer{font-size:12px}.rail-top .label{letter-spacing:.11em;font-size:9px}}
