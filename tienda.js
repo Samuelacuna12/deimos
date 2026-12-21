@@ -7,7 +7,18 @@ const money=p=>'$'+p.toLocaleString('es-CO')+' COP';
 const go=id=>document.getElementById(id)?.scrollIntoView({behavior:scrollStyle});
 const once=(node,fn,margin='280px')=>{if(!node)return;let observer=new IntersectionObserver(entries=>{if(entries[0]?.isIntersecting){observer.disconnect();fn()}},{rootMargin:margin});observer.observe(node)};
 const cache={};
-function script(name){return cache[name]||=(new Promise((resolve,reject)=>{const s=document.createElement('script');s.onload=resolve;s.onerror=()=>{delete cache[name];reject()};s.src=name+'.js?v=5';document.head.append(s)}))}
+function script(name){
+ return cache[name]||=new Promise((resolve,reject)=>{
+  function load(retry){
+   const s=document.createElement('script');
+   s.onload=resolve;
+   s.onerror=()=>{s.remove();if(!retry){setTimeout(()=>load(true),320);return}delete cache[name];reject(new Error('No se pudo cargar '+name))};
+   s.src=name+'.js?v=6'+(retry?'&retry=1':'');
+   document.head.append(s)
+  }
+  load(false)
+ })
+}
 const header=$('#topbar'),fly=$('#drawer'),inner=$('#drawerbody'),sticky=$('#quickbuy');
 const jump=()=>{if(!home)header.classList.add('filled');if(sticky){const show=scrollY>450&&$('#complementos').getBoundingClientRect().bottom<90&&$('footer').getBoundingClientRect().top>innerHeight;sticky.toggleAttribute('inert',!show);sticky.classList.toggle('shown',show)}};
 addEventListener('scroll',jump,{passive:true});jump();
@@ -205,11 +216,11 @@ model.addEventListener('keydown',stopFilm);
 new IntersectionObserver(([e])=>{if(!e.isIntersecting)stopFilm()}).observe(model);
 async function play(justBack){
   stopFilm();go('mecanismo');
-  const selector=w?'[data-dm-view=frente]':'[data-obj=spin]';
-  for(let i=0;i<65&&!$(selector,model);i++)await new Promise(res=>setTimeout(res,100));
+  const selector=w?'.dm3d-ready [data-dm-view=frente]':'#mecanismo.loaded [data-obj=spin]';
+  for(let i=0;i<130&&!$(selector,model)&&!model.classList.contains('sinwebgl');i++)await new Promise(res=>setTimeout(res,100));
   if(!$(selector,model))return;
   await new Promise(res=>setTimeout(res,reduced?70:620));
-  if(justBack){$(w?'[data-dm-view=atras]':'[data-obj=explode]',model)?.click();return}
+  if(justBack){if(!w)$('[data-obj=reset]',model)?.click();$(w?'[data-dm-view=atras]':'[data-obj=explode]',model)?.click();return}
   if(!w){$('[data-obj=reset]',model)?.click();$('[data-obj=spin]',model)?.click();return}
   at=0;
   const seq=['frente','despiece','motor','atras','correa'];

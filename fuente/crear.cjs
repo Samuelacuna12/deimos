@@ -183,8 +183,8 @@ function page(url,title,desc,body,c='',sku='',line=lineFor(get(sku))){
  fs.writeFileSync(url,`<!DOCTYPE html>
 <html lang="es-CO"><head><meta charset="utf-8"><base href="${base}"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>${title}</title><meta property="og:title" content="${title}"><meta property="og:type" content="website"><meta property="og:image" content="https://yosoysamuelacuna.com/deimos/${sku?get(sku).imagenes.frente.src:line?line.photo:c?'media/escenas/'+features[c]+'.jpg':'media/escenas/onix.jpg'}"><meta name="description" content="${desc.replaceAll('"','&quot;')}"><meta name="theme-color" content="#080808"><link rel="icon" href="identidad/simbolo-dos-caballos.svg" type="image/svg+xml">
-${styles.map(name=>'<link rel="stylesheet" href="'+name+'.css?v=5">').join('\n')}
-${scripts.map(name=>'<script defer src="'+name+'.js?v=5"></script>').join('\n')}</head>
+${styles.map(name=>'<link rel="stylesheet" href="'+name+'.css?v=6">').join('\n')}
+${scripts.map(name=>'<script defer src="'+name+'.js?v=6"></script>').join('\n')}</head>
 <body class="${sku?'product':c?'category':'home'}" data-sku="${sku}" data-serie="${line?.id||''}">${header(line?.id||c)}<main>${body}</main>${footer}</body></html>`)
 }
 page('index.html','DEIMOS · El umbral del mañana','Relojes automáticos, lentes de sol y marroquinería para hombre. Descubre la colección DEIMOS en Colombia.',home);

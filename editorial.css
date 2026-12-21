@@ -204,3 +204,10 @@ body.home #topbar.cinema-nav.amber-film{color:#111;--text:#111;--glass:rgba(255,
  .review-tag{margin:4px 0 14px}
  .review-copy blockquote{margin:12px 0 17px}
 }
+
+
+#mecanismo.objects:not(.loaded) :is(.tools,.draghelp){visibility:hidden}
+#mecanismo[data-model]:empty{background:#101010;min-height:90svh;display:grid;place-items:center}
+#mecanismo[data-model]:empty::before,#mecanismo.objects:not(.loaded):not(.sinwebgl) .modelpad::after{content:"Cargando vista 3D…";font-size:14px;letter-spacing:.01em}
+#mecanismo[data-model]:empty::before{color:white}
+#mecanismo.objects:not(.loaded):not(.sinwebgl) .modelpad::after{position:absolute;bottom:8%;left:0;width:100%;color:#222;text-align:center}
