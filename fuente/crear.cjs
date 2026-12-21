@@ -29,37 +29,61 @@ const arrow=icon('arrow');
 const action=(attr,label,k)=>`<button class="iconbtn" ${attr} aria-label="${label}" title="${label}">${icon(k)}</button>`;
 const catLink=(c)=>c+'/index.html',img=(file,alt='',cls='',lazy=true)=>`<img class="${cls}" ${lazy?'loading="lazy"':'fetchpriority="high"'} src="media/escenas/${file}.jpg" alt="${alt}">`;
 const brand=`<a class="brand" href="index.html"><img src="identidad/DEIMOS-Cochin.svg" alt="DEIMOS"></a>`;
-const navlinks=c=>Object.keys(categories).map(k=>`<a href="${catLink(k)}" ${k===c?'aria-current="page"':''}>${k==='lentes'?'Lentes':categories[k]}</a>`).join('');
+const lines=[
+ {id:'luxury',name:'Luxury',photo:'media/escenas/onix.jpg',lead:'DM-C13'},
+ {id:'esenciales',name:'Esenciales',photo:'media/relojes/DM-A01-frente.webp',lead:'DM-A01'}
+];
+for(const line of lines){
+ line.path=catLink('relojes/'+line.id);
+ line.items=watches.filter(m=>m.linea===line.name).sort((a,b)=>(b.sku===line.lead)-(a.sku===line.lead));
+ line.min=cop(Math.min(...line.items.map(m=>m.precioObjetivoCOP)));
+}
+const lineFor=m=>lines.find(l=>l.name===m?.linea);
+const navlinks=c=>[...lines.map(l=>[l.id,l.path,'Relojes '+l.name]),['lentes',catLink('lentes'),'Lentes'],['bolsos',catLink('bolsos'),'Bolsos'],['carteras',catLink('carteras'),'Carteras']].map(([id,path,text])=>`<a href="${path}" ${id===c?'aria-current="page"':''}>${text}</a>`).join('');
 const buttons=`<div class="actions">${action('data-find','Buscar','search')}${action('data-saved','Favoritos','heart')}<button class="iconbtn" data-bolsa aria-label="Mi bolsa">${icon('bag')}<span data-count></span></button></div>`;
 const barra=`<div class="sale-nav"><span>COLOMBIA &nbsp; / &nbsp; COP</span><span>Compra 2 y ahorra 20 % &nbsp; · &nbsp; Compra 3 y ahorra 30 %</span><a href="index.html#casa">La casa DEIMOS</a></div>`;
-const header=c=>`${c?barra:''}<header id="topbar">${action('id="navbtn"','Abrir menú','menu')}${brand}<nav>${navlinks(c)}<a href="index.html#universo">Universo</a></nav><div class="right">${!c?'<a href="'+get('DM-C13').url+'" class="headcta">Ver Ónix '+arrow+'</a>':''}${buttons}</div></header>`;
-
+const menuButton=action('id="navbtn"','Abrir menú','menu');
+const header=c=>c?`${barra}<header id="topbar">${menuButton}${brand}<nav>${navlinks(c)}<a href="index.html#universo">Universo</a></nav><div class="right">${buttons}</div></header>`:`<header id="topbar" class="cinema-nav">
+ <a class="marque" href="index.html" aria-label="DEIMOS, inicio"><img src="identidad/simbolo-dos-caballos.svg" alt=""></a>
+ <div class="glass-nav">${brand}
+ <div class="chapters" role="navigation" aria-label="Recorrido">
+  <button data-shot=".50"><i>1.0</i>Calibre</button><button data-shot=".81"><i>2.0</i>Caja</button>
+  <a href="${lines[0].path}"><i>3.0</i>Luxury</a><a href="${lines[1].path}"><i>4.0</i>Esenciales</a><a href="index.html#universo"><i>5.0</i>Universo</a>
+ </div><a class="headcta" href="${get('DM-C13').url}">${icon('plus')} Ver Ónix</a></div>${menuButton}
+ <nav hidden>${navlinks()}<a href="index.html#universo">Universo</a></nav><div hidden>${buttons}</div>
+ </header>`;
 const footer=`<footer><div class="foot-row">${brand}<nav>${navlinks()}<a href="index.html#casa">La casa</a></nav>${action('data-top','Volver arriba','up')}</div><div class="foot-note"><span>© DEIMOS &nbsp; · &nbsp; Colombia &nbsp; / &nbsp; COP</span><button data-credits>Créditos</button><span>Vista previa de colección. Precios y especificaciones sujetos a validación.</span></div></footer>
 <dialog id="drawer" aria-labelledby="drawer-title"><div class="drawerhead"><h2 id="drawer-title">Colecciones</h2>${action('data-close','Cerrar','x')}</div><div id="drawerbody"></div></dialog>
 <dialog id="zoom" aria-label="Vista ampliada">${action('data-close','Cerrar','x')}<img alt=""></dialog>`;
 const heart=m=>action('data-heart="'+m.sku+'" aria-pressed="false"','Guardar '+m.nombre,'heart');
 const full=m=>'media/enteros/'+m.sku+'.webp',side=m=>'media/enteros/'+m.sku+'-lado.webp';
-const card=m=>`<article class="item" data-price="${m.precioObjetivoCOP}" data-line="${m.linea||m.tipo}" data-ref="${m.sku}">${heart(m)}<a href="${m.url}"><div class="item-img ${m.categoria}"><img loading="lazy" src="${m.categoria==='relojes'?full(m):m.imagenes.frente.src480}" alt="${m.imagenes.frente.alt}"><img loading="lazy" src="${m.imagenes.frente.src480===m.variantes[0].src480&&m.categoria==='relojes'?m.imagenes.frente.src480:m.imagenes.reverso.src480}" alt=""></div><div class="item-caption"><h3>${m.nombre}</h3><span>${m.tipo}</span><span class="price">${cop(m.precioObjetivoCOP)}</span></div></a></article>`;
-const rail=`<section class="rail" id="coleccion"><div class="rail-top"><div><p class="label">Relojería automática</p><h2>La colección</h2></div><div class="shift">${action('data-move="-1"','Anteriores','back')}${action('data-move="1"','Siguientes','arrow')}</div></div><div class="rail-track">${['DM-C13','DM-A01','DM-B12','DM-A11','DM-D15','DM-A14','DM-B04','DM-C08'].map(k=>card(get(k))).join('')}</div><a class="link" href="relojes/index.html">Ver los 15 relojes ${arrow}</a></section>`;
+const card=(m)=>`<article class="item" data-price="${m.precioObjetivoCOP}" data-line="${m.linea||m.tipo}" data-ref="${m.sku}">${heart(m)}<a href="${m.url}"><div class="item-img ${m.categoria}"><img loading="lazy" src="${m.categoria==='relojes'?(m.linea==='Luxury'?'media/enteros/'+m.sku+'-alfa.webp':full(m)):m.imagenes.frente.src480}" alt="${m.imagenes.frente.alt}"><img loading="lazy" src="${m.imagenes.frente.src480===m.variantes[0].src480&&m.categoria==='relojes'?m.imagenes.frente.src480:m.imagenes.reverso.src480}" alt=""></div><div class="item-caption"><h3>${m.nombre}</h3><span>${m.tipo}</span><span class="price">${cop(m.precioObjetivoCOP)}</span></div></a></article>`;
+const rail=`<div id="coleccion">${lines.map(l=>`<section class="rail serie-${l.id}" id="${l.id}" aria-labelledby="titulo-${l.id}">
+ <div class="rail-top"><div><p class="label">Relojes automáticos &nbsp; / &nbsp; ${l.items.length} modelos</p><h2 id="titulo-${l.id}"><a href="${l.path}">${l.name}</a></h2></div><div class="shift">${action('data-move="-1"','Anteriores de '+l.name,'back')}${action('data-move="1"','Siguientes de '+l.name,'arrow')}</div></div>
+ <div class="rail-track">${l.items.map(card).join('')}</div><a class="link" href="${l.path}">Ver relojes ${l.name} ${arrow}</a>
+ </section>`).join('')}</div>`;
 const openHero=`<section id="cine" aria-label="El movimiento de Ónix">
  <section class="portada">
-   <div class="macro-crop">${img('onix','Ónix, esfera de laca negra y agujas en oro rosa','hero-dial',false)}<div class="glint"></div></div>
+   <div class="macro-crop"><img class="hero-dial" fetchpriority="high" src="media/onix-abertura.webp" alt="Ónix, caja pulida y esfera de laca negra"><div class="glint"></div></div>
    <div class="hero-center"><h1>DM-C13</h1><button data-cine aria-label="Recorrer el reloj">${icon('down')}</button></div>
-   <div class="hero-info"><p>Ónix</p><span>Automático &nbsp; / &nbsp; 38 mm</span></div>
-   <div class="hero-meta"><button data-cine>Desliza para explorar ${icon('down')}</button><a href="${get('DM-C13').url}">Ver el reloj ${arrow}</a></div>
+   <div class="hero-info"><p>Ónix. Bajo la esfera de laca negra,<br>el pulso del calibre 9039.</p></div>
+   <div class="hero-meta"><button data-cine>Explorar ${icon('down')}</button><a href="${lines[0].path}">Colección Luxury</a><span>Ø 38 mm</span></div>
  </section><div class="cine-scene"></div>
 </section>`;
 const story=`<section class="story-new" id="casa"><div class="horizon">${img('polo','Jugador de polo en las montañas','landscape')}<img class="planet" loading="lazy" src="media/horizonte.png" alt=""><div class="night"></div></div><div class="story-label"><img loading="lazy" src="identidad/simbolo-dos-caballos.svg" alt="Carro de Ares"><h2>El umbral<br><em>del mañana</em></h2><a href="index.html#universo" class="ghost">Ir al universo ${arrow}</a></div></section>
 <section class="origen"><p class="label">La casa &nbsp; / &nbsp; Colombia</p><div><h2>Una vuelta en treinta horas.</h2><p>Ese es el tiempo que tarda Deimos en recorrer su órbita alrededor de Marte. En la mitología griega, Deimos encarnaba el temor y acompañaba a Ares al campo de batalla.</p><p>Elegimos el instante siguiente. El jinete ajusta las riendas y los caballos dan el primer paso. Esa escena queda grabada en el fondo del reloj. En la esfera, el segundero emprende otra vuelta.</p></div></section>`;
 const club=`<section class="club"><div class="club-sticky">${[['lentes','tenis','Lentes de sol','Arcilla'],['bolsos','golf','Bolsos','Campo'],['carteras','carteras','Carteras','Viaje']].map(([c,f,name,sub],i)=>`<a class="club-slide" href="${catLink(c)}">${img(f,name)}<span class="club-txt"><span class="label">0${i+1} &nbsp; / &nbsp; ${sub}</span><span class="club-title">${name}</span><span class="link">Ver colección ${arrow}</span></span></a>`).join('')}</div></section>`;
 const home=openHero+rail+story+'<section id="universo" aria-label="Universo Deimos"></section>'+club+`<section class="edition"><div class="reveal"><p class="label">La presentación</p><h2>El estuche</h2><p>Un cajón marfil para Esenciales. Una caja granate de interior claro para Luxury. En la tapa de ambos, los dos caballos de Deimos.</p><div class="switch"><button data-case="esenciales" aria-pressed="true">Esenciales</button><button data-case="luxury" aria-pressed="false">Luxury</button></div></div>${img('esenciales','Estuche Deimos Esenciales','casepic')}</section>`;
-function collection(k){
- let list=all.filter(m=>m.categoria===k);
- if(k==='relojes')list=[get('DM-C13'),get('DM-A01'),get('DM-D15'),...list.filter(m=>!['DM-C13','DM-A01','DM-D15'].includes(m.sku))];
- return `<section class="collection"><div class="cat-name"><h1>${categories[k]}</h1><span>${k==='relojes'?'Automáticos':k==='lentes'?'Monturas y cuero':'Marroquinería'} &nbsp; / &nbsp; ${list.length} modelos</span></div>
- <div class="filters"><div>${k==='relojes'?['Todos','Esenciales','Luxury'].map((n,i)=>`<button data-linea="${i?n:''}" aria-pressed="${!i}">${n}</button>`).join(''):`<select id="typefilter" aria-label="Tipo de pieza"><option value="">Todos los estilos</option>${list.map(m=>`<option>${m.tipo}</option>`).join('')}</select>`}</div><div><span id="quantity">${list.length} piezas</span><select id="sort" aria-label="Ordenar por"><option value="">Ordenar por</option><option value="asc">Menor precio</option><option value="desc">Mayor precio</option><option value="az">Nombre A–Z</option></select></div></div>
+const intro=l=>`<div class="line-image"><img fetchpriority="high" src="${l.photo}" alt=""></div><div class="line-caption"><p class="label">Relojes automáticos &nbsp; / &nbsp; ${l.items.length} modelos</p><span class="line-title">${l.name}</span><p>Desde ${l.min}</p></div>`;
+function collection(k,line){
+ if(k==='relojes'&&!line)return `<section class="line-choice" aria-label="Colecciones de relojes"><h1 class="visually-hidden">Relojes DEIMOS</h1>${lines.map(l=>`<a class="line-cover cover-${l.id}" href="${l.path}">${intro(l)}<span class="link">Ver relojes ${l.name} ${arrow}</span></a>`).join('')}</section>`;
+ const list=line?line.items:all.filter(m=>m.categoria===k);
+ 
+ const heading=line?`<div class="line-cover cover-${line.id}">${intro(line).replace('<span class="line-title">','<h1 class="line-title">').replace('</span>','</h1>')}</div>`:`<div class="cat-name"><h1>${categories[k]}</h1><span>${k==='lentes'?'Monturas y cuero':'Marroquinería'} &nbsp; / &nbsp; ${list.length} modelos</span></div>`;
+ return `<section class="collection${line?' serie-'+line.id:''}">${heading}
+ <div class="filters"><div>${line?`<span class="line-list-title">Relojes ${line.name}</span>`:`<select id="typefilter" aria-label="Tipo de pieza"><option value="">Todos los estilos</option>${list.map(m=>`<option>${m.tipo}</option>`).join('')}</select>`}</div><div><span id="quantity">${list.length} piezas</span><select id="sort" aria-label="Ordenar por"><option value="">Ordenar por</option><option value="asc">Menor precio</option><option value="desc">Mayor precio</option><option value="az">Nombre A–Z</option></select></div></div>
  <div id="grid">${list.map(card).join('')}</div></section>
- <a href="index.html#universo" class="category-finale">${img(features[k])}<span>Ir al universo ${arrow}</span></a>`;
+ <a href="index.html#universo" class="category-finale">${img(line?line.id:features[k])}<span>Ir al universo ${arrow}</span></a>`;
 }
 
 const rows=arr=>`<dl>${arr.filter(r=>r[1]).map(([k,v])=>`<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>`;
@@ -96,7 +120,7 @@ function product(m){
  const cover=w?m.empaque:cat;
  const views=[w?full(m):m.imagenes.frente.src,m.imagenes.reverso.src,w?m.imagenes.frente.src:'media/escenas/'+cover+'.jpg',w?side(m):'media/escenas/'+(gl?'tenis':cat==='bolsos'?'golf':'entrega-carteras')+'.jpg'];
  const activity=w?'polo':gl?'tenis':cat==='bolsos'?'golf':'carteras';
- return `<div class="subnav"><a href="${catLink(cat)}">${categories[cat]}</a><span>/</span><button data-jump="ficha">${m.nombre}</button><button data-jump="tecnica">Detalles</button><button data-jump="mecanismo">Vista 3D</button></div>
+ return `<div class="subnav"><a href="${w?lineFor(m).path:catLink(cat)}">${w?m.linea:categories[cat]}</a><span>/</span><button data-jump="ficha">${m.nombre}</button><button data-jump="tecnica">Detalles</button><button data-jump="mecanismo">Vista 3D</button></div>
  <section id="ficha" class="product-intro">
   <div class="gallery ${w?'relojes':''}">
    <div class="pov">${views.map((src,i)=>`<button data-view="${i}" data-source="${src}" aria-label="${['Frente','Reverso',w?'Detalle de esfera':'Presentación',w?'Perfil':'En uso'][i]}" aria-pressed="${!i}"><img alt="" src="${w&&i===2?m.imagenes.frente.src480:w&&i===1?m.imagenes.reverso.src480:src}"></button>`).join('')}</div>
@@ -105,16 +129,16 @@ function product(m){
   </div>
   <div class="buy"><div class="ref"><span>${w?m.linea:m.sku}</span>${w?m.sku:m.tipo}</div><div class="buytitle"><h1>${m.nombre}${w?'<br><span>Automático</span>':''}</h1></div>
    <div class="price-line"><strong class="buyprice">${cop(m.precioObjetivoCOP)}</strong><span>${w?c.anchoMm+' mm':m.medidas}</span></div>
-   <div class="swatches" role="group" aria-label="${w?'Elegir correa':'Elegir color'}">${m.variantes.map((v,i)=>`<button data-variant="${v.id}" title="${v.nombre}" aria-label="${v.nombre}" aria-pressed="${!i}"><img src="${w?'media/correas/'+v.id+'.webp':v.src480}" alt=""></button>`).join('')}</div>
+   <div class="swatches" role="group" aria-label="${w?'Elegir correa':'Elegir color'}">${m.variantes.map((v,i)=>`<button data-variant="${v.id}" title="${v.nombre}" aria-label="${v.nombre}" aria-pressed="${!i}"><img src="${w?(i?'media/opciones/'+m.sku+'-'+v.id+'.webp':full(m)):v.src480}" alt=""></button>`).join('')}</div>
    <div class="variant-info">${w?'Correa':'Color'} &nbsp; / &nbsp; <strong id="selected-name">${m.variantes[0].nombre}</strong></div>
    <div class="buyline"><button class="solid" data-add>${icon('bag')} Agregar a la bolsa</button>${heart(m)}</div>
-   <div class="offers"><div class="pair">${[2,3].map(n=>`<button data-tier="${n}"><span>Compra ${n} y ahorra <b>${n*10} %</b></span><small></small>${arrow}</button>`).join('')}</div></div>
-   <button class="moreitems" data-jump="complementos"><span>${w?'Agregar correas, lentes y más':'Ver otros accesorios'}</span>${icon('plus')}</button>
+   <div class="offers"><div class="pair">${[2,3].map(n=>`<button data-tier="${n}"><span>Compra ${n} y ahorra <b>${n*10} %</b></span><small hidden></small>${arrow}</button>`).join('')}</div></div>
+   <button class="moreitems" data-jump="complementos">${icon('plus')}<span>${w?'Agregar correas, carteras o lentes':'Ver otros accesorios'}</span></button>
    <p class="fine">Preestreno · Precio de referencia</p>
   </div>
  </section>
- <section id="conjunto"></section><section id="complementos"></section>
- <section class="theatre">${img(activity,'Campaña DEIMOS · '+categories[cat])}<button data-play><span>▷</span> Ver en movimiento</button></section>
+ <div class="purchase-extras"><section id="conjunto"></section><section id="complementos"></section></div>
+ <section class="theatre">${img(m.sku==='DM-A01'?'entrega-esenciales':activity,'Campaña DEIMOS · '+categories[cat])}<button data-play><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path fill="currentColor" d="M3 1l7 5-7 5z"/></svg> Ver en movimiento</button></section>
  <section class="technical" id="tecnica"><div class="macro-area"><img src="${w?side(m):m.imagenes.reverso.src}" loading="lazy" alt="${w?'Perfil de la caja de ':'Construcción de '}${m.nombre}"></div>
  <div class="tech-copy"><div class="label">${m.sku} &nbsp; / &nbsp; Detalles</div><h2>${w?m.nombre+'<br>'+c.anchoMm+' mm':m.tipo}</h2><p>${m.descripcion}</p>
  ${faq(basics.map(t=>[t.titulo,t.texto]))}
@@ -130,20 +154,21 @@ function product(m){
  <div id="quickbuy" inert><span>${m.nombre} <small>${cop(m.precioObjetivoCOP)}</small></span><button class="solid" data-add>Agregar a la bolsa ${icon('bag')}</button></div>`;
 }
 
-function page(url,title,desc,body,c='',sku=''){
+function page(url,title,desc,body,c='',sku='',line=lineFor(get(sku))){
  const base='../'.repeat(url.split('/').length-1)||'./', watch=c==='relojes'||!c;
  fs.mkdirSync(path.dirname(url),{recursive:true});
- const styles=['estilo',...(!c?['orbitas','cine']:[]), 'bolsa',...(sku?['resenas','combo','ofertas']:[]),...(watch&&sku?['mecanismo']:[]),'deimos'];
+ const styles=['estilo',...(!c?['orbitas','cine']:[]), 'bolsa',...(sku?['resenas','combo','ofertas']:[]),...(watch&&sku?['mecanismo']:[]),'deimos','editorial'];
  const scripts=['catalogo','promociones',...(!c?['orbitas']:[]),'bolsa',...(sku?['resenas','combo']:[]),'tienda'];
  fs.writeFileSync(url,`<!DOCTYPE html>
 <html lang="es-CO"><head><meta charset="utf-8"><base href="${base}"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>${title}</title><meta property="og:title" content="${title}"><meta property="og:type" content="website"><meta property="og:image" content="https://yosoysamuelacuna.com/deimos/${sku?get(sku).imagenes.frente.src:c?'media/escenas/'+features[c]+'.jpg':'media/escenas/onix.jpg'}"><meta name="description" content="${desc.replaceAll('"','&quot;')}"><meta name="theme-color" content="#080808"><link rel="icon" href="identidad/simbolo-dos-caballos.svg" type="image/svg+xml">
-${styles.map(name=>'<link rel="stylesheet" href="'+name+'.css?v=2">').join('\n')}
-${scripts.map(name=>'<script defer src="'+name+'.js?v=2"></script>').join('\n')}</head>
-<body class="${sku?'product':c?'category':'home'}" data-sku="${sku}">${header(c)}<main>${body}</main>${footer}</body></html>`)
+<title>${title}</title><meta property="og:title" content="${title}"><meta property="og:type" content="website"><meta property="og:image" content="https://yosoysamuelacuna.com/deimos/${sku?get(sku).imagenes.frente.src:line?line.photo:c?'media/escenas/'+features[c]+'.jpg':'media/escenas/onix.jpg'}"><meta name="description" content="${desc.replaceAll('"','&quot;')}"><meta name="theme-color" content="#080808"><link rel="icon" href="identidad/simbolo-dos-caballos.svg" type="image/svg+xml">
+${styles.map(name=>'<link rel="stylesheet" href="'+name+'.css?v=4">').join('\n')}
+${scripts.map(name=>'<script defer src="'+name+'.js?v=4"></script>').join('\n')}</head>
+<body class="${sku?'product':c?'category':'home'}" data-sku="${sku}" data-serie="${line?.id||''}">${header(line?.id||c)}<main>${body}</main>${footer}</body></html>`)
 }
 page('index.html','DEIMOS · El umbral del mañana','Relojes automáticos, lentes de sol y marroquinería para hombre. Descubre la colección DEIMOS en Colombia.',home);
 for(const [k,v] of Object.entries(categories))page(catLink(k),v+' para hombre · DEIMOS','Explora la colección de '+v.toLowerCase()+' de DEIMOS. Personaliza tu selección en tres dimensiones.',collection(k),k);
-for(const m of all)page(m.url,m.nombre+' · '+categories[m.categoria]+' · DEIMOS',m.descripcion,product(m),m.categoria,m.sku);
-console.log('Generadas '+all.length+' páginas de producto, cuatro colecciones y la portada.');
+for(const l of lines)page(l.path,'Relojes '+l.name+' · DEIMOS',l.items.length+' relojes automáticos de la colección '+l.name+' desde '+l.min+'. Elige el modelo y personaliza tu correa.',collection('relojes',l),'relojes','',l);
+for(const m of all)page(m.url,m.nombre+' · '+(m.linea?'Relojes '+m.linea:categories[m.categoria])+' · DEIMOS',m.descripcion,product(m),m.categoria,m.sku);
+console.log('Generadas '+all.length+' páginas de producto, cuatro categorías, dos colecciones de relojes y la portada.');
 

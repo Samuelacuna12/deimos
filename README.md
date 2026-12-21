@@ -4,7 +4,7 @@
 
 Esta presentación previa reúne 15 relojes automáticos, 10 pares de lentes, 10 bolsos y 10 carteras. Las 45 fichas disponen de una dirección propia. Cada una incluye variantes, opciones de compra de dos o tres piezas, complementos, vista tridimensional, detalles de construcción y preguntas frecuentes.
 
-La portada sigue a Ónix desde la esfera hasta el mecanismo y continúa con el universo ecuestre de la colección. Los movimientos de cámara responden al desplazamiento de la página.
+[Luxury](https://yosoysamuelacuna.com/deimos/relojes/luxury/) agrupa los cinco modelos de gama alta. [Esenciales](https://yosoysamuelacuna.com/deimos/relojes/esenciales/) reúne los otros diez. El menú, la portada, el buscador y las sugerencias distinguen las dos colecciones. Las direcciones individuales se conservan.\n\nLa portada sigue a Ónix desde la esfera hasta el mecanismo y continúa con el universo ecuestre de la colección. Los movimientos de cámara responden al desplazamiento de la página.
 
 ## Promociones de prueba
 

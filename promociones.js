@@ -27,23 +27,37 @@ window.deimosTotal=(items)=>{
 window.deimosComplementos=(m,actual)=>{
  const root=document.getElementById('complementos');
  if(!root)return;
- const labels={seleccion:'Para ti',correas:'Correas',carteras:'Carteras',lentes:'Lentes',bolsos:'Bolsos',relojes:'Relojes'};
+ const lineas={luxury:'Luxury',esenciales:'Esenciales'};
+ const labels={seleccion:'Para ti',correas:'Correas',carteras:'Carteras',lentes:'Lentes',bolsos:'Bolsos'};
+ if(m.categoria!=='relojes'){
+  for(const [k,linea] of Object.entries(lineas))labels[k]='Relojes '+linea;
+ }
  const tabs=Object.keys(labels).filter(cat=>cat!==m.categoria);
  const money=p=>'$'+p.toLocaleString('es-CO')+' COP';
  let group='seleccion';
  root.setAttribute('aria-labelledby','extra-titulo');
  root.innerHTML=`<div class="extra-head"><h2 id="extra-titulo">También te puede gustar</h2>
- <div class="extra-tabs" role="group" aria-label="Explorar por categoría">${tabs.map(k=>`<button type="button" data-group="${k}">${labels[k]}</button>`).join('')}</div>
+ <div class="extra-tabs" role="group" aria-label="Explorar por categoría">${tabs.map(k=>`<button type="button" data-group="${k}"><svg aria-hidden="true" viewBox="0 0 12 12"><circle cx="6" cy="6" r="5"/></svg>${labels[k]}</button>`).join('')}</div>
  <div class="extra-nav"><button type="button" data-paso="-1" aria-label="Ver anteriores"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" data-paso="1" aria-label="Ver siguientes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div></div>
  <div class="extra-list" aria-live="polite"></div><p class="extra-meta">Combina categorías y ahorra el 20 % con dos piezas o el 30 % con tres o más. Las correas adicionales se venden a precio normal y no cuentan para el descuento.</p>`;
  const lines=root.querySelector('.extra-list');
  const nav=root.querySelector('.extra-nav');
  function choices(){
   const extra=correasExtra.filter(v=>!v.familia||(m.categoria==='relojes'&&v.familia===m.familia));
-  const inCat=k=>k==='correas'?extra:catalogo.filter(p=>p.categoria===k);
+  const inCat=k=>k==='correas'?extra:catalogo.filter(p=>lineas[k]
+   ? p.categoria==='relojes'&&p.linea===lineas[k]
+   : p.categoria===k);
   const first=arr=>arr[(Number(m.sku.slice(-2))-1)%arr.length];
   if(group!=='seleccion')return inCat(group);
-  return tabs.slice(1).map(k=>first(inCat(k).filter(p=>k!=='correas'||p.id!==actual()?.id))).filter(Boolean);
+  const sugerencias=tabs.slice(1).filter(k=>!lineas[k])
+   .map(k=>first(inCat(k).filter(p=>k!=='correas'||p.id!==actual()?.id))).filter(Boolean);
+  // Desde un accesorio, mostrar un solo reloj de precio cercano. Cada pestaña de relojes es independiente.
+  if(m.categoria!=='relojes'){
+   const reloj=catalogo.filter(p=>p.categoria==='relojes'&&labels[p.linea?.toLowerCase()])
+    .sort((a,b)=>Math.abs(a.precioObjetivoCOP-m.precioObjetivoCOP)-Math.abs(b.precioObjetivoCOP-m.precioObjetivoCOP))[0];
+   if(reloj)sugerencias.push(reloj);
+  }
+  return sugerencias;
  }
  function navState(){
   const max=lines.scrollWidth-lines.clientWidth;
@@ -57,7 +71,7 @@ window.deimosComplementos=(m,actual)=>{
    const strap=p.categoria==='correas';
    const nombre=strap?p.nombre.replace(/^Correa · /,''):p.nombre;
    const contenido=`<div class="extra-photo"><img loading="lazy" src="${p.imagenes.frente.src480}" alt=""></div>
-   <div class="extra-info"><span class="extra-type">${strap?p.tipo+' · '+p.encaje:labels[p.categoria]}</span><h3>${nombre}</h3><span class="extra-price">${money(p.precioObjetivoCOP)}</span></div>`;
+   <div class="extra-info"><span class="extra-type">${strap?p.tipo+' · '+p.encaje:p.categoria==='relojes'?'Relojes '+p.linea:labels[p.categoria]}</span><h3>${nombre}</h3><span class="extra-price">${money(p.precioObjetivoCOP)}</span></div>`;
    return `<article data-extra="${p.sku}" data-tipo="${p.categoria}">${strap?`<div class="extra-link">${contenido}</div>`:`<a class="extra-link" href="${p.url}">${contenido}</a>`}<button type="button" data-one="${p.sku}" aria-label="Agregar ${p.nombre} a la bolsa"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18M12 3v18"/></svg>Agregar</button></article>`;
   }).join('');
   lines.scrollLeft=0;

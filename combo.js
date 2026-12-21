@@ -4,6 +4,8 @@
   const pesos = new Intl.NumberFormat('es-CO', { maximumFractionDigits: 0 });
   const precio = valor => '$' + pesos.format(valor) + ' COP';
   const lineas = {
+    cambiar: 'M3 8h17l-4-4M21 16H4l4 4',
+    activo: 'M3 12l6 6L21 6',
     sumar: 'M3 12h18M12 3v18',
     quitar: 'M5 5l14 14M19 5L5 19',
     flecha: 'M2 12h19M14 5l7 7-7 7'
@@ -45,7 +47,7 @@
     img.width = img.height = 480;
     img.loading = 'lazy';
     img.decoding = 'async';
-    img.src = producto.fotoSeleccion || producto.imagenes.frente.src480 || producto.imagenes.frente.src;
+    img.src = producto.fotoSeleccion || (producto.categoria === 'relojes' ? 'media/enteros/'+producto.sku+'.webp' : '') || producto.imagenes.frente.src480 || producto.imagenes.frente.src;
     return img;
   }
 
@@ -81,7 +83,9 @@
     root.querySelector('dialog.combo-dialogo[open]')?.close();
     root.replaceChildren();
     root.classList.remove('combo-raiz');
-    const opciones = Array.from(new Map(lista.filter(p => p.sku !== m.sku).map(p => [p.sku, p])).values());
+    const opciones = Array.from(new Map(lista
+      .filter(p => p.sku !== m.sku && p.categoria === m.categoria && (m.categoria !== 'relojes' || p.linea === m.linea))
+      .map(p => [p.sku, p])).values());
     if (opciones.length < 2) return;
     const recomendadas = proponer(m, opciones);
     const seleccion = recomendadas.slice(0, 2);
@@ -130,7 +134,7 @@
     for(const num of [2,3]){
       const porcentaje = num === 2 ? 20 : 30;
       const b=boton('cantidad-btn',num+' piezas con '+porcentaje+' % de descuento',()=>elegir(num));
-      b.textContent=num+' piezas · −'+porcentaje+' %';
+      b.append(icono('activo'), document.createTextNode(num+' piezas · −'+porcentaje+' %'));
       b.dataset.unidades=num;
       size.append(b);
     }
@@ -215,7 +219,7 @@
             hueco.append(imagen);
             control = selector('cambiar', cambiar, indice);
             control.id = imagen.htmlFor;
-            control.append(crear('span', 'enlace', 'Cambiar'));
+            control.append(icono('cambiar'), crear('span', 'enlace', 'Cambiar'));
             const quitar = boton('quitar', 'Retirar ' + p.nombre, () => retirar(indice));
             quitar.append(icono('quitar'));
             acciones.append(control, quitar);

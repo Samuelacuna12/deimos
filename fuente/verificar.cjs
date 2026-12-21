@@ -28,11 +28,21 @@ for(let m of all){
  const page=fs.readFileSync(m.url,'utf8');
  for(let k of ['id="resenas"','id="mecanismo"','id="conjunto"','class="faqs"','data-sku="'+m.sku+'"'])assert.ok(page.includes(k));
 }
-for(const url of ['index.html',...new Set(all.map(m=>m.categoria+'/index.html')),...all.map(m=>m.url)]){
+const colecciones=['relojes/luxury/index.html','relojes/esenciales/index.html'];
+const home=fs.readFileSync('index.html','utf8');
+for(const [ix,key] of ['Luxury','Esenciales'].entries()){
+ const list=all.filter(m=>m.linea===key);
+ assert.equal(list.length,[5,10][ix]);
+ const body=fs.readFileSync(colecciones[ix],'utf8');
+ const rail=home.split('id="'+key.toLowerCase()+'"')[1].split('</section>')[0];
+ for(const text of [rail,body])assert.deepEqual([...text.matchAll(/data-ref="([^"]+)"/g)].map(m=>m[1]).sort(),list.map(m=>m.sku).sort());
+ for(const m of list)assert.ok(fs.readFileSync(m.url,'utf8').includes('class="subnav"><a href="'+colecciones[ix]+'">'));
+}
+for(const url of ['index.html',...colecciones,...new Set(all.map(m=>m.categoria+'/index.html')),...all.map(m=>m.url)]){
   let html=fs.readFileSync(url,'utf8');
   assert.ok(!html.includes('undefined')&&!html.includes('[object Object]'),url);
   for(const attr of html.matchAll(/(?:href|src)="([^"#?]+)(?:[^"]*)"/g)){
     if(!attr[1].startsWith('.')&&!attr[1].startsWith('http'))check(attr[1])
   }
 }
-console.log('50 páginas, 45 referencias y '+all.reduce((s,p)=>s+p.variantes.length,0)+' variantes. Todas las rutas locales resuelven.');
+console.log('52 páginas, 45 referencias y '+all.reduce((s,p)=>s+p.variantes.length,0)+' variantes. Todas las rutas locales resuelven.');

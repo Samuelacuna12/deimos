@@ -7,6 +7,8 @@
   const compartir = typeof navigator.share === 'function';
   let lineas = [], persistente = true, panel;
   const iconos = {
+    flecha: 'M3 12h18M14 5l7 7-7 7',
+    eliminar: 'M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15M10 10v7M14 10v7',
     cerrar: 'M4 4l16 16M20 4L4 20',
     sumar: 'M4 12h16M12 4v16',
     restar: 'M4 12h16',
@@ -51,6 +53,7 @@
   const variantes = p => Array.isArray(p.variantes) ? p.variantes : [];
   const variante = (p, id) => variantes(p).find(v => v.id === id) || variantes(p)[0];
   const acabado = (p, v) => v?.nombre && !p.nombre.includes(v.nombre) ? v.nombre : '';
+  const referencia = p => p.categoria === 'relojes' && p.linea ? p.sku + ' · ' + p.linea : p.sku;
   const unidades = () => lineas.reduce((n, l) => n + l.cantidad, 0);
   const importe = l => Number(buscar(l.sku).precioObjetivoCOP) * l.cantidad;
   const importes = () => window.deimosTotal(lineas);
@@ -104,7 +107,7 @@
     const texto = ['DEIMOS · Mi selección', ''];
     for (const linea of lineas) {
       const p = buscar(linea.sku), v = variante(p, linea.variante);
-      texto.push([p.nombre, p.sku, acabado(p, v)].filter(Boolean).join(' · '),
+      texto.push([p.nombre, referencia(p), acabado(p, v)].filter(Boolean).join(' · '),
         linea.cantidad + ' × ' + dinero(p.precioObjetivoCOP) + ' = ' + dinero(importe(linea)), '');
     }
     const {subtotal, descuento, total, porcentaje} = importes();
@@ -177,7 +180,7 @@
       } else {
         window.location.assign(new URL('relojes/index.html', document.baseURI).href);
       }
-    }, null, 'Ver más piezas');
+    }, 'flecha', 'Ver más piezas');
     promo.append(crear('span','invitacion'), invitar);
     const balance = crear('div', 'balance');
     balance.setAttribute('role','status');
@@ -228,7 +231,7 @@
     imagen.width = imagen.height = 104;
     const datos = crear('div','datos');
     const nombre = crear('span','nombre',p.nombre);
-    const sku = crear('span','sku',p.sku);
+    const sku = crear('span','sku',referencia(p));
     datos.append(sku,nombre);
     enlace.append(imagen,datos);
     const subtotal = crear('span','subtotal', dinero(importe(linea)));
@@ -268,7 +271,7 @@
     const quitar = boton('quitar', 'Eliminar ' + articuloActual, () => {
       lineas.splice(indice,1);
       actualizar(indice, 'quitar');
-    }, null, 'Eliminar');
+    }, 'eliminar', 'Eliminar');
     contador.append(menos,crear('span','cantidad',linea.cantidad),mas);
     controles.append(contador,quitar);
     articulo.append(enlace, subtotal, opciones, controles);

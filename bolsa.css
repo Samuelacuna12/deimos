@@ -75,7 +75,6 @@ dialog.bolsa-dialogo {
 .bolsa-cabecera {
   flex: none;
   padding: max(20px,env(safe-area-inset-top)) var(--bolsa-margen) 20px;
-  border-bottom: 1px solid var(--bolsa-linea);
 }
 .bolsa-dialogo .bolsa-titulo {
   margin: 0;
@@ -108,7 +107,6 @@ dialog.bolsa-dialogo {
   row-gap: 4px;
   column-gap: 12px;
 }
-.bolsa-pieza + .bolsa-pieza { border-top: 1px solid var(--bolsa-linea); }
 .bolsa-dialogo .bolsa-enlace { display: block; justify-self: start; }
 .bolsa-dialogo .bolsa-imagen {
   position: absolute;
@@ -150,16 +148,16 @@ dialog.bolsa-dialogo {
 .bolsa-variante + .bolsa-icono { position: absolute; right: 0; width: 14px; height: 14px; }
 .bolsa-acabado { color: var(--bolsa-suave); font-size: 13px; }
 .bolsa-controles { gap: 12px; margin-top: 4px; }
-.bolsa-contador { display: inline-flex; border: 1px solid var(--bolsa-linea); }
+.bolsa-contador { display: inline-flex; margin-left: -10px; }
 .bolsa-dialogo :is(.bolsa-mas,.bolsa-menos) { width: 40px; }
 .bolsa-dialogo .bolsa-menos:disabled { cursor: default; opacity: .36; }
 .bolsa-contador .bolsa-icono { width: 15px; height: 15px; }
 .bolsa-cantidad { min-width: 24px; font-size: 13px; text-align: center; font-variant-numeric: tabular-nums; }
-.bolsa-dialogo .bolsa-quitar { color: var(--bolsa-suave); font-size: 12px; text-decoration: underline; text-underline-offset: 4px; }
+.bolsa-dialogo .bolsa-quitar { gap:6px; color:var(--bolsa-suave); font-size:12px; }
+.bolsa-dialogo :is(.bolsa-quitar,.bolsa-completar) .bolsa-icono { width:15px; height:15px; }
 .bolsa-pie {
   flex: none;
   padding: 22px var(--bolsa-margen) max(24px,env(safe-area-inset-bottom));
-  border-top: 1px solid var(--bolsa-linea);
 }
 .bolsa-promo {
   gap: 14px;
@@ -174,20 +172,21 @@ dialog.bolsa-dialogo {
   flex: none;
   min-height: 44px;
   font-size: 13px;
-  text-decoration: underline;
-  text-underline-offset: 4px;
+  flex-direction:row-reverse;
+  gap:6px;
+  font-weight:600;
 }
 .bolsa-balance { display: grid; gap: 6px; margin-bottom: 16px; font-size: 13px; }
 .bolsa-bruto, .bolsa-descuento, .bolsa-neto { gap: 12px; }
 .bolsa-bruto-valor, .bolsa-descuento-valor { white-space: nowrap; font-variant-numeric: tabular-nums; }
 .bolsa-descuento { color: var(--bolsa-tinta); font-weight: 500; }
 .bolsa-dialogo .bolsa-exclusion { color: var(--bolsa-suave); font: 400 12px/1.35 var(--bolsa-sans); margin: 0; }
-.bolsa-neto { padding-top: 12px; margin-top: 5px; border-top: 1px solid var(--bolsa-linea); }
-.bolsa-rotulo-total { font-size: 14px; }
+.bolsa-neto { padding-top: 10px; margin-top: 5px; }
+.bolsa-rotulo-total { font-size: 14px; font-weight:600; }
 .bolsa-total { white-space: nowrap; font: 700 clamp(18px,4.6vw,22px)/1.15 var(--bolsa-sans); }
 .bolsa-dialogo :is(.bolsa-enviar,.bolsa-volver) {
   width: 100%;
-  min-height: 52px;
+  min-height: 46px;
   padding: 10px 22px;
   font-size: 13px;
   font-weight: 700;
