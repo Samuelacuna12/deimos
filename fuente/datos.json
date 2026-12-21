@@ -1,0 +1,2675 @@
+{
+  "watches": [
+    {
+      "sku": "DM-A01",
+      "slug": "marfil-dm-a01",
+      "nombre": "Marfil",
+      "linea": "Esenciales",
+      "familia": "Órbita",
+      "precioObjetivoCOP": 150000,
+      "descripcion": "Las agujas azuladas contrastan con la esfera marfil. Un doble índice señala las doce.",
+      "caja": {
+        "forma": "Redonda de vestir",
+        "material": "Acero 316L",
+        "anchoMm": 38,
+        "largoSinAsasMm": 38,
+        "largoConAsasMm": 46,
+        "grosorMm": 11.8,
+        "entreAsasMm": 20,
+        "bisel": "Liso escalonado",
+        "cristal": "Mineral templado",
+        "fondo": {
+          "tipo": "Ciego",
+          "fijacion": "Encaje a presión",
+          "ventana": null,
+          "descripcion": "Los dos caballos y el carro quedan inscritos en un óvalo. Una trama de líneas finas da sombra a las figuras sobre el acero."
+        }
+      },
+      "esfera": {
+        "color": "Marfil cálido",
+        "acabado": "Opalina",
+        "indices": "Bastones",
+        "agujas": "Dauphine"
+      },
+      "correa": {
+        "id": "grano",
+        "tipo": "Correa",
+        "nombre": "Café granulado",
+        "material": "Ternera granulada con forro de piel",
+        "cierre": "Hebilla de ardillón",
+        "anchoCierreMm": 16
+      },
+      "calibre": {
+        "id": "DG2813",
+        "marca": "Genérico",
+        "tipo": "Mecánico automático",
+        "funciones": "Horas, minutos, segundos y fecha.",
+        "disposicion": "Tres agujas centrales y fecha a las 3.",
+        "reservaDeMarcha": null,
+        "frecuencia": null,
+        "rubies": 22,
+        "diametroMm": 25.8,
+        "grosorMm": 5.45,
+        "observacion": "Las medidas varían según el proveedor. Confirmar el encaje, la reserva y la frecuencia en una muestra."
+      },
+      "imagenes": {
+        "frente": {
+          "src": "media/relojes/DM-A01-frente.webp",
+          "src480": "media/relojes/DM-A01-frente-480.webp",
+          "alt": "DEIMOS Marfil de frente, esfera marfil con agujas azules y correa de cuero café."
+        },
+        "reverso": {
+          "src": "media/relojes/DM-A01-reverso.webp",
+          "src480": "media/relojes/DM-A01-reverso-480.webp",
+          "alt": "Reverso de DEIMOS Marfil, fondo de acero con el carro de dos caballos dentro de un óvalo."
+        }
+      },
+      "empaque": "esenciales"
+    },
+    {
+      "sku": "DM-A02",
+      "slug": "eje-dm-a02",
+      "nombre": "Eje",
+      "linea": "Esenciales",
+      "familia": "Órbita",
+      "precioObjetivoCOP": 175000,
+      "descripcion": "Un segundero granate recorre el centro color carbón y la escala plateada de los minutos.",
+      "caja": {
+        "forma": "Redonda de sectores",
+        "material": "Acero 316L",
+        "anchoMm": 38,
+        "largoSinAsasMm": 38,
+        "largoConAsasMm": 45,
+        "grosorMm": 11.8,
+        "entreAsasMm": 20,
+        "bisel": "Doble escalón pulido",
+        "cristal": "Mineral templado",
+        "fondo": {
+          "tipo": "Ciego",
+          "fijacion": "Tapa roscada",
+          "ventana": null,
+          "descripcion": "Una órbita fina rodea a Marte. El punto granate de Deimos recoge el color del segundero de la esfera."
+        }
+      },
+      "esfera": {
+        "color": "Carbón y plata",
+        "acabado": "Anillo satinado",
+        "indices": "Bastones",
+        "agujas": "Alfa"
+      },
+      "correa": {
+        "id": "textil",
+        "tipo": "Correa",
+        "nombre": "Tejido petróleo",
+        "material": "Poliamida tejida de dos piezas",
+        "cierre": "Hebilla de ardillón",
+        "anchoCierreMm": 18
+      },
+      "calibre": {
+        "id": "DG2813",
+        "marca": "Genérico",
+        "tipo": "Mecánico automático",
+        "funciones": "Horas, minutos, segundos y fecha.",
+        "disposicion": "Tres agujas centrales y fecha a las 3.",
+        "reservaDeMarcha": null,
+        "frecuencia": null,
+        "rubies": 22,
+        "diametroMm": 25.8,
+        "grosorMm": 5.45,
+        "observacion": "Las medidas varían según el proveedor. Confirmar el encaje, la reserva y la frecuencia en una muestra."
+      },
+      "imagenes": {
+        "frente": {
+          "src": "media/relojes/DM-A02-frente.webp",
+          "src480": "media/relojes/DM-A02-frente-480.webp",
+          "alt": "DEIMOS Eje de frente, esfera de dos tonos con centro carbón, aro plateado y segundero granate."
+        },
+        "reverso": {
+          "src": "media/relojes/DM-A02-reverso.webp",
+          "src480": "media/relojes/DM-A02-reverso-480.webp",
+          "alt": "Reverso de DEIMOS Eje, una órbita alrededor de Marte y un punto granate que representa a Deimos."
+        }
+      },
+      "empaque": "esenciales"
+    },
+    {
+      "sku": "DM-A03",
+      "slug": "medianoche-dm-a03",
+      "nombre": "Medianoche",
+      "linea": "Esenciales",
+      "familia": "Órbita",
+      "precioObjetivoCOP": 185000,
+      "descripcion": "Sobre el azul medianoche, una escala de minutos en forma de vía férrea rodea los índices delgados.",
+      "caja": {
+        "forma": "Redonda de asas de hilo",
+        "material": "Acero 316L",
+        "anchoMm": 38,
+        "largoSinAsasMm": 38,
+        "largoConAsasMm": 47,
+        "grosorMm": 11.8,
+        "entreAsasMm": 20,
+        "bisel": "Acanalado",
+        "cristal": "Mineral templado",
+        "fondo": {
+          "tipo": "Visto",
+          "fijacion": "Cuatro tornillos",
+          "ventana": "Mineral",
+          "descripcion": "Una luna creciente y pequeñas estrellas marcan el aro fijo que rodea el movimiento. El rotor queda libre de inscripciones."
+        }
+      },
+      "esfera": {
+        "color": "Azul medianoche",
+        "acabado": "Cepillado vertical",
+        "indices": "Bastones",
+        "agujas": "Bastón"
+      },
+      "correa": {
+        "id": "textil",
+        "tipo": "Correa",
+        "nombre": "Tejido petróleo",
+        "material": "Poliamida tejida de dos piezas",
+        "cierre": "Hebilla de ardillón",
+        "anchoCierreMm": 18
+      },
+      "calibre": {
+        "id": "DG2813",
+        "marca": "Genérico",
+        "tipo": "Mecánico automático",
+        "funciones": "Horas, minutos, segundos y fecha.",
+        "disposicion": "Tres agujas centrales y fecha a las 3.",
+        "reservaDeMarcha": null,
+        "frecuencia": null,
+        "rubies": 22,
+        "diametroMm": 25.8,
+        "grosorMm": 5.45,
+        "observacion": "Las medidas varían según el proveedor. Confirmar el encaje, la reserva y la frecuencia en una muestra."
+      },
+      "imagenes": {
+        "frente": {
+          "src": "media/relojes/DM-A03-frente.webp",
+          "src480": "media/relojes/DM-A03-frente-480.webp",
+          "alt": "DEIMOS Medianoche de frente, esfera azul oscuro con índices finos y asas de hilo."
+        },
+        "reverso": {
+          "src": "media/relojes/DM-A03-reverso.webp",
+          "src480": "media/relojes/DM-A03-reverso-480.webp",
+          "alt": "Reverso de DEIMOS Medianoche, una luna creciente y estrellas en el aro de la ventana del movimiento."
+        }
+      },
+      "empaque": "esenciales"
+    },
+    {
+      "sku": "DM-B04",
+      "slug": "basalto-dm-b04",
+      "nombre": "Basalto",
+      "linea": "Esenciales",
+      "familia": "Vector",
+      "precioObjetivoCOP": 190000,
+      "descripcion": "El bisel de 60 minutos prolonga la escala de la esfera. Las agujas de espada destacan sobre el fondo mate.",
+      "caja": {
+        "forma": "Deportiva con protectores",
+        "material": "Acero 316L",
+        "anchoMm": 40,
+        "largoSinAsasMm": 40,
+        "largoConAsasMm": 48,
+        "grosorMm": 12.3,
+        "entreAsasMm": 20,
+        "bisel": "Escala de 60 minutos",
+        "cristal": "Mineral templado",
+        "fondo": {
+          "tipo": "Ciego",
+          "fijacion": "Tapa roscada",
+          "ventana": null,
+          "descripcion": "El mar rompe contra columnas de basalto. El relieve ocupa el centro y deja libres las muescas de apertura."
+        }
+      },
+      "esfera": {
+        "color": "Carbón",
+        "acabado": "Mate",
+        "indices": "Bloques",
+        "agujas": "Espada"
+      },
+      "correa": {
+        "id": "caucho",
+        "tipo": "Correa",
+        "nombre": "Caucho negro",
+        "material": "Fluoroelastómero FKM",
+        "cierre": "Hebilla de ardillón",
+        "anchoCierreMm": 18
+      },
+      "calibre": {
+        "id": "DG2813",
+        "marca": "Genérico",
+        "tipo": "Mecánico automático",
+        "funciones": "Horas, minutos, segundos y fecha.",
+        "disposicion": "Tres agujas centrales y fecha a las 3.",
+        "reservaDeMarcha": null,
+        "frecuencia": null,
+        "rubies": 22,
+        "diametroMm": 25.8,
+        "grosorMm": 5.45,
+        "observacion": "Las medidas varían según el proveedor. Confirmar el encaje, la reserva y la frecuencia en una muestra."
+      },
+      "imagenes": {
+        "frente": {
+          "src": "media/relojes/DM-B04-frente.webp",
+          "src480": "media/relojes/DM-B04-frente-480.webp",
+          "alt": "DEIMOS Basalto de frente, esfera color carbón, índices anchos y bisel graduado."
+        },
+        "reverso": {
+          "src": "media/relojes/DM-B04-reverso.webp",
+          "src480": "media/relojes/DM-B04-reverso-480.webp",
+          "alt": "Reverso de DEIMOS Basalto, olas que rompen contra columnas de basalto en el centro del fondo macizo."
+        }
+      },
+      "empaque": "esenciales"
+    },
+    {
+      "sku": "DM-B05",
+      "slug": "estuario-dm-b05",
+      "nombre": "Estuario",
+      "linea": "Esenciales",
+      "familia": "Vector",
+      "precioObjetivoCOP": 200000,
+      "descripcion": "La corona de las dos mueve el anillo interior de minutos. La de las cuatro ajusta la hora.",
+      "caja": {
+        "forma": "Circular de doble corona",
+        "material": "Acero 316L",
+        "anchoMm": 40,
+        "largoSinAsasMm": 40,
+        "largoConAsasMm": 46,
+        "grosorMm": 12.3,
+        "entreAsasMm": 20,
+        "bisel": "Escala interior de 60 minutos",
+        "cristal": "Mineral templado",
+        "fondo": {
+          "tipo": "Visto",
+          "fijacion": "Tapa roscada",
+          "ventana": "Mineral",
+          "descripcion": "Las líneas de marea rodean la ventana del movimiento. Las dos coronas quedan al costado izquierdo al darle la vuelta."
+        }
+      },
+      "esfera": {
+        "color": "Verde estuario",
+        "acabado": "Sol radial",
+        "indices": "Puntos",
+        "agujas": "Flecha"
+      },
+      "correa": {
+        "id": "textil",
+        "tipo": "Correa",
+        "nombre": "Tejido petróleo",
+        "material": "Poliamida tejida de dos piezas",
+        "cierre": "Hebilla de ardillón",
+        "anchoCierreMm": 18
+      },
+      "calibre": {
+        "id": "DG2813",
+        "marca": "Genérico",
+        "tipo": "Mecánico automático",
+        "funciones": "Horas, minutos, segundos y fecha.",
+        "disposicion": "Tres agujas centrales y fecha a las 3.",
+        "reservaDeMarcha": null,
+        "frecuencia": null,
+        "rubies": 22,
+        "diametroMm": 25.8,
+        "grosorMm": 5.45,
+        "observacion": "Las medidas varían según el proveedor. Confirmar el encaje, la reserva y la frecuencia en una muestra."
+      },
+      "imagenes": {
+        "frente": {
+          "src": "media/relojes/DM-B05-frente.webp",
+          "src480": "media/relojes/DM-B05-frente-480.webp",
+          "alt": "DEIMOS Estuario de frente, esfera verde con dos coronas y escala de minutos bajo el cristal."
+        },
+        "reverso": {
+          "src": "media/relojes/DM-B05-reverso.webp",
+          "src480": "media/relojes/DM-B05-reverso-480.webp",
+          "alt": "Reverso de DEIMOS Estuario, dos coronas a la izquierda y líneas de marea alrededor del movimiento visible."
+        }
+      },
+      "empaque": "esenciales"
+    },
+    {
+      "sku": "DM-B06",
+      "slug": "cobre-dm-b06",
+      "nombre": "Cobre",
+      "linea": "Esenciales",
+      "familia": "Vector",
+      "precioObjetivoCOP": 195000,
+      "descripcion": "El cepillado horizontal recorre la esfera color cobre hasta los índices negros del borde.",
+      "caja": {
+        "forma": "Redonda de asas cortas",
+        "material": "Acero 316L",
+        "anchoMm": 39,
+        "largoSinAsasMm": 39,
+        "largoConAsasMm": 45,
+        "grosorMm": 12.3,
+        "entreAsasMm": 20,
+        "bisel": "Fino pulido",
+        "cristal": "Mineral templado",
+        "fondo": {
+          "tipo": "Ciego",
+          "fijacion": "Tapa roscada",
+          "ventana": null,
+          "descripcion": "El carro de dos caballos ocupa el centro del acero granulado. Un aro satinado separa el grabado de las seis muescas de apertura."
+        }
+      },
+      "esfera": {
+        "color": "Cobre",
+        "acabado": "Cepillado horizontal",
+        "indices": "Bloques",
+        "agujas": "Bastón"
+      },
+      "correa": {
+        "id": "caucho",
+        "tipo": "Correa",
+        "nombre": "Caucho negro",
+        "material": "Fluoroelastómero FKM",
+        "cierre": "Hebilla de ardillón",
+        "anchoCierreMm": 18
+      },
+      "calibre": {
+        "id": "DG2813",
+        "marca": "Genérico",
+        "tipo": "Mecánico automático",
+        "funciones": "Horas, minutos, segundos y fecha.",
+        "disposicion": "Tres agujas centrales y fecha a las 3.",
+        "reservaDeMarcha": null,
+        "frecuencia": null,
+        "rubies": 22,
+        "diametroMm": 25.8,
+        "grosorMm": 5.45,
+        "observacion": "Las medidas varían según el proveedor. Confirmar el encaje, la reserva y la frecuencia en una muestra."
+      },
+      "imagenes": {
+        "frente": {
+          "src": "media/relojes/DM-B06-frente.webp",
+          "src480": "media/relojes/DM-B06-frente-480.webp",
+          "alt": "DEIMOS Cobre de frente, esfera cobre con índices negros y asas cortas."
+        },
+        "reverso": {
+          "src": "media/relojes/DM-B06-reverso.webp",
+          "src480": "media/relojes/DM-B06-reverso-480.webp",
+          "alt": "Reverso de DEIMOS Cobre, el carro de dos caballos sobre acero granulado y seis muescas en el borde."
+        }
+      },
+      "empaque": "esenciales"
+    },
+    {
+      "sku": "DM-C07",
+      "slug": "plata-dm-c07",
+      "nombre": "Plata",
+      "linea": "Esenciales",
+      "familia": "Umbral",
+      "precioObjetivoCOP": 180000,
+      "descripcion": "La textura de lino se extiende casi hasta el borde de la esfera plateada. Las asas cortas terminan en forma de lágrima.",
+      "caja": {
+        "forma": "Redonda lenticular",
+        "material": "Acero 316L",
+        "anchoMm": 37,
+        "largoSinAsasMm": 37,
+        "largoConAsasMm": 43,
+        "grosorMm": 12.2,
+        "entreAsasMm": 20,
+        "bisel": "Doble escalón fino",
+        "cristal": "Mineral templado",
+        "fondo": {
+          "tipo": "Ciego",
+          "fijacion": "Encaje a presión",
+          "ventana": null,
+          "descripcion": "Las ondas del guilloché enmarcan los dos caballos y el carro. El contraste entre acero pulido y mate dibuja las figuras."
+        }
+      },
+      "esfera": {
+        "color": "Plata",
+        "acabado": "Lino",
+        "indices": "Bastones",
+        "agujas": "Dauphine"
+      },
+      "correa": {
+        "id": "grano",
+        "tipo": "Correa",
+        "nombre": "Café granulado",
+        "material": "Ternera granulada con forro de piel",
+        "cierre": "Hebilla de ardillón",
+        "anchoCierreMm": 16
+      },
+      "calibre": {
+        "id": "DG2813",
+        "marca": "Genérico",
+        "tipo": "Mecánico automático",
+        "funciones": "Horas, minutos, segundos y fecha.",
+        "disposicion": "Tres agujas centrales y fecha a las 3.",
+        "reservaDeMarcha": null,
+        "frecuencia": null,
+        "rubies": 22,
+        "diametroMm": 25.8,
+        "grosorMm": 5.45,
+        "observacion": "Las medidas varían según el proveedor. Confirmar el encaje, la reserva y la frecuencia en una muestra."
+      },
+      "imagenes": {
+        "frente": {
+          "src": "media/relojes/DM-C07-frente.webp",
+          "src480": "media/relojes/DM-C07-frente-480.webp",
+          "alt": "DEIMOS Plata de frente, esfera plateada con textura de lino y asas en forma de lágrima."
+        },
+        "reverso": {
+          "src": "media/relojes/DM-C07-reverso.webp",
+          "src480": "media/relojes/DM-C07-reverso-480.webp",
+          "alt": "Reverso de DEIMOS Plata, ondas grabadas que enmarcan el carro y los dos caballos."
+        }
+      },
+      "empaque": "esenciales"
+    },
+    {
+      "sku": "DM-C08",
+      "slug": "meridiano-dm-c08",
+      "nombre": "Meridiano",
+      "linea": "Esenciales",
+      "familia": "Umbral",
+      "precioObjetivoCOP": 200000,
+      "descripcion": "Las estrías verticales de la esfera acentúan la forma alargada de la caja de tonel.",
+      "caja": {
+        "forma": "Tonel curvo",
+        "material": "Acero 316L",
+        "anchoMm": 36,
+        "largoSinAsasMm": 42,
+        "largoConAsasMm": 47,
+        "grosorMm": 12.2,
+        "entreAsasMm": 20,
+        "bisel": "Curvo pulido",
+        "cristal": "Mineral templado",
+        "fondo": {
+          "tipo": "Visto",
+          "fijacion": "Cuatro tornillos",
+          "ventana": "Mineral",
+          "descripcion": "La tapa sigue el contorno de la caja de tonel. Cuatro tornillos rodean la ventana circular que deja ver el movimiento."
+        }
+      },
+      "esfera": {
+        "color": "Petróleo oscuro",
+        "acabado": "Estriado",
+        "indices": "Mixtos",
+        "agujas": "Alfa"
+      },
+      "correa": {
+        "id": "liso",
+        "tipo": "Correa",
+        "nombre": "Granate liso",
+        "material": "Ternera lisa con forro de piel",
+        "cierre": "Hebilla de ardillón",
+        "anchoCierreMm": 16
+      },
+      "calibre": {
+        "id": "DG2813",
+        "marca": "Genérico",
+        "tipo": "Mecánico automático",
+        "funciones": "Horas, minutos, segundos y fecha.",
+        "disposicion": "Tres agujas centrales y fecha a las 3.",
+        "reservaDeMarcha": null,
+        "frecuencia": null,
+        "rubies": 22,
+        "diametroMm": 25.8,
+        "grosorMm": 5.45,
+        "observacion": "Las medidas varían según el proveedor. Confirmar el encaje, la reserva y la frecuencia en una muestra."
+      },
+      "imagenes": {
+        "frente": {
+          "src": "media/relojes/DM-C08-frente.webp",
+          "src480": "media/relojes/DM-C08-frente-480.webp",
+          "alt": "DEIMOS Meridiano de frente, caja de tonel y esfera azul petróleo con estrías verticales."
+        },
+        "reverso": {
+          "src": "media/relojes/DM-C08-reverso.webp",
+          "src480": "media/relojes/DM-C08-reverso-480.webp",
+          "alt": "Reverso de DEIMOS Meridiano, cuatro tornillos alrededor de una ventana circular en la tapa de tonel."
+        }
+      },
+      "empaque": "esenciales"
+    },
+    {
+      "sku": "DM-D09",
+      "slug": "arena-dm-d09",
+      "nombre": "Arena",
+      "linea": "Esenciales",
+      "familia": "Horizonte",
+      "precioObjetivoCOP": 165000,
+      "descripcion": "Los números oscuros y el segundero granate destacan sobre el tono arena de esta esfera de campaña.",
+      "caja": {
+        "forma": "Redonda de campaña",
+        "material": "Acero 316L",
+        "anchoMm": 41,
+        "largoSinAsasMm": 41,
+        "largoConAsasMm": 49,
+        "grosorMm": 12.6,
+        "entreAsasMm": 20,
+        "bisel": "Plano cepillado",
+        "cristal": "Mineral templado",
+        "fondo": {
+          "tipo": "Ciego",
+          "fijacion": "Encaje a presión",
+          "ventana": null,
+          "descripcion": "La rosa de los vientos de ocho puntas está grabada en acero mate. La referencia se lee en horizontal, como en un instrumento de campaña."
+        }
+      },
+      "esfera": {
+        "color": "Arena",
+        "acabado": "Mate",
+        "indices": "Arábigos",
+        "agujas": "Jeringa"
+      },
+      "correa": {
+        "id": "textil",
+        "tipo": "Correa",
+        "nombre": "Tejido petróleo",
+        "material": "Poliamida tejida de dos piezas",
+        "cierre": "Hebilla de ardillón",
+        "anchoCierreMm": 18
+      },
+      "calibre": {
+        "id": "DG2813",
+        "marca": "Genérico",
+        "tipo": "Mecánico automático",
+        "funciones": "Horas, minutos, segundos y fecha.",
+        "disposicion": "Tres agujas centrales y fecha a las 3.",
+        "reservaDeMarcha": null,
+        "frecuencia": null,
+        "rubies": 22,
+        "diametroMm": 25.8,
+        "grosorMm": 5.45,
+        "observacion": "Las medidas varían según el proveedor. Confirmar el encaje, la reserva y la frecuencia en una muestra."
+      },
+      "imagenes": {
+        "frente": {
+          "src": "media/relojes/DM-D09-frente.webp",
+          "src480": "media/relojes/DM-D09-frente-480.webp",
+          "alt": "DEIMOS Arena de frente, esfera arena con números arábigos oscuros y segundero granate."
+        },
+        "reverso": {
+          "src": "media/relojes/DM-D09-reverso.webp",
+          "src480": "media/relojes/DM-D09-reverso-480.webp",
+          "alt": "Reverso de DEIMOS Arena, rosa de los vientos de ocho puntas grabada sobre acero mate."
+        }
+      },
+      "empaque": "esenciales"
+    },
+    {
+      "sku": "DM-D10",
+      "slug": "niebla-dm-d10",
+      "nombre": "Niebla",
+      "linea": "Esenciales",
+      "familia": "Horizonte",
+      "precioObjetivoCOP": 190000,
+      "descripcion": "Un triángulo señala las doce en la esfera gris pizarra. La corona abultada recuerda los relojes de piloto.",
+      "caja": {
+        "forma": "Piloto de corona bulbosa",
+        "material": "Acero 316L",
+        "anchoMm": 41,
+        "largoSinAsasMm": 41,
+        "largoConAsasMm": 50,
+        "grosorMm": 12.6,
+        "entreAsasMm": 20,
+        "bisel": "Delgado y convexo",
+        "cristal": "Mineral templado",
+        "fondo": {
+          "tipo": "Visto",
+          "fijacion": "Tapa roscada",
+          "ventana": "Mineral",
+          "descripcion": "El triángulo y los dos puntos de las doce reaparecen en el rotor antracita. La corona de piloto queda a la vista."
+        }
+      },
+      "esfera": {
+        "color": "Gris pizarra",
+        "acabado": "Granulado",
+        "indices": "Piloto",
+        "agujas": "Catedral"
+      },
+      "correa": {
+        "id": "grano",
+        "tipo": "Correa",
+        "nombre": "Café granulado",
+        "material": "Ternera granulada con forro de piel",
+        "cierre": "Hebilla de ardillón",
+        "anchoCierreMm": 16
+      },
+      "calibre": {
+        "id": "DG2813",
+        "marca": "Genérico",
+        "tipo": "Mecánico automático",
+        "funciones": "Horas, minutos, segundos y fecha.",
+        "disposicion": "Tres agujas centrales y fecha a las 3.",
+        "reservaDeMarcha": null,
+        "frecuencia": null,
+        "rubies": 22,
+        "diametroMm": 25.8,
+        "grosorMm": 5.45,
+        "observacion": "Las medidas varían según el proveedor. Confirmar el encaje, la reserva y la frecuencia en una muestra."
+      },
+      "imagenes": {
+        "frente": {
+          "src": "media/relojes/DM-D10-frente.webp",
+          "src480": "media/relojes/DM-D10-frente-480.webp",
+          "alt": "DEIMOS Niebla de frente, esfera de piloto gris pizarra con triángulo a las doce y corona abultada."
+        },
+        "reverso": {
+          "src": "media/relojes/DM-D10-reverso.webp",
+          "src480": "media/relojes/DM-D10-reverso-480.webp",
+          "alt": "Reverso de DEIMOS Niebla, rotor antracita con un triángulo entre dos puntos bajo la ventana del fondo."
+        }
+      },
+      "empaque": "esenciales"
+    },
+    {
+      "sku": "DM-A11",
+      "slug": "petroleo-dm-a11",
+      "nombre": "Petróleo",
+      "linea": "Luxury",
+      "familia": "Órbita",
+      "precioObjetivoCOP": 890000,
+      "descripcion": "La esfera azul petróleo refleja la luz en líneas radiales. El cuero granate enmarca la caja de acero pulido.",
+      "caja": {
+        "forma": "Redonda de vestir",
+        "material": "Acero 316L",
+        "anchoMm": 38,
+        "largoSinAsasMm": 38,
+        "largoConAsasMm": 46,
+        "grosorMm": 10.4,
+        "entreAsasMm": 20,
+        "bisel": "Liso escalonado",
+        "cristal": "Zafiro con antirreflejo interior",
+        "fondo": {
+          "tipo": "Ciego",
+          "fijacion": "Tapa roscada",
+          "ventana": null,
+          "descripcion": "El carro de DEIMOS está grabado directamente en el acero satinado. El bisel pulido y la correa granate enmarcan la pieza."
+        }
+      },
+      "esfera": {
+        "color": "Azul petróleo",
+        "acabado": "Sol radial",
+        "indices": "Bastones",
+        "agujas": "Dauphine"
+      },
+      "correa": {
+        "id": "liso",
+        "tipo": "Correa",
+        "nombre": "Granate liso",
+        "material": "Ternera lisa con forro de piel",
+        "cierre": "Hebilla de ardillón",
+        "anchoCierreMm": 16
+      },
+      "calibre": {
+        "id": "9039",
+        "marca": "MIYOTA",
+        "tipo": "Mecánico automático",
+        "funciones": "Horas, minutos y segundos.",
+        "disposicion": "Tres agujas centrales sin fecha.",
+        "reservaDeMarcha": "Aprox. 42 h",
+        "frecuencia": "28 800 alternancias/h · 4 Hz",
+        "rubies": 24,
+        "diametroMm": 26,
+        "grosorMm": 3.9
+      },
+      "imagenes": {
+        "frente": {
+          "src": "media/relojes/DM-A11-frente.webp",
+          "src480": "media/relojes/DM-A11-frente-480.webp",
+          "alt": "DEIMOS Petróleo de frente, esfera azul petróleo sin fecha y correa de cuero granate."
+        },
+        "reverso": {
+          "src": "media/relojes/DM-A11-reverso.webp",
+          "src480": "media/relojes/DM-A11-reverso-480.webp",
+          "alt": "Reverso de DEIMOS Petróleo, carro de dos caballos grabado directamente en el acero satinado."
+        }
+      },
+      "empaque": "luxury"
+    },
+    {
+      "sku": "DM-B12",
+      "slug": "huso-dm-b12",
+      "nombre": "Huso",
+      "linea": "Luxury",
+      "familia": "Vector",
+      "precioObjetivoCOP": 1390000,
+      "descripcion": "La aguja roja recorre el bisel bicolor de 24 horas para indicar un segundo huso horario.",
+      "caja": {
+        "forma": "Redonda de viaje",
+        "material": "Titanio grado 2",
+        "anchoMm": 40,
+        "largoSinAsasMm": 40,
+        "largoConAsasMm": 48,
+        "grosorMm": 12.3,
+        "entreAsasMm": 20,
+        "bisel": "24 horas bicolor",
+        "cristal": "Zafiro con antirreflejo interior",
+        "fondo": {
+          "tipo": "Visto",
+          "fijacion": "Tapa roscada",
+          "ventana": "Zafiro",
+          "descripcion": "Los meridianos del rotor aluden al segundo huso horario. La inscripción GMT gira con la masa oscilante."
+        }
+      },
+      "esfera": {
+        "color": "Azul atlántico",
+        "acabado": "Sol radial",
+        "indices": "Bloques",
+        "agujas": "Flecha"
+      },
+      "correa": {
+        "id": "B",
+        "tipo": "Brazalete",
+        "nombre": "Vector",
+        "material": "Titanio grado 2 satinado",
+        "cierre": "Desplegable con microajuste",
+        "anchoCierreMm": 18
+      },
+      "calibre": {
+        "id": "9075",
+        "marca": "MIYOTA",
+        "tipo": "Mecánico automático",
+        "funciones": "Hora local independiente, minutos, segundos, fecha y segundo huso de 24 h.",
+        "disposicion": "Cuatro agujas centrales. Fecha a las 3 en una ventana de 2,70 × 2 mm.",
+        "reservaDeMarcha": "Aprox. 42 h",
+        "frecuencia": "28 800 alternancias/h · 4 Hz",
+        "rubies": 24,
+        "diametroMm": 26,
+        "grosorMm": 4.92
+      },
+      "imagenes": {
+        "frente": {
+          "src": "media/relojes/DM-B12-frente.webp",
+          "src480": "media/relojes/DM-B12-frente-480.webp",
+          "alt": "DEIMOS Huso de frente, esfera azul con aguja roja, bisel bicolor y brazalete de titanio."
+        },
+        "reverso": {
+          "src": "media/relojes/DM-B12-reverso.webp",
+          "src480": "media/relojes/DM-B12-reverso-480.webp",
+          "alt": "Reverso de DEIMOS Huso, meridianos y letras GMT en el rotor visible bajo la ventana de zafiro."
+        }
+      },
+      "empaque": "luxury"
+    },
+    {
+      "sku": "DM-C13",
+      "slug": "onix-dm-c13",
+      "nombre": "Ónix",
+      "linea": "Luxury",
+      "familia": "Umbral",
+      "precioObjetivoCOP": 1150000,
+      "descripcion": "Las agujas de hoja y los índices en tono oro rosa destacan sobre la laca negra. El bisel pulido se prolonga en cuatro asas curvas.",
+      "caja": {
+        "forma": "Redonda de vestir con asas curvas",
+        "material": "Acero 316L",
+        "anchoMm": 38,
+        "largoSinAsasMm": 38,
+        "largoConAsasMm": 45,
+        "grosorMm": 10.2,
+        "entreAsasMm": 20,
+        "bisel": "Fino y convexo de acero pulido",
+        "cristal": "Zafiro con antirreflejo interior",
+        "fondo": {
+          "tipo": "Ciego",
+          "fijacion": "Encaje a presión",
+          "ventana": null,
+          "descripcion": "El carro de DEIMOS queda grabado en el centro del fondo macizo de acero. Las asas delgadas se curvan hacia la muñeca y se unen al cuero negro."
+        }
+      },
+      "esfera": {
+        "color": "Negro laca",
+        "acabado": "Laca brillante",
+        "indices": "Cuñas",
+        "agujas": "Hoja"
+      },
+      "correa": {
+        "id": "negro",
+        "tipo": "Correa",
+        "nombre": "Cuero negro",
+        "material": "Ternera negra mate con forro a tono",
+        "cierre": "Hebilla de ardillón",
+        "anchoCierreMm": 16
+      },
+      "calibre": {
+        "id": "9039",
+        "marca": "MIYOTA",
+        "tipo": "Mecánico automático",
+        "funciones": "Horas, minutos y segundos.",
+        "disposicion": "Tres agujas centrales sin fecha.",
+        "reservaDeMarcha": "Aprox. 42 h",
+        "frecuencia": "28 800 alternancias/h · 4 Hz",
+        "rubies": 24,
+        "diametroMm": 26,
+        "grosorMm": 3.9
+      },
+      "imagenes": {
+        "frente": {
+          "src": "media/relojes/DM-C13-frente.webp",
+          "src480": "media/relojes/DM-C13-frente-480.webp",
+          "alt": "DEIMOS Ónix de frente, esfera de laca negra, índices en tono oro rosa y correa de cuero negro."
+        },
+        "reverso": {
+          "src": "media/relojes/DM-C13-reverso.webp",
+          "src480": "media/relojes/DM-C13-reverso-480.webp",
+          "alt": "Reverso de DEIMOS Ónix, carro grabado en el centro del fondo de acero y asas curvas."
+        }
+      },
+      "empaque": "luxury"
+    },
+    {
+      "sku": "DM-A14",
+      "slug": "alba-dm-a14",
+      "nombre": "Alba",
+      "linea": "Luxury",
+      "familia": "Órbita",
+      "precioObjetivoCOP": 650000,
+      "descripcion": "Dos círculos descentrados destacan sobre la esfera champaña. Uno deja ver el volante y el otro marca los segundos.",
+      "caja": {
+        "forma": "Redonda acanalada",
+        "material": "Acero 316L",
+        "anchoMm": 38,
+        "largoSinAsasMm": 38,
+        "largoConAsasMm": 46,
+        "grosorMm": 11.8,
+        "entreAsasMm": 20,
+        "bisel": "Estriado fino",
+        "cristal": "Zafiro con antirreflejo interior",
+        "fondo": {
+          "tipo": "Visto",
+          "fijacion": "Encaje a presión",
+          "ventana": "Zafiro",
+          "descripcion": "El rotor calado en forma de D deja ver parte del mecanismo. El acabado champaña recoge el color de la esfera."
+        }
+      },
+      "esfera": {
+        "color": "Champaña",
+        "acabado": "Opalina",
+        "indices": "Romanos",
+        "agujas": "Alfa"
+      },
+      "correa": {
+        "id": "A",
+        "tipo": "Brazalete",
+        "nombre": "Órbita",
+        "material": "Acero 316L satinado y pulido",
+        "cierre": "Mariposa",
+        "anchoCierreMm": 16
+      },
+      "calibre": {
+        "id": "82S5",
+        "marca": "MIYOTA",
+        "tipo": "Mecánico automático",
+        "funciones": "Horas, minutos, pequeño segundero y volante visible.",
+        "disposicion": "Dos agujas centrales. Abertura de Ø10 mm hacia las 7 y segundero separado hacia las 5.",
+        "reservaDeMarcha": "Aprox. 42 h",
+        "frecuencia": "21 600 alternancias/h · 3 Hz",
+        "rubies": 21,
+        "diametroMm": 26,
+        "grosorMm": 5.67
+      },
+      "imagenes": {
+        "frente": {
+          "src": "media/relojes/DM-A14-frente.webp",
+          "src480": "media/relojes/DM-A14-frente-480.webp",
+          "alt": "DEIMOS Alba de frente, esfera champaña con números romanos, volante visible y pequeño segundero."
+        },
+        "reverso": {
+          "src": "media/relojes/DM-A14-reverso.webp",
+          "src480": "media/relojes/DM-A14-reverso-480.webp",
+          "alt": "Reverso de DEIMOS Alba, rotor calado de tono champaña bajo una ventana de zafiro."
+        }
+      },
+      "empaque": "luxury"
+    },
+    {
+      "sku": "DM-D15",
+      "slug": "glaciar-dm-d15",
+      "nombre": "Glaciar",
+      "linea": "Luxury",
+      "familia": "Horizonte",
+      "precioObjetivoCOP": 1490000,
+      "descripcion": "El cepillado vertical de la esfera azul hielo recoge la luz entre los índices de grafito. Las asas cortas enlazan la caja con el brazalete de tres eslabones.",
+      "caja": {
+        "forma": "Redonda deportiva con asas facetadas",
+        "material": "Titanio grado 2",
+        "anchoMm": 40,
+        "largoSinAsasMm": 40,
+        "largoConAsasMm": 47,
+        "grosorMm": 11.2,
+        "entreAsasMm": 20,
+        "bisel": "Satinado con canto pulido",
+        "cristal": "Zafiro con antirreflejo interior",
+        "fondo": {
+          "tipo": "Visto",
+          "fijacion": "Tapa roscada",
+          "ventana": "Zafiro",
+          "descripcion": "Una ventana de zafiro permite ver el rotor automático. Seis muescas en el anillo de titanio permiten abrir el fondo roscado."
+        }
+      },
+      "esfera": {
+        "color": "Azul hielo",
+        "acabado": "Cepillado vertical",
+        "indices": "Bloques",
+        "agujas": "Espada"
+      },
+      "correa": {
+        "id": "D",
+        "tipo": "Brazalete",
+        "nombre": "Horizonte",
+        "material": "Titanio grado 2 satinado",
+        "cierre": "Desplegable con microajuste",
+        "anchoCierreMm": 18
+      },
+      "calibre": {
+        "id": "9015",
+        "marca": "MIYOTA",
+        "tipo": "Mecánico automático",
+        "funciones": "Horas, minutos, segundos y fecha rápida.",
+        "disposicion": "Tres agujas centrales. Fecha a las 3.",
+        "reservaDeMarcha": "Aprox. 42 h",
+        "frecuencia": "28 800 alternancias/h · 4 Hz",
+        "rubies": 24,
+        "diametroMm": 26,
+        "grosorMm": 3.9
+      },
+      "imagenes": {
+        "frente": {
+          "src": "media/relojes/DM-D15-frente.webp",
+          "src480": "media/relojes/DM-D15-frente-480.webp",
+          "alt": "DEIMOS Glaciar de frente, esfera azul hielo con índices de grafito y brazalete de titanio."
+        },
+        "reverso": {
+          "src": "media/relojes/DM-D15-reverso.webp",
+          "src480": "media/relojes/DM-D15-reverso-480.webp",
+          "alt": "Reverso de DEIMOS Glaciar, rotor plateado a la vista y seis muescas en el anillo de titanio."
+        }
+      },
+      "empaque": "luxury"
+    }
+  ],
+  "straps": [
+    {
+      "id": "liso",
+      "nombre": "Granate liso",
+      "tipo": "Correa",
+      "material": "Ternera lisa con forro de piel",
+      "anclaje": "Recto · pasador rápido",
+      "cierre": "Hebilla de ardillón",
+      "anchoAsasMm": 20,
+      "anchoCierreMm": 16
+    },
+    {
+      "id": "grano",
+      "nombre": "Café granulado",
+      "tipo": "Correa",
+      "material": "Ternera granulada con forro de piel",
+      "anclaje": "Recto · pasador rápido",
+      "cierre": "Hebilla de ardillón",
+      "anchoAsasMm": 20,
+      "anchoCierreMm": 16
+    },
+    {
+      "id": "caucho",
+      "nombre": "Caucho negro",
+      "tipo": "Correa",
+      "material": "Fluoroelastómero FKM",
+      "anclaje": "Recto · pasador rápido",
+      "cierre": "Hebilla de ardillón",
+      "anchoAsasMm": 20,
+      "anchoCierreMm": 18
+    },
+    {
+      "id": "textil",
+      "nombre": "Tejido petróleo",
+      "tipo": "Correa",
+      "material": "Poliamida tejida de dos piezas",
+      "anclaje": "Recto · pasador rápido",
+      "cierre": "Hebilla de ardillón",
+      "anchoAsasMm": 20,
+      "anchoCierreMm": 18
+    },
+    {
+      "id": "negro",
+      "nombre": "Cuero negro",
+      "tipo": "Correa",
+      "material": "Ternera negra mate con forro a tono",
+      "anclaje": "Recto · pasador rápido",
+      "cierre": "Hebilla de ardillón",
+      "anchoAsasMm": 20,
+      "anchoCierreMm": 16
+    },
+    {
+      "id": "A",
+      "nombre": "Órbita",
+      "tipo": "Brazalete",
+      "material": "Acero 316L satinado y pulido",
+      "anclaje": "Terminal A específico para cada caja",
+      "cierre": "Mariposa",
+      "anchoAsasMm": 20,
+      "anchoCierreMm": 16
+    },
+    {
+      "id": "B",
+      "nombre": "Vector",
+      "tipo": "Brazalete",
+      "material": "Titanio grado 2 satinado",
+      "anclaje": "Terminal B específico para cada caja",
+      "cierre": "Desplegable con microajuste",
+      "anchoAsasMm": 20,
+      "anchoCierreMm": 18
+    },
+    {
+      "id": "C",
+      "nombre": "Umbral",
+      "tipo": "Brazalete",
+      "material": "Acero 316L cepillado",
+      "anclaje": "Terminal C específico para cada caja",
+      "cierre": "Mariposa",
+      "anchoAsasMm": 20,
+      "anchoCierreMm": 16
+    },
+    {
+      "id": "D",
+      "nombre": "Horizonte",
+      "tipo": "Brazalete",
+      "material": "Titanio grado 2 satinado",
+      "anclaje": "Terminal D específico para cada caja",
+      "cierre": "Desplegable con microajuste",
+      "anchoAsasMm": 20,
+      "anchoCierreMm": 18
+    }
+  ],
+  "lens": [
+    {
+      "sku": "DL-01",
+      "slug": "cenit-dl-01",
+      "nombre": "Cénit",
+      "categoria": "lentes",
+      "tipo": "Aviador de doble puente",
+      "descripcion": "Dos barras finas unen los aros de titanio. El contorno cae hacia las mejillas y se afina al llegar a las sienes.",
+      "precioObjetivoCOP": 489000,
+      "material": "Titanio y cuero",
+      "medidas": "56 × 16 × 140 mm",
+      "colores": [
+        {
+          "nombre": "Oro viejo",
+          "hex": "#C6A273"
+        },
+        {
+          "nombre": "Grafito",
+          "hex": "#514E4B"
+        },
+        {
+          "nombre": "Paladio",
+          "hex": "#B2B3AD"
+        }
+      ],
+      "detalles": [
+        {
+          "titulo": "Frente",
+          "texto": "El perfil de gota deja más altura en la mitad exterior."
+        },
+        {
+          "titulo": "Puentes",
+          "texto": "La línea recta superior acompaña la curva del arco nasal."
+        },
+        {
+          "titulo": "Acento",
+          "texto": "Los terminales de cuero café contrastan con el metal. Se presenta en un estuche de cuero."
+        }
+      ],
+      "partes": [
+        {
+          "titulo": "Aros",
+          "texto": "Dos perfiles delgados siguen el borde de los cristales ahumados."
+        },
+        {
+          "titulo": "Apoyo",
+          "texto": "Las plaquetas se sujetan con brazos curvos de metal."
+        },
+        {
+          "titulo": "Varillas",
+          "texto": "Una pieza de cuero remata cada extremo de titanio."
+        }
+      ]
+    },
+    {
+      "sku": "DL-02",
+      "slug": "alameda-dl-02",
+      "nombre": "Alameda",
+      "categoria": "lentes",
+      "tipo": "Panto de acetato",
+      "descripcion": "La curva baja y redonda del panto se encuentra con una ceja casi recta. Dos remaches marcan cada extremo.",
+      "precioObjetivoCOP": 369000,
+      "material": "Acetato y cuero",
+      "medidas": "48 × 21 × 140 mm",
+      "colores": [
+        {
+          "nombre": "Granate",
+          "hex": "#681D1A"
+        },
+        {
+          "nombre": "Musgo",
+          "hex": "#444833"
+        },
+        {
+          "nombre": "Carbón",
+          "hex": "#292828"
+        }
+      ],
+      "detalles": [
+        {
+          "titulo": "Silueta",
+          "texto": "La parte superior se aplana sobre las curvas del aro."
+        },
+        {
+          "titulo": "Perfil",
+          "texto": "La abertura del puente se ensancha cerca de los apoyos."
+        },
+        {
+          "titulo": "Contraste",
+          "texto": "El cuero oscuro continúa el tono cálido de la montura. Se presenta en un estuche de cuero."
+        }
+      ],
+      "partes": [
+        {
+          "titulo": "Frente",
+          "texto": "El acetato forma el borde y el puente ancho."
+        },
+        {
+          "titulo": "Remaches",
+          "texto": "Dos puntos de metal señalan el arranque de cada varilla."
+        },
+        {
+          "titulo": "Terminales",
+          "texto": "El revestimiento de cuero sigue la curva del extremo."
+        }
+      ]
+    },
+    {
+      "sku": "DL-03",
+      "slug": "arista-dl-03",
+      "nombre": "Arista",
+      "categoria": "lentes",
+      "tipo": "Rectangular de perfil ancho",
+      "descripcion": "Un rectángulo bajo con las esquinas suaves. La línea gruesa de las cejas da paso a un canto más fino en la base.",
+      "precioObjetivoCOP": 395000,
+      "material": "Acetato y cuero",
+      "medidas": "53 × 18 × 142 mm",
+      "colores": [
+        {
+          "nombre": "Carbón",
+          "hex": "#212226"
+        },
+        {
+          "nombre": "Ámbar",
+          "hex": "#934C27"
+        },
+        {
+          "nombre": "Petróleo",
+          "hex": "#17464A"
+        }
+      ],
+      "detalles": [
+        {
+          "titulo": "Horizontalidad",
+          "texto": "La montura se extiende hacia los laterales con poco recorrido vertical."
+        },
+        {
+          "titulo": "Sombras",
+          "texto": "El bisel pulido perfila el frente ancho."
+        },
+        {
+          "titulo": "Detalle",
+          "texto": "El metal claro destaca en los extremos del acetato. Se presenta en un estuche de cuero."
+        }
+      ],
+      "partes": [
+        {
+          "titulo": "Perfil",
+          "texto": "El aro gana espesor en la parte superior."
+        },
+        {
+          "titulo": "Puente",
+          "texto": "La unión de acetato prolonga la línea de la ceja."
+        },
+        {
+          "titulo": "Bisagra",
+          "texto": "Un eje vertical une cada varilla con su extremo lateral."
+        }
+      ]
+    },
+    {
+      "sku": "DL-04",
+      "slug": "orbe-dl-04",
+      "nombre": "Orbe",
+      "categoria": "lentes",
+      "tipo": "Redondo de aro fino",
+      "descripcion": "Dos círculos de titanio y un puente alto dibujan una montura compacta. Las varillas llevan cuero oscuro en los extremos.",
+      "precioObjetivoCOP": 445000,
+      "material": "Titanio y cuero",
+      "medidas": "46 × 22 × 138 mm",
+      "colores": [
+        {
+          "nombre": "Champaña",
+          "hex": "#C5A682"
+        },
+        {
+          "nombre": "Peltre",
+          "hex": "#7A7976"
+        },
+        {
+          "nombre": "Cobre",
+          "hex": "#A86B52"
+        }
+      ],
+      "detalles": [
+        {
+          "titulo": "Proporción",
+          "texto": "Los cristales circulares quedan separados por un puente amplio."
+        },
+        {
+          "titulo": "Línea",
+          "texto": "El arco central nace por encima de la mitad del aro."
+        },
+        {
+          "titulo": "Color",
+          "texto": "El gris verdoso de los cristales acompaña el brillo del metal. Se presenta en un estuche de cuero."
+        }
+      ],
+      "partes": [
+        {
+          "titulo": "Aro",
+          "texto": "Un perfil continuo enmarca cada cristal."
+        },
+        {
+          "titulo": "Plaquetas",
+          "texto": "Dos pequeños apoyos se separan del frente mediante brazos metálicos."
+        },
+        {
+          "titulo": "Extremos",
+          "texto": "Las varillas finas terminan en una curva forrada de cuero."
+        }
+      ]
+    },
+    {
+      "sku": "DL-05",
+      "slug": "vela-dl-05",
+      "nombre": "Vela",
+      "categoria": "lentes",
+      "tipo": "Mariposa ascendente",
+      "descripcion": "Las esquinas exteriores se elevan sobre un frente de acetato. El borde inferior desciende en una curva larga hasta el puente.",
+      "precioObjetivoCOP": 425000,
+      "material": "Acetato y cuero",
+      "medidas": "53 × 17 × 142 mm",
+      "colores": [
+        {
+          "nombre": "Ciruela",
+          "hex": "#532735"
+        },
+        {
+          "nombre": "Negro",
+          "hex": "#201E1D"
+        },
+        {
+          "nombre": "Miel",
+          "hex": "#A9612F"
+        }
+      ],
+      "detalles": [
+        {
+          "titulo": "Contorno",
+          "texto": "La forma de mariposa dirige la atención a las sienes."
+        },
+        {
+          "titulo": "Remate",
+          "texto": "Dos puntos de metal acentúan el extremo alto de cada aro."
+        },
+        {
+          "titulo": "Acabado",
+          "texto": "Un canto pulido recoge una línea fina de luz. Se presenta en un estuche de cuero."
+        }
+      ],
+      "partes": [
+        {
+          "titulo": "Frente",
+          "texto": "El arco superior aumenta de grosor al acercarse a cada bisagra."
+        },
+        {
+          "titulo": "Puente",
+          "texto": "Una pieza ancha de acetato une las curvas interiores."
+        },
+        {
+          "titulo": "Terminales",
+          "texto": "El cuero remata el tramo curvo de las varillas."
+        }
+      ]
+    },
+    {
+      "sku": "DL-06",
+      "slug": "prisma-dl-06",
+      "nombre": "Prisma",
+      "categoria": "lentes",
+      "tipo": "Geométrico de ocho lados",
+      "descripcion": "Ocho lados y vértices suavizados dibujan el contorno de cada cristal. Un solo puente elevado marca el centro.",
+      "precioObjetivoCOP": 465000,
+      "material": "Acero inoxidable y cuero",
+      "medidas": "50 × 20 × 140 mm",
+      "colores": [
+        {
+          "nombre": "Peltre",
+          "hex": "#737579"
+        },
+        {
+          "nombre": "Bronce",
+          "hex": "#A17A51"
+        },
+        {
+          "nombre": "Negro",
+          "hex": "#323236"
+        }
+      ],
+      "detalles": [
+        {
+          "titulo": "Facetas",
+          "texto": "Los lados cortos de las esquinas rompen el contorno rectangular."
+        },
+        {
+          "titulo": "Luz",
+          "texto": "El aro fino alterna reflejos en cada cambio de dirección."
+        },
+        {
+          "titulo": "Equilibrio",
+          "texto": "La curva del puente suaviza las líneas rectas del frente. Se presenta en un estuche de cuero."
+        }
+      ],
+      "partes": [
+        {
+          "titulo": "Aro",
+          "texto": "El perfil metálico conserva ocho tramos definidos."
+        },
+        {
+          "titulo": "Apoyo nasal",
+          "texto": "Las plaquetas descansan sobre dos brazos independientes."
+        },
+        {
+          "titulo": "Varillas",
+          "texto": "Cada varilla termina en un tramo de cuero con pespunte fino."
+        }
+      ]
+    },
+    {
+      "sku": "DL-07",
+      "slug": "duna-dl-07",
+      "nombre": "Duna",
+      "categoria": "lentes",
+      "tipo": "Cuadrado amplio",
+      "descripcion": "Un frente de acetato de gran altura, con esquinas amplias y una leve inclinación hacia la base. El cuero se reserva para los terminales.",
+      "precioObjetivoCOP": 415000,
+      "material": "Acetato y cuero",
+      "medidas": "54 × 18 × 145 mm",
+      "colores": [
+        {
+          "nombre": "Coñac",
+          "hex": "#994222"
+        },
+        {
+          "nombre": "Oliva",
+          "hex": "#474D32"
+        },
+        {
+          "nombre": "Vino",
+          "hex": "#511D20"
+        }
+      ],
+      "detalles": [
+        {
+          "titulo": "Volumen",
+          "texto": "El borde ancho sigue una silueta cuadrada."
+        },
+        {
+          "titulo": "Contorno",
+          "texto": "Las curvas largas de las esquinas suavizan la base del aro."
+        },
+        {
+          "titulo": "Acabado",
+          "texto": "El bisel deja una franja de luz sobre el color del acetato. Se presenta en un estuche de cuero."
+        }
+      ],
+      "partes": [
+        {
+          "titulo": "Montura",
+          "texto": "El perfil profundo envuelve los cristales ahumados."
+        },
+        {
+          "titulo": "Puente",
+          "texto": "La unión central sigue el acabado del frente."
+        },
+        {
+          "titulo": "Articulación",
+          "texto": "Dos remaches por lado señalan las bisagras."
+        }
+      ]
+    },
+    {
+      "sku": "DL-08",
+      "slug": "atrio-dl-08",
+      "nombre": "Atrio",
+      "categoria": "lentes",
+      "tipo": "Ceja de acetato sobre metal",
+      "descripcion": "Una ceja de acetato recorre la parte superior de cada cristal. Debajo, un fino aro de metal deja el borde inferior a la vista.",
+      "precioObjetivoCOP": 495000,
+      "material": "Acetato, acero inoxidable y cuero",
+      "medidas": "51 × 19 × 140 mm",
+      "colores": [
+        {
+          "nombre": "Ébano",
+          "hex": "#282423"
+        },
+        {
+          "nombre": "Granate",
+          "hex": "#681D1A"
+        },
+        {
+          "nombre": "Petróleo",
+          "hex": "#17464A"
+        }
+      ],
+      "detalles": [
+        {
+          "titulo": "Contraste",
+          "texto": "Un trazo de color se superpone al marco de metal."
+        },
+        {
+          "titulo": "Puente",
+          "texto": "La unión central conserva el tono metálico del borde inferior."
+        },
+        {
+          "titulo": "Silueta",
+          "texto": "La base redondeada recoge el ancho de la ceja. Se presenta en un estuche de cuero."
+        }
+      ],
+      "partes": [
+        {
+          "titulo": "Borde",
+          "texto": "Cada aro combina un perfil metálico con una pieza superior de acetato."
+        },
+        {
+          "titulo": "Plaquetas",
+          "texto": "Dos soportes curvos nacen en la parte interior de los aros."
+        },
+        {
+          "titulo": "Bisagra",
+          "texto": "Un eje de metal articula la unión de la ceja y la varilla."
+        }
+      ]
+    },
+    {
+      "sku": "DL-09",
+      "slug": "faro-dl-09",
+      "nombre": "Faro",
+      "categoria": "lentes",
+      "tipo": "Navegador de doble barra",
+      "descripcion": "El doble puente prolonga las líneas horizontales de unos cristales rectangulares. El radio de las esquinas suaviza el marco de titanio.",
+      "precioObjetivoCOP": 515000,
+      "material": "Titanio y cuero",
+      "medidas": "56 × 17 × 145 mm",
+      "colores": [
+        {
+          "nombre": "Paladio",
+          "hex": "#B2B3AD"
+        },
+        {
+          "nombre": "Cobre",
+          "hex": "#AF7452"
+        },
+        {
+          "nombre": "Grafito",
+          "hex": "#46474A"
+        }
+      ],
+      "detalles": [
+        {
+          "titulo": "Geometría",
+          "texto": "La base casi plana distingue este perfil del aviador de gota."
+        },
+        {
+          "titulo": "Centro",
+          "texto": "Dos barras dejan un espacio abierto sobre el apoyo nasal."
+        },
+        {
+          "titulo": "Color",
+          "texto": "El cristal gris azulado contrasta con el cuero de las puntas. Se presenta en un estuche de cuero."
+        }
+      ],
+      "partes": [
+        {
+          "titulo": "Puentes",
+          "texto": "El travesaño superior acompaña al arco que une los aros."
+        },
+        {
+          "titulo": "Bisagras",
+          "texto": "El eje y sus tornillos quedan en los extremos exteriores."
+        },
+        {
+          "titulo": "Terminales",
+          "texto": "Una funda de cuero sigue la curva de cada varilla."
+        }
+      ]
+    },
+    {
+      "sku": "DL-10",
+      "slug": "senda-dl-10",
+      "nombre": "Senda",
+      "categoria": "lentes",
+      "tipo": "Ovalado bajo",
+      "descripcion": "Un óvalo alargado en acetato, con una curva continua y un puente corto. Las varillas repiten el perfil bajo del frente.",
+      "precioObjetivoCOP": 355000,
+      "material": "Acetato y cuero",
+      "medidas": "51 × 20 × 139 mm",
+      "colores": [
+        {
+          "nombre": "Musgo",
+          "hex": "#414932"
+        },
+        {
+          "nombre": "Granate",
+          "hex": "#681D1A"
+        },
+        {
+          "nombre": "Café",
+          "hex": "#52352A"
+        }
+      ],
+      "detalles": [
+        {
+          "titulo": "Silueta",
+          "texto": "La curva se estrecha en las sienes y se abre junto al puente."
+        },
+        {
+          "titulo": "Escala",
+          "texto": "Los cristales bajos dejan espacio sobre las mejillas."
+        },
+        {
+          "titulo": "Detalle",
+          "texto": "Los remaches pequeños se alinean con el eje horizontal. Se presenta en un estuche de cuero."
+        }
+      ],
+      "partes": [
+        {
+          "titulo": "Frente",
+          "texto": "El borde de acetato conserva un grosor regular."
+        },
+        {
+          "titulo": "Perfil",
+          "texto": "Un bisel recorre el aro por ambas caras."
+        },
+        {
+          "titulo": "Extremos",
+          "texto": "Las puntas de cuero se unen a las varillas mediante una virola."
+        }
+      ]
+    }
+  ],
+  "piel": [
+    {
+      "sku": "DB-01",
+      "slug": "estribo-db-01",
+      "nombre": "Estribo",
+      "categoria": "bolsos",
+      "tipo": "Bolso de viaje",
+      "descripcion": "Dos bandas de cuero abrazan el cuerpo flexible. La boca larga deja ver el equipaje de una sola vez.",
+      "precioObjetivoCOP": 1190000,
+      "material": "Cuero de grano natural y herrajes en tono latón",
+      "medidas": "50 × 29 × 24 cm",
+      "colores": [
+        {
+          "nombre": "Tabaco",
+          "hex": "#7c402a"
+        },
+        {
+          "nombre": "Verde inglés",
+          "hex": "#194137"
+        },
+        {
+          "nombre": "Azul noche",
+          "hex": "#1c2b43"
+        }
+      ],
+      "detalles": [
+        {
+          "titulo": "Fin de semana",
+          "texto": "La base ancha admite prendas dobladas y un neceser."
+        },
+        {
+          "titulo": "Acceso superior",
+          "texto": "La cremallera sigue el lomo de extremo a extremo."
+        },
+        {
+          "titulo": "En la mano",
+          "texto": "Las dos asas se reúnen por encima del cierre."
+        }
+      ],
+      "partes": [
+        {
+          "titulo": "Bandas",
+          "texto": "Dos refuerzos verticales reparten la carga de las asas."
+        },
+        {
+          "titulo": "Vivos",
+          "texto": "Un cordón de cuero perfila las costuras de ambos frentes."
+        },
+        {
+          "titulo": "Apoyos",
+          "texto": "Cuatro pies metálicos elevan la base."
+        }
+      ]
+    },
+    {
+      "sku": "DB-02",
+      "slug": "correo-db-02",
+      "nombre": "Correo",
+      "categoria": "bolsos",
+      "tipo": "Bandolera de silla",
+      "descripcion": "El borde redondeado y la lengüeta central toman la curva de una silla de montar. La solapa cubre todo el ancho.",
+      "precioObjetivoCOP": 690000,
+      "material": "Cuero granulado con ribetes lisos y metal dorado",
+      "medidas": "27 × 21 × 8 cm",
+      "colores": [
+        {
+          "nombre": "Coñac",
+          "hex": "#9e4e26"
+        },
+        {
+          "nombre": "Burdeos",
+          "hex": "#651d22"
+        },
+        {
+          "nombre": "Verde inglés",
+          "hex": "#194137"
+        }
+      ],
+      "detalles": [
+        {
+          "titulo": "Al hombro",
+          "texto": "La correa larga deja las manos libres en movimiento."
+        },
+        {
+          "titulo": "Formato diario",
+          "texto": "Un cuerpo poco profundo acerca la bolsa al torso."
+        },
+        {
+          "titulo": "Cierre frontal",
+          "texto": "El broche queda a la vista para abrirlo con una mano."
+        }
+      ],
+      "partes": [
+        {
+          "titulo": "Solapa",
+          "texto": "La pieza superior se solapa con el borde del cuerpo."
+        },
+        {
+          "titulo": "Anclajes",
+          "texto": "Las anillas laterales permiten que la correa pivote."
+        },
+        {
+          "titulo": "Lengüeta",
+          "texto": "Un refuerzo central recibe el broche metálico."
+        }
+      ]
+    },
+    {
+      "sku": "DB-03",
+      "slug": "consejo-db-03",
+      "nombre": "Consejo",
+      "categoria": "bolsos",
+      "tipo": "Portafolio de trabajo",
+      "descripcion": "Un maletín de perfil bajo con dos asas cortas. El bolsillo delantero dibuja una segunda línea sobre el cuero.",
+      "precioObjetivoCOP": 1090000,
+      "material": "Cuero de grano fino y herrajes en tono acero",
+      "medidas": "40 × 29 × 8 cm",
+      "colores": [
+        {
+          "nombre": "Azul noche",
+          "hex": "#1c2b43"
+        },
+        {
+          "nombre": "Castaño",
+          "hex": "#542d22"
+        },
+        {
+          "nombre": "Negro humo",
+          "hex": "#202024"
+        }
+      ],
+      "detalles": [
+        {
+          "titulo": "Documentos",
+          "texto": "El formato apaisado deja sitio para carpetas A4."
+        },
+        {
+          "titulo": "A mano",
+          "texto": "El bolsillo exterior recibe una libreta fina."
+        },
+        {
+          "titulo": "Trayecto",
+          "texto": "Las asas cortas mantienen el maletín cerca de la pierna."
+        }
+      ],
+      "partes": [
+        {
+          "titulo": "Esquineras",
+          "texto": "Dos piezas de cuero protegen los ángulos inferiores."
+        },
+        {
+          "titulo": "Boca",
+          "texto": "Un cierre de dientes metálicos recorre el borde superior."
+        },
+        {
+          "titulo": "Soportes",
+          "texto": "Las asas terminan en cuatro apliques con remaches."
+        }
+      ]
+    },
+    {
+      "sku": "DB-04",
+      "slug": "pabellon-db-04",
+      "nombre": "Pabellón",
+      "categoria": "bolsos",
+      "tipo": "Mochila urbana",
+      "descripcion": "Una bóveda de cuero corona dos volúmenes escalonados. Una cinta de club distingue el bolsillo delantero.",
+      "precioObjetivoCOP": 990000,
+      "material": "Cuero granulado y cinta tejida",
+      "medidas": "31 × 42 × 15 cm",
+      "colores": [
+        {
+          "nombre": "Verde inglés",
+          "hex": "#194137"
+        },
+        {
+          "nombre": "Negro humo",
+          "hex": "#202024"
+        },
+        {
+          "nombre": "Azul noche",
+          "hex": "#1c2b43"
+        }
+      ],
+      "detalles": [
+        {
+          "titulo": "Recorrido",
+          "texto": "Los dos tirantes dejan las manos libres."
+        },
+        {
+          "titulo": "Acceso rápido",
+          "texto": "Un bolsillo exterior separa los objetos pequeños del equipaje."
+        },
+        {
+          "titulo": "De paso",
+          "texto": "Un asa corta permite recogerla de un banco."
+        }
+      ],
+      "partes": [
+        {
+          "titulo": "Bóveda",
+          "texto": "La cremallera principal sigue los hombros redondeados."
+        },
+        {
+          "titulo": "Bolsillo",
+          "texto": "Un fuelle aporta volumen al compartimento delantero."
+        },
+        {
+          "titulo": "Espalda",
+          "texto": "Los tirantes se ensanchan sobre los hombros."
+        }
+      ]
+    },
+    {
+      "sku": "DB-05",
+      "slug": "tribuna-db-05",
+      "nombre": "Tribuna",
+      "categoria": "bolsos",
+      "tipo": "Bolso abierto de hombro",
+      "descripcion": "Lona marfil entre tiras largas de cuero. La base recogida se abre hacia una boca ancha, como en las bolsas de cancha.",
+      "precioObjetivoCOP": 790000,
+      "material": "Lona de algodón y cuero de grano natural",
+      "medidas": "38 × 36 × 14 cm",
+      "colores": [
+        {
+          "nombre": "Castaño",
+          "hex": "#542d22"
+        },
+        {
+          "nombre": "Burdeos",
+          "hex": "#651d22"
+        },
+        {
+          "nombre": "Verde inglés",
+          "hex": "#194137"
+        }
+      ],
+      "detalles": [
+        {
+          "titulo": "Día de partido",
+          "texto": "La boca abierta permite sacar y guardar prendas entre juegos."
+        },
+        {
+          "titulo": "Al hombro",
+          "texto": "Las asas altas dejan espacio para llevarlo sobre una chaqueta."
+        },
+        {
+          "titulo": "Contraste",
+          "texto": "La lona clara resalta el tono elegido para el cuero."
+        }
+      ],
+      "partes": [
+        {
+          "titulo": "Zócalo",
+          "texto": "La pieza inferior de cuero recoge la base."
+        },
+        {
+          "titulo": "Tirantes",
+          "texto": "Las tiras verticales continúan el trazado de las asas."
+        },
+        {
+          "titulo": "Boca",
+          "texto": "Un ribete de cuero remata el borde superior."
+        }
+      ]
+    },
+    {
+      "sku": "DB-06",
+      "slug": "relevo-db-06",
+      "nombre": "Relevo",
+      "categoria": "bolsos",
+      "tipo": "Bolso cilíndrico de club",
+      "descripcion": "Un cuerpo de barril con extremos circulares y cintas de carreras. El contraste de los vivos recupera el color de los vestuarios de club.",
+      "precioObjetivoCOP": 890000,
+      "material": "Cuero flexible, cinta tejida y metal en tono acero",
+      "medidas": "45 × 25 × 25 cm",
+      "colores": [
+        {
+          "nombre": "Azul petróleo",
+          "hex": "#153947"
+        },
+        {
+          "nombre": "Burdeos",
+          "hex": "#651d22"
+        },
+        {
+          "nombre": "Castaño",
+          "hex": "#542d22"
+        }
+      ],
+      "detalles": [
+        {
+          "titulo": "Entrenamiento",
+          "texto": "La sección circular recibe ropa enrollada y una toalla."
+        },
+        {
+          "titulo": "De mano",
+          "texto": "Dos asas cortas equilibran el bulto."
+        },
+        {
+          "titulo": "Identidad",
+          "texto": "Dos cintas a rayas destacan sobre el cuero."
+        }
+      ],
+      "partes": [
+        {
+          "titulo": "Testeros",
+          "texto": "Dos piezas circulares cierran el barril."
+        },
+        {
+          "titulo": "Bordes",
+          "texto": "Un vivo claro recorre el contorno de cada extremo."
+        },
+        {
+          "titulo": "Apertura",
+          "texto": "La cremallera ocupa el eje superior del cilindro."
+        }
+      ]
+    },
+    {
+      "sku": "DB-07",
+      "slug": "fairway-db-07",
+      "nombre": "Fairway",
+      "categoria": "bolsos",
+      "tipo": "Bolsa de golf de paseo",
+      "descripcion": "Un formato estrecho para salir al campo con una selección de palos. El cuello abierto y la base reforzada enmarcan el bolsillo alargado.",
+      "precioObjetivoCOP": 1680000,
+      "material": "Cuero granulado y refuerzos en contraste",
+      "medidas": "21 × 88 × 19 cm",
+      "colores": [
+        {
+          "nombre": "Verde inglés",
+          "hex": "#194137"
+        },
+        {
+          "nombre": "Castaño",
+          "hex": "#542d22"
+        },
+        {
+          "nombre": "Burdeos",
+          "hex": "#651d22"
+        }
+      ],
+      "detalles": [
+        {
+          "titulo": "Media vuelta",
+          "texto": "El perfil estrecho está pensado para un juego reducido de palos."
+        },
+        {
+          "titulo": "Accesorios",
+          "texto": "El bolsillo frontal recoge bolas, guantes y tees."
+        },
+        {
+          "titulo": "Transporte",
+          "texto": "Una correa lateral permite cargar la bolsa al hombro."
+        }
+      ],
+      "partes": [
+        {
+          "titulo": "Boca",
+          "texto": "Un divisor separa los grupos de palos."
+        },
+        {
+          "titulo": "Cuerpo",
+          "texto": "Dos bandas rodean el tubo de cuero."
+        },
+        {
+          "titulo": "Pie",
+          "texto": "Una base oscura protege el extremo apoyado en el suelo."
+        }
+      ]
+    },
+    {
+      "sku": "DB-08",
+      "slug": "reves-db-08",
+      "nombre": "Revés",
+      "categoria": "bolsos",
+      "tipo": "Raquetero individual",
+      "descripcion": "La curva del marco continúa hacia la empuñadura en una funda integral con el perfil de una raqueta clásica.",
+      "precioObjetivoCOP": 850000,
+      "material": "Cuero de grano fino y ribete contrastado",
+      "medidas": "32 × 72 × 5 cm",
+      "colores": [
+        {
+          "nombre": "Burdeos",
+          "hex": "#651d22"
+        },
+        {
+          "nombre": "Verde inglés",
+          "hex": "#194137"
+        },
+        {
+          "nombre": "Azul noche",
+          "hex": "#1c2b43"
+        }
+      ],
+      "detalles": [
+        {
+          "titulo": "Una raqueta",
+          "texto": "La silueta sigue la cabeza, el puente y la empuñadura."
+        },
+        {
+          "titulo": "En camino",
+          "texto": "Una cinta posterior permite llevar la funda al hombro."
+        },
+        {
+          "titulo": "Cancha",
+          "texto": "Una franja deportiva señala el arranque de la garganta."
+        }
+      ],
+      "partes": [
+        {
+          "titulo": "Perfil",
+          "texto": "Un vivo claro acentúa el contorno curvo."
+        },
+        {
+          "titulo": "Cierre",
+          "texto": "La cremallera recorre el perímetro del cabezal."
+        },
+        {
+          "titulo": "Cuello",
+          "texto": "Una pieza transversal refuerza la unión con el mango."
+        }
+      ]
+    },
+    {
+      "sku": "DB-09",
+      "slug": "vector-db-09",
+      "nombre": "Vector",
+      "categoria": "bolsos",
+      "tipo": "Bolso cruzado compacto",
+      "descripcion": "Dos compartimentos escalonados y una cinta ancha para llevar lo imprescindible cerca del cuerpo.",
+      "precioObjetivoCOP": 590000,
+      "material": "Cuero granulado y cinta técnica",
+      "medidas": "24 × 16 × 7 cm",
+      "colores": [
+        {
+          "nombre": "Negro humo",
+          "hex": "#202024"
+        },
+        {
+          "nombre": "Azul noche",
+          "hex": "#1c2b43"
+        },
+        {
+          "nombre": "Azul petróleo",
+          "hex": "#153947"
+        }
+      ],
+      "detalles": [
+        {
+          "titulo": "Paseo",
+          "texto": "La cinta cruza el torso y reparte el peso."
+        },
+        {
+          "titulo": "Dos niveles",
+          "texto": "El bolsillo frontal mantiene las llaves separadas del teléfono."
+        },
+        {
+          "titulo": "Movimiento",
+          "texto": "Las anillas orientan la cinta al cambiar de posición."
+        }
+      ],
+      "partes": [
+        {
+          "titulo": "Correa",
+          "texto": "Una hebilla plana recoge el paso de la cinta."
+        },
+        {
+          "titulo": "Exterior",
+          "texto": "El bolsillo frontal sobresale sobre el cuerpo principal."
+        },
+        {
+          "titulo": "Tiradores",
+          "texto": "Las lengüetas de cuero prolongan los cursores metálicos."
+        }
+      ]
+    },
+    {
+      "sku": "DB-10",
+      "slug": "botica-db-10",
+      "nombre": "Botica",
+      "categoria": "bolsos",
+      "tipo": "Maletín de bastidor",
+      "descripcion": "El cierre de boquilla de los antiguos maletines médicos reúne dos costados curvos bajo un asa única.",
+      "precioObjetivoCOP": 1290000,
+      "material": "Cuero de grano natural y marco en tono latón",
+      "medidas": "37 × 25 × 18 cm",
+      "colores": [
+        {
+          "nombre": "Castaño",
+          "hex": "#542d22"
+        },
+        {
+          "nombre": "Coñac",
+          "hex": "#9e4e26"
+        },
+        {
+          "nombre": "Burdeos",
+          "hex": "#651d22"
+        }
+      ],
+      "detalles": [
+        {
+          "titulo": "Apertura",
+          "texto": "La boquilla permite separar ambos lados de la boca."
+        },
+        {
+          "titulo": "De mano",
+          "texto": "Un asa centrada acompaña el perfil del marco."
+        },
+        {
+          "titulo": "Equipaje",
+          "texto": "La base amplia reserva espacio para objetos voluminosos."
+        }
+      ],
+      "partes": [
+        {
+          "titulo": "Marco",
+          "texto": "Dos perfiles metálicos se encuentran bajo el asa."
+        },
+        {
+          "titulo": "Cerrojo",
+          "texto": "Una placa central reúne las dos hojas de la boquilla."
+        },
+        {
+          "titulo": "Suelo",
+          "texto": "Los pies metálicos separan el cuero de la superficie."
+        }
+      ]
+    },
+    {
+      "sku": "DC-01",
+      "slug": "salida-dc-01",
+      "nombre": "Salida",
+      "categoria": "carteras",
+      "tipo": "Tarjetero horizontal",
+      "descripcion": "Tres cortes escalonados dejan ver los cantos de las tarjetas. Una franja vertical de club marca el extremo izquierdo.",
+      "precioObjetivoCOP": 169000,
+      "material": "Cuero fino con inserto de cinta tejida",
+      "medidas": "10,5 × 7,3 × 0,7 cm",
+      "colores": [
+        {
+          "nombre": "Verde inglés",
+          "hex": "#194137"
+        },
+        {
+          "nombre": "Coñac",
+          "hex": "#9e4e26"
+        },
+        {
+          "nombre": "Burdeos",
+          "hex": "#651d22"
+        }
+      ],
+      "detalles": [
+        {
+          "titulo": "En el bolsillo",
+          "texto": "El formato plano ocupa poco espacio."
+        },
+        {
+          "titulo": "Lectura rápida",
+          "texto": "Los escalones ayudan a distinguir las tarjetas."
+        },
+        {
+          "titulo": "Orientación",
+          "texto": "La cinta lateral permite reconocer el frente."
+        }
+      ],
+      "partes": [
+        {
+          "titulo": "Ranuras",
+          "texto": "Los bordes superiores trazan una curva leve."
+        },
+        {
+          "titulo": "Costura",
+          "texto": "El hilo recorre los costados y la base."
+        },
+        {
+          "titulo": "Remate",
+          "texto": "Los cantos se definen en un tono más oscuro."
+        }
+      ]
+    },
+    {
+      "sku": "DC-02",
+      "slug": "folio-dc-02",
+      "nombre": "Folio",
+      "categoria": "carteras",
+      "tipo": "Billetera de dos cuerpos",
+      "descripcion": "Una solapa estrecha cierra dos hojas de cuero. El broche metálico queda enmarcado por una segunda línea de hilo.",
+      "precioObjetivoCOP": 259000,
+      "material": "Cuero granulado y broche en tono latón",
+      "medidas": "11 × 9 × 1,9 cm",
+      "colores": [
+        {
+          "nombre": "Tabaco",
+          "hex": "#7c402a"
+        },
+        {
+          "nombre": "Castaño",
+          "hex": "#542d22"
+        },
+        {
+          "nombre": "Negro humo",
+          "hex": "#202024"
+        }
+      ],
+      "detalles": [
+        {
+          "titulo": "Uso diario",
+          "texto": "El formato horizontal sigue la forma del bolsillo."
+        },
+        {
+          "titulo": "Cierre",
+          "texto": "Una lengüeta mantiene reunidas las dos hojas."
+        },
+        {
+          "titulo": "Billetes",
+          "texto": "El despliegue ofrece el ancho de una cartera tradicional."
+        }
+      ],
+      "partes": [
+        {
+          "titulo": "Lomo",
+          "texto": "El pliegue izquierdo forma una curva continua."
+        },
+        {
+          "titulo": "Broche",
+          "texto": "Un botón a presión remata el extremo de la lengüeta."
+        },
+        {
+          "titulo": "Contorno",
+          "texto": "Una costura fina sigue las esquinas redondeadas."
+        }
+      ]
+    },
+    {
+      "sku": "DC-03",
+      "slug": "aduana-dc-03",
+      "nombre": "Aduana",
+      "categoria": "carteras",
+      "tipo": "Portapasaporte",
+      "descripcion": "Una cubierta vertical con un bolsillo exterior oblicuo para llevar el documento y la tarjeta de embarque juntos.",
+      "precioObjetivoCOP": 295000,
+      "material": "Cuero de grano fino con detalles en metal",
+      "medidas": "10,5 × 14,6 × 1,3 cm",
+      "colores": [
+        {
+          "nombre": "Azul noche",
+          "hex": "#1c2b43"
+        },
+        {
+          "nombre": "Coñac",
+          "hex": "#9e4e26"
+        },
+        {
+          "nombre": "Verde inglés",
+          "hex": "#194137"
+        }
+      ],
+      "detalles": [
+        {
+          "titulo": "Viaje",
+          "texto": "El formato vertical sigue el documento de viaje."
+        },
+        {
+          "titulo": "Acceso",
+          "texto": "La boca inclinada deja asomar el extremo del pase."
+        },
+        {
+          "titulo": "Protección",
+          "texto": "La cubierta recoge los bordes del pasaporte."
+        }
+      ],
+      "partes": [
+        {
+          "titulo": "Pliegue",
+          "texto": "El canto izquierdo une ambas cubiertas."
+        },
+        {
+          "titulo": "Bolsillo",
+          "texto": "Un paño diagonal forma el alojamiento exterior."
+        },
+        {
+          "titulo": "Esquinas",
+          "texto": "Dos cantoneras metálicas rematan el borde libre."
+        }
+      ]
+    },
+    {
+      "sku": "DC-04",
+      "slug": "latitud-dc-04",
+      "nombre": "Latitud",
+      "categoria": "carteras",
+      "tipo": "Cartera de viaje con cremallera",
+      "descripcion": "Un perfil largo con cierre perimetral y una pequeña correa de muñeca. El tirador sigue la curva de la esquina.",
+      "precioObjetivoCOP": 389000,
+      "material": "Cuero natural y cremallera metálica",
+      "medidas": "19,8 × 10,5 × 2,4 cm",
+      "colores": [
+        {
+          "nombre": "Burdeos",
+          "hex": "#651d22"
+        },
+        {
+          "nombre": "Negro humo",
+          "hex": "#202024"
+        },
+        {
+          "nombre": "Azul noche",
+          "hex": "#1c2b43"
+        }
+      ],
+      "detalles": [
+        {
+          "titulo": "En tránsito",
+          "texto": "El largo permite guardar billetes extendidos."
+        },
+        {
+          "titulo": "Cierre continuo",
+          "texto": "La cremallera une tres lados de la cartera."
+        },
+        {
+          "titulo": "A mano",
+          "texto": "Una correa lateral libera los dedos al viajar."
+        }
+      ],
+      "partes": [
+        {
+          "titulo": "Fuelle",
+          "texto": "El canto entre cubiertas da espacio al contenido."
+        },
+        {
+          "titulo": "Dientes",
+          "texto": "Una cinta oscura enmarca el cierre metálico."
+        },
+        {
+          "titulo": "Anilla",
+          "texto": "Una pieza articulada recibe la correa de muñeca."
+        }
+      ]
+    },
+    {
+      "sku": "DC-05",
+      "slug": "chukker-dc-05",
+      "nombre": "Chukker",
+      "categoria": "carteras",
+      "tipo": "Tarjetero con elástico",
+      "descripcion": "Una cinta de polo a tres bandas cruza dos placas verticales de cuero y retiene billetes doblados por fuera.",
+      "precioObjetivoCOP": 155000,
+      "material": "Cuero de grano natural con cinta elástica tejida",
+      "medidas": "7 × 10 × 1,1 cm",
+      "colores": [
+        {
+          "nombre": "Coñac",
+          "hex": "#9e4e26"
+        },
+        {
+          "nombre": "Azul noche",
+          "hex": "#1c2b43"
+        },
+        {
+          "nombre": "Verde inglés",
+          "hex": "#194137"
+        }
+      ],
+      "detalles": [
+        {
+          "titulo": "Consulta",
+          "texto": "El rebaje superior deja espacio para el pulgar."
+        },
+        {
+          "titulo": "Billetes",
+          "texto": "La cinta exterior sujeta el papel doblado."
+        },
+        {
+          "titulo": "Deportiva",
+          "texto": "Las franjas distinguen este formato de bolsillo."
+        }
+      ],
+      "partes": [
+        {
+          "titulo": "Banda",
+          "texto": "El elástico envuelve el ancho de la pieza."
+        },
+        {
+          "titulo": "Paneles",
+          "texto": "Dos caras de cuero delimitan la ranura principal."
+        },
+        {
+          "titulo": "Boca",
+          "texto": "Un corte central interrumpe la línea superior."
+        }
+      ]
+    },
+    {
+      "sku": "DC-06",
+      "slug": "palco-dc-06",
+      "nombre": "Palco",
+      "categoria": "carteras",
+      "tipo": "Billetera abierta de seis ranuras",
+      "descripcion": "Dos columnas simétricas ordenan las tarjetas a ambos lados de un lomo flexible. Aquí se muestra desplegada.",
+      "precioObjetivoCOP": 285000,
+      "material": "Cuero granulado con forro en contraste",
+      "medidas": "22 × 9 × 1,4 cm",
+      "colores": [
+        {
+          "nombre": "Castaño",
+          "hex": "#542d22"
+        },
+        {
+          "nombre": "Verde inglés",
+          "hex": "#194137"
+        },
+        {
+          "nombre": "Azul noche",
+          "hex": "#1c2b43"
+        }
+      ],
+      "detalles": [
+        {
+          "titulo": "Seis posiciones",
+          "texto": "Tres ranuras por hoja separan las tarjetas habituales."
+        },
+        {
+          "titulo": "Billetes",
+          "texto": "Una boca larga recorre la parte superior."
+        },
+        {
+          "titulo": "Formato abierto",
+          "texto": "Las medidas corresponden a la billetera extendida."
+        }
+      ],
+      "partes": [
+        {
+          "titulo": "Lomo",
+          "texto": "Un canal central permite acercar las dos hojas."
+        },
+        {
+          "titulo": "Capas",
+          "texto": "Los paños escalonados dejan visibles los bordes de cada ranura."
+        },
+        {
+          "titulo": "Costura",
+          "texto": "El perímetro de cada hoja queda rematado por separado."
+        }
+      ]
+    },
+    {
+      "sku": "DC-07",
+      "slug": "orbita-dc-07",
+      "nombre": "Órbita",
+      "categoria": "carteras",
+      "tipo": "Monedero circular",
+      "descripcion": "Una pastilla de cuero de canto generoso, con una cremallera que sigue el arco y una anilla en el lateral.",
+      "precioObjetivoCOP": 165000,
+      "material": "Cuero flexible y metal en tono latón",
+      "medidas": "8,6 × 8,6 × 2,2 cm",
+      "colores": [
+        {
+          "nombre": "Arcilla",
+          "hex": "#a44229"
+        },
+        {
+          "nombre": "Burdeos",
+          "hex": "#651d22"
+        },
+        {
+          "nombre": "Castaño",
+          "hex": "#542d22"
+        }
+      ],
+      "detalles": [
+        {
+          "titulo": "Monedas",
+          "texto": "El canto ancho aloja piezas pequeñas."
+        },
+        {
+          "titulo": "Llavero",
+          "texto": "Una anilla lateral permite reunirlo con las llaves."
+        },
+        {
+          "titulo": "Tacto",
+          "texto": "La sección redonda resulta fácil de reconocer en el bolsillo."
+        }
+      ],
+      "partes": [
+        {
+          "titulo": "Tapas",
+          "texto": "Dos discos de cuero enmarcan el cuerpo."
+        },
+        {
+          "titulo": "Cierre",
+          "texto": "Los dientes siguen el perfil circular."
+        },
+        {
+          "titulo": "Aro",
+          "texto": "Una presilla une la anilla al costado."
+        }
+      ]
+    },
+    {
+      "sku": "DC-08",
+      "slug": "sello-dc-08",
+      "nombre": "Sello",
+      "categoria": "carteras",
+      "tipo": "Cartera de sobre",
+      "descripcion": "El pliegue de un sobre de correspondencia se convierte en una solapa de cuero con un botón central.",
+      "precioObjetivoCOP": 199000,
+      "material": "Cuero liso y botón en tono latón",
+      "medidas": "11 × 7,8 × 1,5 cm",
+      "colores": [
+        {
+          "nombre": "Burdeos",
+          "hex": "#651d22"
+        },
+        {
+          "nombre": "Castaño",
+          "hex": "#542d22"
+        },
+        {
+          "nombre": "Coñac",
+          "hex": "#9e4e26"
+        }
+      ],
+      "detalles": [
+        {
+          "titulo": "Correspondencia",
+          "texto": "La punta de la solapa recoge el gesto de cerrar una carta."
+        },
+        {
+          "titulo": "Tarjetas",
+          "texto": "El cuerpo horizontal admite tarjetas y billetes doblados."
+        },
+        {
+          "titulo": "Acceso",
+          "texto": "Un único botón libera el frente completo."
+        }
+      ],
+      "partes": [
+        {
+          "titulo": "Solapa",
+          "texto": "Los dos cortes oblicuos convergen en el broche."
+        },
+        {
+          "titulo": "Cantos",
+          "texto": "Un borde oscuro dibuja las capas superpuestas."
+        },
+        {
+          "titulo": "Botón",
+          "texto": "Un remache circular centra el cierre a presión."
+        }
+      ]
+    },
+    {
+      "sku": "DC-09",
+      "slug": "pulsar-dc-09",
+      "nombre": "Pulsar",
+      "categoria": "carteras",
+      "tipo": "Tarjetero de expulsión",
+      "descripcion": "Un núcleo de metal asoma bajo una funda de cuero. La vista muestra las tarjetas desplegadas en escalera.",
+      "precioObjetivoCOP": 279000,
+      "material": "Cuero de grano fino y núcleo de aluminio",
+      "medidas": "6,6 × 10 × 1,5 cm",
+      "colores": [
+        {
+          "nombre": "Negro humo",
+          "hex": "#202024"
+        },
+        {
+          "nombre": "Azul petróleo",
+          "hex": "#153947"
+        },
+        {
+          "nombre": "Tabaco",
+          "hex": "#7c402a"
+        }
+      ],
+      "detalles": [
+        {
+          "titulo": "Selección",
+          "texto": "Las tarjetas se presentan a distintas alturas."
+        },
+        {
+          "titulo": "Mando",
+          "texto": "Una palanca inferior marca el punto de accionamiento."
+        },
+        {
+          "titulo": "Formato",
+          "texto": "Las medidas corresponden al cuerpo con las tarjetas recogidas."
+        }
+      ],
+      "partes": [
+        {
+          "titulo": "Núcleo",
+          "texto": "La caja metálica sostiene las tarjetas en vertical."
+        },
+        {
+          "titulo": "Funda",
+          "texto": "Una pieza de cuero protege el frente del módulo."
+        },
+        {
+          "titulo": "Palanca",
+          "texto": "Un mando corto sobresale bajo el bastidor."
+        }
+      ]
+    },
+    {
+      "sku": "DC-10",
+      "slug": "archivo-dc-10",
+      "nombre": "Archivo",
+      "categoria": "carteras",
+      "tipo": "Organizador de viaje abierto",
+      "descripcion": "Una cartera de dos hojas con huecos para documentos, tarjetas y un bolígrafo central. Se presenta extendida.",
+      "precioObjetivoCOP": 399000,
+      "material": "Cuero granulado con detalles en metal",
+      "medidas": "22 × 16 × 1,7 cm",
+      "colores": [
+        {
+          "nombre": "Azul petróleo",
+          "hex": "#153947"
+        },
+        {
+          "nombre": "Coñac",
+          "hex": "#9e4e26"
+        },
+        {
+          "nombre": "Verde inglés",
+          "hex": "#194137"
+        }
+      ],
+      "detalles": [
+        {
+          "titulo": "Itinerario",
+          "texto": "Una solapa alta recibe los documentos del viaje."
+        },
+        {
+          "titulo": "Consulta",
+          "texto": "Las ranuras de la hoja derecha ordenan las tarjetas."
+        },
+        {
+          "titulo": "Escritura",
+          "texto": "El bolígrafo central queda a mano para tomar notas."
+        }
+      ],
+      "partes": [
+        {
+          "titulo": "Presilla",
+          "texto": "Una banda de cuero rodea el bolígrafo en el lomo."
+        },
+        {
+          "titulo": "Hoja izquierda",
+          "texto": "Un corte inclinado abre el bolsillo alto."
+        },
+        {
+          "titulo": "Hoja derecha",
+          "texto": "Una serie de capas cortas forma las ranuras."
+        }
+      ]
+    }
+  ]
+}

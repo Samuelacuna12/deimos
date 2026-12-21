@@ -1,0 +1,132 @@
+(()=>{
+'use strict';
+const $=(sel,el=document)=>el.querySelector(sel),$$=(sel,el=document)=>Array.from(el.querySelectorAll(sel));
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches, scrollStyle=reduced?'instant':'smooth';
+const get=key=>catalogo.find(m=>m.sku===key), current=get(document.body.dataset.sku),home=document.body.classList.contains('home');
+const money=p=>'$'+p.toLocaleString('es-CO')+' COP';
+const go=id=>document.getElementById(id)?.scrollIntoView({behavior:scrollStyle});
+const once=(node,fn,margin='280px')=>{if(!node)return;let observer=new IntersectionObserver(entries=>{if(entries[0]?.isIntersecting){observer.disconnect();fn()}},{rootMargin:margin});observer.observe(node)};
+const cache={};
+function script(name){return cache[name]||=(new Promise((resolve,reject)=>{const s=document.createElement('script');s.onload=resolve;s.onerror=()=>{delete cache[name];reject()};s.src=name+'.js';document.head.append(s)}))}
+const header=$('#topbar'),fly=$('#drawer'),inner=$('#drawerbody'),sticky=$('#quickbuy');
+const jump=()=>{header.classList.toggle('filled',!home||scrollY>38);if(sticky){const show=$('.product-intro').getBoundingClientRect().bottom<0&&$('footer').getBoundingClientRect().top>innerHeight;sticky.toggleAttribute('inert',!show);sticky.classList.toggle('shown',show)}};
+addEventListener('scroll',jump,{passive:true});jump();
+$$('[data-jump]').forEach(b=>b.onclick=()=>go(b.dataset.jump));
+$('[data-top]').onclick=()=>scrollTo({top:0,behavior:scrollStyle});
+for(let d of [fly,$('#zoom')]){
+ $('[data-close]',d).onclick=()=>d.close();
+ d.addEventListener('click',e=>{const b=d.getBoundingClientRect();if(e.target===d&&(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom))d.close()})
+}
+function open(title,body){$('#drawer-title').textContent=title;inner.innerHTML=body;if(!fly.open)fly.showModal()}
+let saved=[];
+try{saved=JSON.parse(localStorage.getItem('deimos:fav')||'[]').filter(k=>get(k))}catch{}
+const showFav=()=>{
+ for(let b of $$('[data-heart]')){let on=saved.includes(b.dataset.heart),m=get(b.dataset.heart);b.setAttribute('aria-pressed',on);b.title=(on?'Quitar de favoritos · ':'Guardar · ')+m.nombre;b.setAttribute('aria-label',b.title)}
+ $('[data-saved]').classList.toggle('hasHearts',!!saved.length)
+};
+function result(m){return `<div class="hit"><a href="${m.url}"><img src="${m.imagenes.frente.src480}" alt=""><span><strong>${m.nombre}</strong><small>${m.tipo}</small>${money(m.precioObjetivoCOP)}</span></a><button data-heart="${m.sku}" class="iconbtn">${$('[data-saved]').innerHTML}</button></div>`}
+function favorites(){open('Favoritos',saved.length?saved.map(k=>result(get(k))).join(''):'<p>Guarda una pieza con el corazón para volver a verla aquí.</p><a class="link" href="relojes/index.html">Explorar relojes →</a>');showFav()}
+document.addEventListener('click',e=>{
+ const btn=e.target.closest('[data-heart]');if(!btn)return;
+ const key=btn.dataset.heart;saved=saved.includes(key)?saved.filter(k=>k!==key):[key,...saved];
+ try{localStorage.setItem('deimos:fav',JSON.stringify(saved))}catch{}
+ if(fly.open&&$('#drawer-title').textContent==='Favoritos')favorites();else showFav()
+});
+showFav();
+$('[data-saved]').onclick=favorites;
+$('[data-credits]').onclick=()=>open('Créditos','<div class="credits"><h3>Deimos</h3><p>Dirección de colección, emblema y piezas de DEIMOS. Imágenes de concepto y escenas de campaña creadas con asistencia de inteligencia artificial. Los modelos 3D son representaciones de diseño.</p><h3>Marte</h3><p>Textura de <a href="https://www.solarsystemscope.com/textures/" target="_blank" rel="noopener">Solar System Scope</a>, bajo licencia <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>. Proyección esférica, luz y color adaptados para DEIMOS. Datos orbitales de <a href="https://science.nasa.gov/mars/moons/deimos/" target="_blank" rel="noopener">NASA Science</a>.</p><h3>Tecnología</h3><p>Modelado interactivo con Three.js. La bolsa, los favoritos y tus reseñas se guardan en este navegador.</p></div>');
+$('#navbtn').onclick=()=>{open('Deimos','<nav class="mobilelinks">'+$('header nav').innerHTML+'<a href="index.html#universo">Ir al universo</a><a href="index.html#casa">La casa</a><button id="favs">Favoritos</button></nav>');$('#favs').onclick=favorites};
+inner.addEventListener('click',e=>{if(e.target.closest('a'))fly.close()});
+const normalize=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+$('[data-find]').onclick=()=>{
+ open('Buscar','<label><input type="search" id="query" aria-label="Buscar piezas" placeholder="Nombre, colección o material…"></label><div id="results" aria-live="polite"></div>');
+ const field=$('#query');
+ field.oninput=()=>{let term=normalize(field.value.trim()),hits=term?catalogo.filter(m=>{let words=normalize([m.sku,m.nombre,m.categoria,m.tipo,m.familia,m.descripcion,m.material,m.caja?.material,m.calibre?.id,m.esfera?.color,m.categoria==='relojes'?'automático':m.categoria==='lentes'?'gafas solar sol':'cuero',m.variantes.map(v=>v.nombre).join(' ')].join(' '));return term.split(/\s+/).every(t=>words.includes(t))}):['DM-C13','DL-01','DB-01','DC-01'].map(get);
+ $('#results').innerHTML='<p class="label">'+(term?hits.length+' resultados':'Selección de la casa')+'</p>'+hits.map(result).join('')+(!hits.length?'<p>Prueba con otro nombre o material.</p>':'');showFav()};
+ field.oninput();field.focus();
+};
+if(!reduced){for(let el of $$('.reveal')){el.classList.add('ready');once(el,()=>el.classList.add('entered'),'-4% 0px')}}
+if(home){
+ let index=0;const slides=$$('.slide'),hero=$('.hero');
+ const move=step=>{index=(index+step+slides.length)%slides.length;slides.forEach((s,i)=>{s.classList.toggle('active',i===index);s.inert=i!==index});$('#slide-n').textContent='0'+(index+1);$('.progress i').style.setProperty('--progress',(index+1)/slides.length)};
+ for(let b of $$('[data-slide]'))b.onclick=()=>move(+b.dataset.slide);
+ let x,y;hero.addEventListener('touchstart',e=>{x=e.touches[0].clientX;y=e.touches[0].clientY},{passive:true});
+ hero.addEventListener('touchend',e=>{let dx=e.changedTouches[0].clientX-x;if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(e.changedTouches[0].clientY-y))move(dx>0?-1:1)},{passive:true});
+ const can=$('#stars'),g=can.getContext('2d');can.width=2020;can.height=1136;
+ let seed=927;const random=()=>{seed=(seed*16807)%2147483647;return seed/2147483647};
+ for(let i=0;i<2050;i++){let x=random()*2020,y=random()*525;if(Math.hypot(x-815,y-105)<333)continue;g.beginPath();g.arc(x,y,random()**4*1.08+.27,0,Math.PI*2);g.fillStyle='rgba(252,238,222,'+(random()*(1-y/540)*.85)+')';g.fill()}
+ if(!reduced){let waiting=false;addEventListener('scroll',()=>{if(waiting)return;waiting=true;requestAnimationFrame(()=>{waiting=false;if(scrollY<innerHeight*1.2)hero.style.setProperty('--travel',Math.max(0,scrollY)+'px')})},{passive:true})}
+ $$('[data-move]').forEach(b=>b.onclick=()=>{const track=$('.rail-track',b.closest('.rail'));track.scrollBy({left:+b.dataset.move*($('article',track).offsetWidth+18),behavior:scrollStyle})});
+ const track=$('.rail-track'),bounds=()=>{$('[data-move="-1"]').disabled=track.scrollLeft<3;$('[data-move="1"]').disabled=track.scrollLeft+track.clientWidth>=track.scrollWidth-3};track.onscroll=bounds;addEventListener('resize',bounds);bounds();
+ $$('[data-case]').forEach(b=>b.onclick=()=>{$$('.switch button').forEach(x=>x.setAttribute('aria-pressed',x===b));$('.casepic').src='media/escenas/'+b.dataset.case+'.jpg';$('.casepic').alt='Estuche Deimos '+b.textContent});
+ if(window.deimosUniverso)window.deimosUniverso($('#universo'));
+ if(location.hash==='#universo'||location.hash==='#casa')requestAnimationFrame(()=>document.querySelector(location.hash)?.scrollIntoView({behavior:'instant'}))
+}
+if($('#grid')){
+ const all=$$('.item'),grid=$('#grid'),sort=$('#sort');let type='';
+ function update(){
+   let items=all.filter(x=>!type||x.dataset.line===type);
+   if(sort.value==='az')items.sort((a,b)=>get(a.dataset.ref).nombre.localeCompare(get(b.dataset.ref).nombre,'es'));
+   else if(sort.value)items.sort((a,b)=>(a.dataset.price-b.dataset.price)*(sort.value==='asc'?1:-1));
+   grid.replaceChildren(...items);$('#quantity').textContent=items.length+(items.length===1?' pieza':' piezas');showFav()
+ }
+ for(let b of $$('[data-linea]'))b.onclick=()=>{$$('[data-linea]').forEach(x=>x.setAttribute('aria-pressed',b===x));type=b.dataset.linea;update()};
+ if($('#typefilter'))$('#typefilter').onchange=e=>{type=e.target.value;update()};sort.onchange=update;
+}
+const model=$('#mecanismo');
+let variant=current?.variantes[0],view=0,mini;
+const send=(el,detail,type='deimos:correa')=>el.dispatchEvent(new CustomEvent(type,{detail}));
+if(model){
+ if(sticky)new IntersectionObserver(([e])=>model.classList.toggle('is-visible',e.isIntersecting)).observe(model);
+ let m=current||get(model.dataset.model),w=m.categoria==='relojes';
+ once(model,async()=>{
+  try{await script(w?'mecanismo':'objetos');
+  if(w){deimosMecanismo(model,m);if(variant&&variant.id!==m.correa.id)send(model,variant.id)}
+  else deimosObjeto(model,m,+variant.id)}
+  catch(err){console.warn(err);model.classList.add('sinwebgl');if(w)model.innerHTML=`<div class="model-error"><img src="${m.imagenes.reverso.src480}" alt="Reverso"><p>No se pudo cargar la vista 3D. <button onclick="location.reload()">Reintentar</button></p></div>`}
+ },'760px')
+}
+if(!current)return;
+const m=current,w=m.categoria==='relojes',holder=$('#band-preview'),pic=$('#product-img');
+let counter=0;
+async function present(){
+ const call=++counter;
+ const other=w&&variant.id!==m.correa.id;
+ $$('[data-view]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.view===view));
+ $('[data-view="0"]').textContent=other?'Correa en 3D':'Frente';
+ $('[data-view="1"]').textContent='Reverso';
+ const photo=w?(view?m.imagenes.reverso:m.imagenes.frente):(view?variant.reverso:variant);
+ pic.src=photo.src;pic.alt=photo.alt;
+ holder.hidden=!other;pic.hidden=!holder.hidden;$('#expand').hidden=pic.hidden;
+ if(!reduced)pic.animate([{opacity:.65,transform:'scale(.98)'},{opacity:1,transform:'scale(1)'}],{duration:370,easing:'ease-out'});
+ if(w){
+ $('#band-spec').textContent=variant.material+'. '+variant.cierre+'. '+variant.anclaje+'.';
+ if(!holder.hidden){
+ try{await script('mecanismo');if(call!==counter)return;
+ if(!mini)mini=deimosPulso(holder,m,variant.id);else{send(holder,variant.id);dispatchEvent(new Event('resize'))}
+ send(holder,!!view,'deimos:reverso')}
+ catch{holder.hidden=true;pic.hidden=false;$('#expand').hidden=false;$('[data-view="0"]').textContent='Foto original'}
+ }
+ }else $('.reverse-art img').src=variant.reverso.src;
+}
+function switchVariant(v){
+ variant=v;
+ if(location.protocol!=='file:'&&(v!==m.variantes[0]||location.search)){const u=new URL(location.href);u.searchParams.set('variante',v.id);history.replaceState(null,'',u.href)}
+ view=0;
+ $$('[data-variant]').forEach(b=>b.setAttribute('aria-pressed',v.id===b.dataset.variant));
+ $('#selected-name').textContent=v.nombre;
+ if(w)send(model,v.id);else send(model,+v.id,'tinte');
+ present();
+ const combo=$('#conjunto');m.fotoSeleccion=v.src480;const img=$('.combo-fila img',combo);if(img)img.src=v.src480
+}
+$$('[data-variant]').forEach(b=>b.onclick=()=>switchVariant(m.variantes.find(v=>v.id===b.dataset.variant)));
+$$('[data-angle]').forEach(b=>b.onclick=()=>{view=1-view;present()});
+$$('[data-view]').forEach(b=>b.onclick=()=>{view=+b.dataset.view;present()});
+$('#expand').onclick=()=>{let z=$('#zoom');$('img',z).src=pic.src;$('img',z).alt=pic.alt;z.showModal()};
+$('#zoom img').onclick=e=>e.target.classList.toggle('large');
+$$('[data-add]').forEach(b=>b.onclick=()=>deimosBolsa([{sku:m.sku,variante:variant.id}]));
+deimosCombo($('#conjunto'),m,catalogo.filter(q=>q.categoria===m.categoria),keys=>deimosBolsa(keys.map(sku=>({sku,variante:sku===m.sku?variant.id:get(sku).variantes[0].id}))));
+deimosResenas($('#resenas'),m);
+const option=new URLSearchParams(location.search).get('variante');
+switchVariant(m.variantes.find(v=>v.id===option)||m.variantes[0]);
+})();

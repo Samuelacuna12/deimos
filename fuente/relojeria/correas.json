@@ -1,0 +1,47 @@
+{
+  "liso": [
+    "Granate liso",
+    "Ternera lisa con forro de piel",
+    "Hebilla de ardillón"
+  ],
+  "grano": [
+    "Café granulado",
+    "Ternera granulada con forro de piel",
+    "Hebilla de ardillón"
+  ],
+  "caucho": [
+    "Caucho negro",
+    "Fluoroelastómero FKM",
+    "Hebilla de ardillón"
+  ],
+  "textil": [
+    "Tejido petróleo",
+    "Poliamida tejida de dos piezas",
+    "Hebilla de ardillón"
+  ],
+  "negro": [
+    "Cuero negro",
+    "Ternera negra mate con forro a tono",
+    "Hebilla de ardillón"
+  ],
+  "A": [
+    "Órbita",
+    "Acero 316L satinado y pulido",
+    "Mariposa"
+  ],
+  "B": [
+    "Vector",
+    "Titanio grado 2 satinado",
+    "Desplegable con microajuste"
+  ],
+  "C": [
+    "Umbral",
+    "Acero 316L cepillado",
+    "Mariposa"
+  ],
+  "D": [
+    "Horizonte",
+    "Titanio grado 2 satinado",
+    "Desplegable con microajuste"
+  ]
+}
