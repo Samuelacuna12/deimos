@@ -50,15 +50,15 @@ export function piel(T,m,color){
    tx.anisotropy=4
    return tx
  }
- const grain=texture(pebbles,bag?9.2:4.9),weave=texture(linen,4.8)
+ const grain=texture(pebbles,bag?(id===7?7.55:id===8?4.59:6.4):4.9),weave=texture(linen,4.8)
  const make=(color,r=.5,metalness=0,options={})=>new T.MeshStandardMaterial({color,roughness:r,metalness,...options})
  const tin=new T.Color(color||m.colores[0].hex), tone=f=>tin.clone().multiplyScalar(f)
  const leather=(c,r=.445,b=.147)=>make(c,r,0,{map:grain,bumpMap:grain,bumpScale:b})
- const skin=leather(tone(1.2)), trim=leather(tone(.82),.405,.075), light=leather(tone(1.52),.48,.045),edge=make(tone(.24),.42), hide=leather('#32201b'), black=leather('#191718'), inner=make('#100e10',.85)
+ const skin=leather(tone(1.2)), trim=bag&&id===5?skin:leather(tone(.82),.405,.075), light=leather(tone(1.52),.48,.045),edge=make(tone(.24),.42), hide=leather('#32201b'), black=leather('#191718'), inner=make('#100e10',.85)
  const gold=make('#ecbb72',.25,.88),silver=make('#dedbce',.225,.88),matte=make('#575657',.29,.68)
  const hardware= (bag?[3,4,6,8,9]:[3,4,9,10]).includes(id)?silver:gold
- const sand=make('#ead5a8',.73,0,{map:weave,bumpMap:weave,bumpScale:.05}),pine=make('#19362c',.72),wine=make('#70212b',.66)
- const thread=make(tone(1.18).lerp(new T.Color('#f3cf94'),bag?.36:.31),.72)
+ const sand=make('#ead5a8',.73,0,{map:weave,bumpMap:weave,bumpScale:.05}),wine=make('#70212b',.66)
+ const thread=make(tone(1.25).lerp(new T.Color('#f3cf94'),bag?.133:.18),.72)
  const textile=make(tone(.8),.78,0,{map:weave,bumpMap:weave,bumpScale:.075})
  let g=root
  function group(name,x=0,y=0,z=0){
@@ -280,12 +280,6 @@ export function piel(T,m,color){
    zip([[-w*.41+x,y+h*.5-2.42,z+1.74],[x+w*.41,y+h*.5-2.42,z+1.74]],hardware,[0,0,1],.73)
    pull(x+w*.37,y+h*.5-2.42,z+1.93,.76,.18)
  }
- function ribbon(points,w,d=.18,ax=[0,0,1],base=sand){
-   band(points,w,d,base,false,ax)
-   const offset=(p,a)=>[p[0]+ax[0]*a,p[1]+ax[1]*a,p[2]+ax[2]*a]
-   band(points.map(p=>offset(p,d*.55)),w*.64,d*.44,pine,false,ax)
-   band(points.map(p=>offset(p,d*.84)),w*.24,d*.38,wine,false,ax)
- }
  function shoulder(w,h,z,rise=15,thick=2.65,fabric=false){
    for(let s of sides){
      pad(1.9,4.5,.44,s*(w*.5-.61),h*.17,z,.48,trim)
@@ -394,29 +388,30 @@ export function piel(T,m,color){
    group('Exterior',0,-1,7)
    pad(25.2,21,4,0,-7,8.91,4.6,trim,1.12)
    pocket(0,-7,10.7,24.87,19.4)
-   ribbon([[-6.16,-16.03,12.44],[-6.16,.9,12.44]],3.7)
    badge(0,10.17,7.68,7.75,4.47,true)
  }
  function tote(){
-   group('Lona',0,-4,0)
-   shell(34,35.5,12.8,2.7,sand,.106,.46)
+   group('Cuerpo de cuero',0,0,0)
+   shell(34,35.5,12.8,2.7,skin,.106,.46)
+   mark(0,6.6,6.58,5.5,true)
+   group('Base reforzada',0,-6,0)
    pad(33.3,9.1,13.75,0,-13.84,0,2.08,trim,.72)
+   ticks([[-15.4,-10.21,6.91],[15.4,-10.21,6.91]],.048)
+   group('Borde de cuero',0,5,0)
    pad(38.36,2.06,13.61,0,16.88,0,.74,trim,.51)
-   let face=pad(36.7,12.5,.13,0,17.97,0,1.82,inner,.06)
+   let face=pad(36.7,12.5,.13,0,17.97,0,1.82,leather(tone(.23),.76,.05),.06)
    face.rotation.x=-pi*.5
    for(let s of sides){
      pad(38.36,1.42,.74,0,18.35,6.48*s,.33,trim)
      pad(.78,1.42,12.8,18.81*s,18.35,0,.33,trim)
    }
    ticks([[-18.5,17.61,6.84],[18.5,17.61,6.84]],.048)
-   ticks([[-15.4,-10.21,6.91],[15.4,-10.21,6.91]],.048)
    for(let i of sides){
      group(i===1?'Asa anterior':'Asa posterior',0,2,7*i)
      let p=smooth([[-9.07,-16,6.94*i],[-9.07,1,6.94*i],[-9.07,17,6.94*i],[-8.87,30,6.3*i],[-6.64,37.8,5.7*i],[0,40.6,5.4*i],[6.64,37.8,5.7*i],[8.87,30,6.3*i],[9.07,17,6.94*i],[9.07,1,6.94*i],[9.07,-16,6.94*i]],78)
      band(p,2.37,.39,skin,true,[0,0,i])
      for(let s of sides)for(let y of [-14.82,14.74]) stud(9.07*s,y,7.18*i,.31)
    }
-   group('Sello',0,0,11);badge(0,6.6,6.7,9,5.16,true)
  }
 
 
@@ -427,88 +422,139 @@ export function piel(T,m,color){
    barrel.rotation.z=-pi/2
    const uv=barrel.geometry.attributes.uv;for(let i=0;i<uv.count;i++)uv.setXY(i,uv.getX(i)*tau*r,uv.getY(i)*length)
    const circ=(t,x,rad)=>Array.from({length:t+1},(_,i)=>[x,rad*cos(i/t*tau),rad*sin(i/t*tau)])
+   group('Cremallera',0,5,0)
    zip([[-20,12.07,0],[20,12.07,0]],hardware,[0,1,0],1.21)
+   let slider=group('Tirador',0,5,0)
+   slider.position.set(17.5,12.27,0);slider.rotation.x=-pi/2;pull(0,0,0,.98,-1.32)
    for(let s of sides){
      group('Testero',6*s,0,0)
      const a=disc(s*22,0,0,11.99,.7,trim);a.rotation.set(0,0,pi/2)
-     cord(circ(40,s*22,12).slice(0,40),.19,sand,true)
+     cord(circ(40,s*22,12).slice(0,40),.15,trim,true)
      ticks(circ(84,s*22.4,11.46),.058,thread,.46,.69,[s,0,0])
-     let corner=mark(22.375*s,1,0,9.7,true);if(corner)corner.rotation.y=s*pi/2
-     group('Cintas de apoyo',1*s,0,3)
-     for(const [w,r,mat] of [[4.17,12.13,sand],[3.11,12.2,pine],[1.17,12.26,wine]]){
-        const line=mesh(new T.CylinderGeometry(r,r,w,88,1,true),mat,s*10.4,0,0)
-        line.rotation.z=pi/2
-     }
    }
    for(let s of sides){
      group('Asas',0,4,5*s)
      for(let t of sides){
        let x=t*10.4
-       let curve=Array.from({length:21},(_,k)=>[x,12.5*sin(.4+.55*k/20),s*12.5*cos(.4+.55*k/20)])
-       band(curve,3.74,.47,trim,true,[0,0,s])
-       stud(x,6.1,11.21*s,.24)
-       frame(3.19,2.25,x,10.15,8.85*s,.66,.19)
-       stud(x,9.05,9.38*s,.31)
+       let curve=Array.from({length:21},(_,k)=>[x,12.21*sin(.33+.504*k/20),s*12.21*cos(.33+.504*k/20)])
+       band(curve,3.28,.47,trim,true,[0,0,s])
+       stud(x,5.17,11.35*s,.28)
+       frame(2.98,2.25,x,10.04,8.52*s,.66,.19)
+       stud(x,8.12,9.5*s,.31)
      }
-     grip(10.4,11.12,23.84,8.85*s,s,1.96,true)
+     grip(10.4,11.12,23.84,8.52*s,s,1.96,true)
    }
-   group('Parche',0,0,6);badge(0,1,12,8,4.4,true)
  }
- function golf(){
-   group('Tubo',0,0,0)
-   function tube(top,bottom,h,y,mat,hollow=false){
-     let a=mesh(new T.CylinderGeometry(top,bottom,h,60,1,hollow),mat,0,y,0),v=a.geometry.attributes.uv
-     for(let i=0;i<v.count;i++)v.setXY(i,v.getX(i)*tau*top,v.getY(i)*h)
-     return a
+ // Cantos redondeados con un vivo embutido y dos paneles cosidos al fuelle.
+ function cabinBody(w,h,d,r){
+   pad(w,h,d-.28,0,0,0,r,skin,1.32)
+   for(let s of sides){
+     pad(w-1.35,h-1.35,.79,0,0,s*(d/2-.395),r-.675,skin,.366)
+     cord(rounded(w-1.45,h-1.45,r-.725,0,0,s*(d/2-.206),13),.129,trim,true)
+     ticks(close(rounded(w-2.63,h-2.63,r-1.315,0,0,s*(d/2+.013),13)),.035,thread,.425,.655,[0,0,s])
    }
-   tube(9.41,8.88,84,0,skin,true);tube(8.81,8.81,1.1,37,inner)
-   let lining=make('#191419',.91);lining.side=T.BackSide;tube(8.82,8.82,7.09,40.55,lining,true)
-   group('Base',0,-9,0);tube(9.32,9.41,5.42,-41,hide)
-   for(let y of [-38.5,-42.74])ring(0,y,0,9.36,.28,trim).rotation.x=pi*.5
-   group('Cuello',0,8,0);tube(9.91,9.74,6.4,40.78,trim,true)
-   ring(0,43.99,0,9.35,.65,trim).rotation.x=pi*.5
-   block(17.84,3.18,.95,0,42,0,hide)
-   for(let y of [28,-27]){
-     tube(9.77,9.77,4.64,y,trim);tube(9.82,9.82,2.23,y,sand);tube(9.88,9.88,1.33,y,wine)
-     for(let y1 of [-2.22,2.22])ring(0,y+y1,0,9.74,.12,thread).rotation.x=pi*.5
-   }
-   group('Bolsillo',0,0,10)
-   pad(13.65,37,5.3,0,-5.1,8.95,3.44,trim,1.32)
-   pocket(0,-5.1,11.08,13.34,36.35,skin)
-   badge(0,19,9.29,8.52,4.74,true)
-   group('Correa',8,0,0)
-   let path=smooth([[9.63,28,0],[12,26.5,0],[17.72,8,0],[17.24,-9,0],[12.77,-21,0],[9.46,-27,0]],44)
-   band(path,4.22,.66,trim,true,[1,0,0])
-   for(let y of [28,-27])frame(2.56,3.84,10.52,y,0,.57,.23)
  }
- function racket(){
-   let outer=[[-3.61,-35.9],[-4.6,-34.9],[-4.25,-19],[-5.4,-12],[-9,-5.4],[-13.1,2.4],[-15.4,10.2],[-15.74,17],[-14.13,24.4],[-10.42,30.7],[-5.46,34.67],[0,35.54],[5.46,34.67],[10.42,30.7],[14.13,24.4],[15.74,17],[15.4,10.2],[13.1,2.4],[9,-5.4],[5.4,-12],[4.25,-19],[4.6,-34.9],[3.61,-35.9]]
-   const p=smooth(outer.map(([x,y])=>[x,y,0]),100)
-   group('Funda',0,0,0)
-   profile(p,4.82,skin,.34)
-   for(let a of sides){
-     cord(p.map(([x,y])=>[x,y,a*2.38]),.17,sand,true)
-     ticks(close(p.map(([x,y])=>[x*.945,y*.98,2.453*a])),.052,thread,.46)
+ // La cremallera gira sobre las esquinas del fuelle. Los dientes cruzan la cinta.
+ function mainClosure(w,h,r,z,stop){
+   let track=[[w*.5,stop,z]]
+   for(let i=0;i<2;i++){
+     for(let j=0;j<=18;j++){
+       let t=(i+j/18)*pi*.5
+       track.push([(1-2*i)*(w*.5-r)+r*cos(t),h*.5-r+r*sin(t),z])
+     }
    }
-   group('Cremallera',0,6,0)
-   let per=p.filter(([x,y])=>y>-7).map(([x,y])=>[x*1.025,y>20?y+.38:y,0])
-   zip(per,hardware,[0,0,1],1.17)
-   pull(9.19,-5.24,1.97,1.1,-.7)
-   group('Cuello',0,-6,5)
-   profile([[-4.97,-14.8],[-6.25,-9.88],[6.25,-9.88],[4.97,-14.8]],.45,trim,.07,0,0,2.5)
-   ribbon([[-5.38,-12.51,2.8],[5.38,-12.51,2.8]],2.79,.21)
-   pad(9.7,4.58,5.72,0,-33.75,0,1.08,trim,.61)
-   frame(8.44,3.1,0,-33.7,2.93,.5,.073,thread)
-   mark(0,14.02,2.5,11.61,true)
-   group('Bandolera',0,0,-8)
-   band(smooth([[0,28,-2.48],[-2.12,23,-6.45],[-2,2,-9.13],[0,-23,-6.7],[0,-28,-2.4]]),3.86,.52,trim,true,[0,0,-1])
+   track.push([-w*.5,stop,z])
+   band(track,.119,1.14,edge)
+   band(track,.157,.69,inner)
+   ticks(track,.13,hardware,.256,.719,[0,0,1],2.34)
+   for(let s of sides){
+     ticks(track.map(([x,y])=>[x,y,z+s*.73]),.038,thread,.416,.64)
+     pad(.44,1.94,2.15,s*(w*.5+.078),stop-.08,z,.196,trim,.14)
+     let parent=g,sub=new T.Group()
+     g.add(sub);g=sub
+     sub.position.set(s*.515,h*.5+.204,z);sub.rotation.x=-pi/2
+     pull(0,0,0,1.045,s*1.275)
+     g=parent
+   }
+ }
+ function widePocket(w,h,d,y,z,r){
+   pad(w+.08,h+.08,d*.54,0,y,z+d*.22,r,edge,.32)
+   pad(w,h,d,0,y,z+d*.47,r,skin,.617)
+   let face=z+d*.97,top=y+h*.5-2.6,half=w*.5-2.47
+   cord(rounded(w-.79,h-.79,r-.395,0,y,face-.102,12),.088,trim,true)
+   sewRect(w,h,0,y,face+.018,r,.938)
+   pad(2*half+.73,1.01,.089,0,top,face+.037,.377,edge,.04)
+   zip([[-half,top,face+.113],[half,top,face+.113]],hardware,[0,0,1],.84)
+   for(const t of sides)pad(.64,1.24,.207,t*half,top,face+.14,.185,trim)
+   pull(half-1.09,top,face+.286,.986,-.353)
+ }
+ function cabinPack(){
+   const w=32,h=45,d=14.7,r=4.1
+   group('Cuerpo de cuero',0,-3,0)
+   cabinBody(w,h,d,r)
+   mark(0,10.8,d/2+.018,5.2,true)
+   group('Cremallera perimetral',0,4.8,1.8)
+   mainClosure(w,h,r,3.75,-17.43)
+   group('Asa de mano',0,7,-1.74)
+   for(let s of sides){
+     pad(2.72,.41,4.3,s*5.72,h/2+.12,-3.44,.46,trim)
+     pad(2.04,1.65,1.93,s*5.72,h/2+.64,-3.44,.67,trim,.48)
+     for(let z of [-5.02,-1.85])stud(s*5.72,h/2+.318,z,.189).rotation.x=pi/2
+   }
+   grip(5.72,h/2+.85,h/2+5.98,-3.44,1,1.68,true)
+   for(let s of sides){
+     group(s<0?'Tirante izquierdo':'Tirante derecho',s*3.1,0,-8.8)
+     const upper=smooth([[s*5.42,19.35,-7.38],[s*5.59,17.23,-9.92],[s*6.5,10.72,-13.22],[s*7.16,.25,-14.08],[s*8.49,-7.68,-12.71]],44)
+     band(upper,5.46,1.12,skin,true,[0,0,-1])
+     pad(6.35,3.95,.58,s*5.51,17.88,-7.56,.85,trim,.209)
+     pad(3.19,3.87,.69,s*8.49,-7.49,-12.88,.7,trim,.28).rotation.x=-.186
+     frame(3.84,2.61,s*8.73,-9.69,-12.32,.54,.185)
+     cord([[s*8.73-1.91,-9.72,-12.39],[s*8.73+1.91,-9.72,-12.39]],.169,hardware)
+     const strap=smooth([[s*8.69,-9.64,-12.55],[s*9.03,-11.28,-12.47],[s*10.8,-16.05,-9.84],[s*11.53,-19.42,-7.45]],20)
+     band(strap,2.86,.41,trim,true,[0,0,-1])
+     pad(3.84,4.22,.76,s*11.56,-18.23,-7.53,.76,trim,.31)
+     stud(s*11.59,-19.29,-7.945,.297)
+   }
+   group('Bolsillo frontal',0,-1,8)
+   widePocket(26.53,17.58,2.29,-10.19,d*.5,2.78)
+ }
+ function holdall(){
+   const w=46,h=30,d=18.5,r=4.62
+   group('Cuerpo de cabina',0,-3.1,0)
+   cabinBody(w,h,d,r);feet(w,h,d)
+   mark(0,8.97,d/2+.021,5.46,true)
+   group('Cierre superior',0,5,0)
+   mainClosure(w,h,r,0,7.04)
+   for(let s of sides){
+     group(s===1?'Asa anterior':'Asa posterior',0,4.22,6*s)
+     const z=s*(d/2+.143)
+     for(let i of sides){
+       const x=i*10.27
+       pad(3.07,6.8,.47,x,9.12,z,.96,trim,.139)
+       ticks(close(rounded(2.45,6.15,.66,x,9.12,z+s*.256)),.036,thread,.385,.69,[0,0,s])
+       for(let t of sides)stud(x,9.15+t*2.43,z+s*.267,.275)
+       frame(3.16,2.58,x,13.12,z,.83,.177)
+       pad(2.13,2.32,.56,x,14.68,z,.66,trim,.21)
+       stud(x,14.5,z+s*.29,.22)
+     }
+     grip(10.27,15.12,23.51,z,s,1.89,true)
+   }
+   group('Bolsillo frontal',0,-1.34,8.17)
+   widePocket(39.42,15.89,2.486,-4.43,d/2,2.38)
+   group('Cinta pasamaletas',0,0,-8.91)
+   const pass=smooth([[-16.4,-2.1,-9.38],[-13.2,-2.1,-9.5],[-9.77,-2.1,-10.26],[0,-2.1,-10.85],[9.77,-2.1,-10.26],[13.2,-2.1,-9.5],[16.4,-2.1,-9.38]],42)
+   band(pass,8.12,.362,skin,false,[0,0,-1])
+   for(let s of sides){
+     ticks(pass.map(([x,y,z])=>[x,y+s*3.61,z-.196]),.042,thread,.41,.68,[0,0,-1])
+     pad(3.21,8.77,.61,s*15.11,-2.1,-9.52,.609,trim,.193)
+     ticks(close(rounded(2.55,8.12,.353,s*15.11,-2.1,-9.846)),.045,thread,.415,.67,[0,0,-1])
+   }
  }
  function crossbody(){
    group('Cuerpo',0,0,-3);shell(24,16,6,3.11,skin,0,.36);topZip(24,16,6)
    group('Cinta',0,7,-4);shoulder(24,16,.5,13,3.25,true)
    group('Bolsillo',0,0,4);pocket(0,-1.24,3.05,21.33,11.43,trim)
    mark(0,-2.93,4.8,4.7)
-   ribbon([[-6.4,-6.23,4.79],[-6.4,1.27,4.79]],2.21,.17)
  }
  function doctor(){
    group('Cuerpo',0,-3,0)
@@ -565,9 +611,7 @@ export function piel(T,m,color){
    panel(10.5,7.3,.31,0,0,-.18,trim,.57)
    group('Ranuras',0,.13,.68)
    bundle(10.18,0,-3.51,2.58,.027,.99)
-   group('Cinta de club',-1,0,1.85)
-   ribbon([[-3.53,-3.32,.46],[-3.53,.58,.46]],1.02,.07)
-   mark(.39,-1.48,.457,2.87,true)
+   mark(0,-1.48,.457,2.87,true)
  }
  function bifold(w,h,d=.62){
    group('Dorso',0,0,-1.5);panel(w,h,d,0,0,-d*.63,skin,.62)
@@ -624,17 +668,17 @@ export function piel(T,m,color){
    stud(12,2.9,.33,.17)
    pull(-7.3,5.2,.28,.88,-.74)
  }
- function polo(){
+ function elasticCase(){
    group('Base',0,0,-1.65)
    panel(7,10,.62,0,0,-.21,trim,.63)
    group('Boca',0,.08,1.15)
    card(5.9,8.82,0,.36,.129,matte)
    pocketLeaf(6.7,-4.82,4.57,0,.294,skin,'notch')
-   group('Elástico',0,-.28,2.1)
-   ribbon([[-3.53,.11,.431],[3.53,.11,.431]],2.13,.128)
-   band([[-3.54,.11,-.54],[3.54,.11,-.54]],2.13,.1,sand)
-   for(let i of sides)block(.12,2.14,.99,3.505*i,.11,-.026,sand)
    mark(0,-2.89,.397,2.62)
+   group('Elástico',0,-.28,2.1)
+   const elastic=make('#583726',.8,0,{map:weave,bumpMap:weave,bumpScale:.06})
+   const loop=close(rounded(7.11,1.018,.136,0,-.067,0,7).map(([x,z])=>[x,.11,z]))
+   band(loop,.13,2.13,elastic,false,[0,1,0])
  }
  function leaves(w,h){
    group('Lomo',0,0,-1.61)
@@ -716,8 +760,8 @@ export function piel(T,m,color){
    pad(1.51,2.34,1.5,0,-.93,.4,.42,skin,.42)
    for(let a of [-1.82,-.06])ticks([[-.53,a,1.164],[.53,a,1.164]],.021)
  }
- const bags=[travel,mail,office,backpack,tote,barrel,golf,racket,crossbody,doctor]
- const wallets=[horizontal,folio,passport,around,polo,lounge,roundPurse,envelope,pop,fileCase]
+ const bags=[travel,mail,office,backpack,tote,barrel,cabinPack,holdall,crossbody,doctor]
+ const wallets=[horizontal,folio,passport,around,elasticCase,lounge,roundPurse,envelope,pop,fileCase]
  ;(bag?bags:wallets)[id-1]()
  if(!bag){
    // Back perimeter topstitch; each follows its own rear leaf in the exploded view.

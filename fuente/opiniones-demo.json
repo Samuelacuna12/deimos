@@ -127,12 +127,12 @@
   "DB-01": {
     "nombre": "Esteban",
     "estrellas": 5,
-    "texto": "Para una escapada de fin de semana me gusta poder abrir la maleta de lado a lado. Escogí la tabaco por las dos bandas de cuero."
+    "texto": "Para una escapada de fin de semana me gusta poder abrir la maleta de lado a lado. Escogí la de color tabaco por las dos bandas de cuero."
   },
   "DB-02": {
-    "nombre": "Isabel T.",
+    "nombre": "Joaquín T.",
     "estrellas": 5,
-    "texto": "Monto a caballo desde niña y reconocí de una la curva de la silla en la solapa. En coñac me parece preciosa."
+    "texto": "Me gustó la curva de la solapa y el broche en la mitad. La escogí en coñac para usarla cruzada con mi chaqueta de jean."
   },
   "DB-03": {
     "nombre": "Mauricio",
@@ -140,29 +140,29 @@
     "texto": "El azul noche me gustó para llevar a reuniones. Soy más de colgarme el maletín al hombro, pero las asas cortas se ven muy bien."
   },
   "DB-04": {
-    "nombre": "Sara D.",
+    "nombre": "Carlos D.",
     "estrellas": 5,
-    "texto": "Andaba buscando un morral para la oficina. La franja del bolsillo sobre el verde inglés me recordó el uniforme de mi colegio."
+    "texto": "Quería un morral de cuero para la oficina. Me decidí por el verde inglés y en el bolsillo de adelante guardo el carné del trabajo."
   },
   "DB-05": {
-    "nombre": "Paula",
+    "nombre": "Pablo",
     "estrellas": 4,
-    "texto": "Me encanta la lona marfil con las tiras castañas para los domingos de tenis. Para moverme en bus sí preferiría un bolso con cierre."
+    "texto": "El cuero castaño hasta en las asas me parece muy bonito. Para andar en bus sí preferiría que el bolso tuviera cierre."
   },
   "DB-06": {
     "nombre": "Simón E.",
     "estrellas": 5,
-    "texto": "La forma de barril y las franjas me hicieron pensar en la maleta de natación que tenía de niño. Me fui por la azul petróleo."
+    "texto": "Siempre empaco las camisetas enrolladas, por eso me gustan las maletas cilíndricas. Me fui por la azul petróleo."
   },
   "DB-07": {
     "nombre": "Alejandro",
     "estrellas": 4,
-    "texto": "Para caminar nueve hoyos suelo sacar apenas unos palos y me gusta este formato angosto. Le pondría otro bolsillo para las bolas."
+    "texto": "Me gusta poder abrir el morral por todo el borde para empacar. En el bolsillo de adelante le pondría una división para los cables."
   },
   "DB-08": {
-    "nombre": "Lucía R.",
+    "nombre": "Luis R.",
     "estrellas": 5,
-    "texto": "A clase llevo una sola raqueta. Me gustó que la funda siguiera toda la silueta hasta el mango, sobre todo en burdeos."
+    "texto": "Viajo con maleta de ruedas y por eso escogí el que lleva la cinta atrás. En el bolsillo del frente van el pasaporte y el cargador."
   },
   "DB-09": {
     "nombre": "Miguel",
@@ -170,14 +170,14 @@
     "texto": "En los conciertos siempre termino buscando el celular entre las llaves. Por eso escogí el cruzado con dos compartimentos separados."
   },
   "DB-10": {
-    "nombre": "Adriana B.",
+    "nombre": "Javier B.",
     "estrellas": 5,
     "texto": "Mi abuelo era médico y tenía un maletín con esa misma boquilla. Apenas vi el castaño me acordé de él."
   },
   "DC-01": {
     "nombre": "Iván",
     "estrellas": 5,
-    "texto": "Siempre cargo las mismas tres tarjetas. Me gustó cómo se asoman en escalera al lado de la franja del tarjetero verde."
+    "texto": "Siempre cargo las mismas tres tarjetas. Me gustó cómo se asoman en escalera sobre el cuero verde."
   },
   "DC-02": {
     "nombre": "Diana P.",
@@ -197,7 +197,7 @@
   "DC-05": {
     "nombre": "Daniel",
     "estrellas": 4,
-    "texto": "Casi nunca uso efectivo, salvo para el parqueadero. Me gusta la cinta para llevar un billete doblado, aunque la preferiría de un solo color."
+    "texto": "Me gusta el elástico café para llevar doblado el billete del parqueadero. Para mi gusto podría ser un poquito más angosto."
   },
   "DC-06": {
     "nombre": "María José A.",

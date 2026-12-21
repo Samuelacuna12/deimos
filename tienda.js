@@ -13,7 +13,7 @@ function script(name){
    const s=document.createElement('script');
    s.onload=resolve;
    s.onerror=()=>{s.remove();if(!retry){setTimeout(()=>load(true),320);return}delete cache[name];reject(new Error('No se pudo cargar '+name))};
-   s.src=name+'.js?v=6'+(retry?'&retry=1':'');
+   s.src=name+'.js?v=8'+(retry?'&retry=1':'');
    document.head.append(s)
   }
   load(false)
@@ -22,7 +22,7 @@ function script(name){
 const header=$('#topbar'),fly=$('#drawer'),inner=$('#drawerbody'),sticky=$('#quickbuy');
 const jump=()=>{if(!home)header.classList.add('filled');if(sticky){const show=scrollY>450&&$('#complementos').getBoundingClientRect().bottom<90&&$('footer').getBoundingClientRect().top>innerHeight;sticky.toggleAttribute('inert',!show);sticky.classList.toggle('shown',show)}};
 addEventListener('scroll',jump,{passive:true});jump();
-$$('[data-jump]').forEach(b=>b.onclick=()=>go(b.dataset.jump));
+$$('[data-jump]').forEach(b=>b.onclick=()=>{if(b.dataset.jump==='mecanismo')activate3D();go(b.dataset.jump)});
 $('[data-top]').onclick=()=>scrollTo({top:0,behavior:scrollStyle});
 for(let d of [fly,$('#zoom')]){
  $('[data-close]',d).onclick=()=>d.close();
@@ -95,6 +95,26 @@ $('[data-find]').onclick=()=>{
 if(!reduced){for(let el of $$('.reveal')){el.classList.add('ready');once(el,()=>el.classList.add('entered'),'-4% 0px')}}
 if(home){
  const cine=$('#cine'),club=$('.club'),chapters=$$('.club-slide'),dial=$('.macro-crop');
+ const stickyClub=$('.club-sticky',club),quiet=matchMedia('(prefers-reduced-motion: reduce)');
+ const clamp01=n=>Math.max(0,Math.min(1,n));
+ // El recorte solo afecta a la fotografía. Título, número y enlace siguen el mismo índice.
+ function clubRange(){
+  const rect=club.getBoundingClientRect();
+  const top=parseFloat(getComputedStyle(stickyClub).top)||0;
+  return {start:scrollY+rect.top-top,length:Math.max(1,rect.height-stickyClub.offsetHeight)};
+ }
+ function updateClub(){
+  if(quiet.matches)return;
+  const {start,length}=clubRange();
+  const phase=clamp01((scrollY-start)/length)*(chapters.length-1);
+  const active=Math.round(phase);
+  chapters.forEach((slide,i)=>{
+   const p=clamp01((phase-i+.72)/.44);
+   const reveal=p*p*(3-2*p);
+   if(slide.style.getPropertyValue('--u')!==String(reveal))slide.style.setProperty('--u',reveal);
+   slide.toggleAttribute('data-current',i===active);
+  });
+ }
  const position=()=>{if(!cine)return;const h=innerHeight,sv=scrollY;
  const first=Math.min(1,sv/(h*.59));
  const progress=sv/Math.max(1,cine.offsetHeight-$('.cine-scene',cine).offsetHeight);
@@ -104,11 +124,7 @@ if(home){
  header.classList.toggle('amber-film',!after&&cine.classList.contains('cine-live')&&progress>.06&&progress<.142);
  header.style.setProperty('--position',Math.min(1,progress));
  if(!reduced&&sv<=h) dial.style.setProperty('--scale',1+first*.3);
- const box=club.getBoundingClientRect();
- if(box.top<h&&box.bottom>0){
- const t=Math.max(0,Math.min(1,-box.top/Math.max(1,box.height-h)));
- chapters.forEach((el,i)=>{let p=Math.max(0,Math.min(1,t*2.45-i+.4));el.style.setProperty('--u',p);el.inert=!reduced&&i!==Math.max(0,Math.floor(t*2.45+.4))});
- }
+ updateClub();
  };
  let running=false;
  const frame=()=>{if(running)return;running=true;requestAnimationFrame(()=>{running=false;position()})};
@@ -121,7 +137,14 @@ if(home){
   scrollTo({top,behavior:scrollStyle});
  };
  for(const b of $$('[data-cine]'))b.onclick=async()=>{await initCine;if(cine.offsetHeight>innerHeight*1.5)scrollTo({top:innerHeight*.8,behavior:scrollStyle});else go('coleccion')};
- chapters.forEach((ch,i)=>ch.addEventListener('focus',()=>{if(!reduced&&ch.matches(':focus-visible'))scrollTo({top:club.offsetTop+innerHeight*.91*i,behavior:'instant'})}));
+ quiet.addEventListener('change',frame);
+ if(window.ResizeObserver)new ResizeObserver(frame).observe(club);
+ chapters.forEach((ch,i)=>ch.addEventListener('focus',()=>{
+  if(quiet.matches||!ch.matches(':focus-visible'))return;
+  const {start,length}=clubRange();
+  scrollTo({top:start+length*i/(chapters.length-1),behavior:'instant'});
+  updateClub();
+ }));
  if(location.hash==='#universo'||location.hash==='#casa')initCine.then(()=>requestAnimationFrame(()=>document.querySelector(location.hash)?.scrollIntoView({behavior:'instant'})));
 
  $$('[data-move]').forEach(b=>b.onclick=()=>{const track=$('.rail-track',b.closest('.rail'));track.scrollBy({left:+b.dataset.move*($('article',track).offsetWidth+18),behavior:scrollStyle})});
@@ -145,6 +168,15 @@ if($('#grid')){
  if($('#typefilter'))$('#typefilter').onchange=e=>{type=e.target.value;update()};sort.onchange=update;
 }
 const model=$('#mecanismo');
+let loadObject;
+function activate3D(){
+ if(!model?.classList.contains('studio-preview'))return;
+ model.classList.remove('studio-preview');
+ $('.modelpad canvas',model).tabIndex=0;
+ loadObject?.()
+}
+const launch=$('[data-activate]');
+if(launch)launch.onclick=()=>{activate3D();$('.modelpad canvas',model).focus({preventScroll:true})};
 if($('#interior .calibre-info')){
  const notes={
   rotor:$('#engine-note').textContent,
@@ -161,42 +193,46 @@ if($('#interior .calibre-info')){
   dialog.showModal()
  };
 }
-let variant=current?.variantes[0],view=0,mini;
+let variant=current?.variantes[0],view=0;
 const send=(el,detail,type='deimos:correa')=>el.dispatchEvent(new CustomEvent(type,{detail}));
 if(model){
  if(sticky)new IntersectionObserver(([e])=>model.classList.toggle('is-visible',e.isIntersecting)).observe(model);
  let m=current||get(model.dataset.model),w=m.categoria==='relojes';
- once(model,async()=>{
+ loadObject=async()=>{
   try{await script(w?'mecanismo':'objetos');
   if(w){deimosMecanismo(model,m);if(variant&&variant.id!==m.correa.id)send(model,variant.id)}
   else deimosObjeto(model,m,+variant.id)}
   catch(err){console.warn(err);model.classList.add('sinwebgl');if(w)model.innerHTML=`<div class="model-error"><img src="${m.imagenes.reverso.src480}" alt="Reverso"><p>No se pudo cargar la vista 3D. <button onclick="location.reload()">Reintentar</button></p></div>`}
- },'760px')
+ };
+ if(w)once(model,loadObject,'760px');
+ else if(location.hash==='#mecanismo')activate3D();
 }
 if(!current)return;
-const m=current,w=m.categoria==='relojes',holder=$('#band-preview'),pic=$('#product-img');
-let counter=0;
-async function present(){
- const call=++counter;
- const other=w&&variant.id!==m.correa.id&&view<=1;
- const controls=$$('[data-view]');
+const m=current,w=m.categoria==='relojes',pic=$('#product-img'),controls=$$('[data-view]');
+function present(){
  controls.forEach((b,i)=>b.setAttribute('aria-pressed',i===view));
- const url=!w&&view<2?(view?variant.reverso.src:variant.src):controls[view].dataset.source;
- pic.src=url;pic.alt=m.nombre+' · '+controls[view].getAttribute('aria-label');
  $('.gallery').dataset.angle=view;
- pic.onerror=()=>{pic.onerror=null;pic.src=m.imagenes.frente.src};
- holder.hidden=!other;pic.hidden=other;$('#expand').hidden=other;
-
- if(!reduced)pic.animate([{opacity:.65,transform:'scale(.98)'},{opacity:1,transform:'scale(1)'}],{duration:370,easing:'ease-out'});
  if(w){
- controls[0].firstElementChild.src=other?$('.swatches [aria-pressed=true] img').getAttribute('src'):controls[0].dataset.source;$('#band-spec').textContent=variant.material+'. '+variant.cierre+'. '+variant.anclaje+'.';
- if(!holder.hidden){
- try{await script('mecanismo');if(call!==counter)return;
- if(!mini)mini=deimosPulso(holder,m,variant.id);else{send(holder,variant.id);dispatchEvent(new Event('resize'))}
- send(holder,!!view,'deimos:reverso')}
- catch{holder.hidden=true;pic.hidden=false;$('#expand').hidden=false;$('[data-view="0"]').textContent='Foto original'}
+  controls[0].firstElementChild.src=variant.src480;
+  $('.original-note').hidden=variant.id===m.correa.id||!(view===1||view===2);
+  $('#band-spec').textContent=variant.material+'. '+variant.cierre+'. '+variant.anclaje+'.';
+ }else {
+  for(const sel of ['.macro-area img','.reverse-art img']){
+   const img=$(sel);img.src=variant.reverso.src;img.alt=variant.reverso.alt;
+  }
+  for(const sel of ['.orbital-item img:last-child','.modelpad img']){
+   const img=$(sel);img.src=variant.src;img.alt=variant.alt;
+  }
+  controls[0].firstElementChild.src=variant.src480;
+  controls[1].firstElementChild.src=variant.reverso.src480;
+  controls[0].dataset.source=variant.src;
+  controls[1].dataset.source=variant.reverso.src;
  }
- }else {$('.reverse-art img').src=variant.reverso.src;$('.macro-area img').src=variant.reverso.src;$('.orbital-item img:last-child').src=variant.src;controls[0].firstElementChild.src=variant.src480;controls[1].firstElementChild.src=variant.reverso.src480;}
+ const url=view===0?variant.src:controls[view].dataset.source;
+ pic.alt=m.nombre+' · '+controls[view].getAttribute('aria-label')+(w&&view?'':' · '+variant.nombre);
+ pic.onerror=()=>{pic.onerror=null;pic.src=view===1?(variant.reverso||m.imagenes.reverso).src480:variant.src480};
+ pic.src=url;
+ if(!reduced)pic.animate([{opacity:.65,transform:'scale(.98)'},{opacity:1,transform:'scale(1)'}],{duration:370,easing:'ease-out'});
 }
 function switchVariant(v){
  variant=v;
@@ -206,7 +242,7 @@ function switchVariant(v){
  $('#selected-name').textContent=v.nombre;
  if(w)send(model,v.id);else send(model,+v.id,'tinte');
  present();
- const combo=$('#conjunto');m.fotoSeleccion=w?$('.swatches [aria-pressed=true] img').getAttribute('src'):v.src480;$('#complementos').dispatchEvent(new Event('actualizar'));const img=$('.combo-fila img',combo);if(img)img.src=m.fotoSeleccion
+ const combo=$('#conjunto');m.fotoSeleccion=v.src480;$('#complementos').dispatchEvent(new Event('actualizar'));const img=$('.combo-fila img',combo);if(img)img.src=m.fotoSeleccion
 }
 $$('[data-variant]').forEach(b=>b.onclick=()=>switchVariant(m.variantes.find(v=>v.id===b.dataset.variant)));
 let playingTimer,at=0;
@@ -215,7 +251,7 @@ model.addEventListener('pointerdown',stopFilm);
 model.addEventListener('keydown',stopFilm);
 new IntersectionObserver(([e])=>{if(!e.isIntersecting)stopFilm()}).observe(model);
 async function play(justBack){
-  stopFilm();go('mecanismo');
+  stopFilm();activate3D();go('mecanismo');
   const selector=w?'.dm3d-ready [data-dm-view=frente]':'#mecanismo.loaded [data-obj=spin]';
   for(let i=0;i<130&&!$(selector,model)&&!model.classList.contains('sinwebgl');i++)await new Promise(res=>setTimeout(res,100));
   if(!$(selector,model))return;
@@ -232,7 +268,7 @@ $('[data-play]').onclick=()=>play(false);$('[data-inspect]').onclick=()=>play(tr
 const swipe=$('#hero-media');let start;
 swipe.addEventListener('touchstart',e=>{start=e.touches[0]},{passive:true});
 swipe.addEventListener('touchend',e=>{if(!start)return;const end=e.changedTouches[0],d=end.clientX-start.clientX;
- if(Math.abs(d)>Math.max(55,Math.abs(end.clientY-start.clientY))){view=(view+4+(d<0?1:-1))%4;present()}start=null
+ if(Math.abs(d)>Math.max(55,Math.abs(end.clientY-start.clientY))){view=(view+controls.length+(d<0?1:-1))%controls.length;present()}start=null
 },{passive:true});
 $('#product-img').onclick=()=>$('#expand').click();
 

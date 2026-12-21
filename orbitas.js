@@ -4,7 +4,7 @@
   const catalog = [
     {label:'Relojes', page:'relojes', scene:'onix', image:'Ónix sobre seda granate', a:614, b:263, angle:-21, point:257, lon:.702},
     {label:'Lentes', page:'lentes', scene:'tenis', image:'Lentes de sol junto a una cancha de tenis', a:392, b:146, angle:-21, point:325, lon:.645},
-    {label:'Bolsos', page:'bolsos', scene:'golf', image:'Un jugador de golf guarda su bolso de cuero', a:506, b:203, angle:-21, point:67, lon:.584},
+    {label:'Bolsos', page:'bolsos', scene:'viaje', image:'Bolso de viaje en el asiento de un descapotable', a:506, b:203, angle:-21, point:67, lon:.584},
     {label:'Carteras', page:'carteras', scene:'carteras', image:'Una cartera de cuero granate sobre madera', a:307, b:98, angle:-21, point:160, lon:.527}
   ]
   const PI=Math.PI

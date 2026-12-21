@@ -5,7 +5,7 @@ const straps=new Map();
 for(const m of catalogo.filter(p=>p.categoria==='relojes')){
   for(const v of m.variantes){
     if(straps.has(v.id))continue;
-    let src='media/correas/'+v.id+'.webp', tipo=v.id.length===1?'Brazalete':'Correa';
+    let src='media/estudio/pulso-'+v.id+'.webp', tipo=v.id.length===1?'Brazalete':'Correa';
     straps.set(v.id,{sku:'DP-'+v.id.toUpperCase(),categoria:'correas',nombre:tipo==='Brazalete'?v.nombre:'Correa · '+v.nombre,tipo,precioObjetivoCOP:prices[v.id],descripcion:v.material,
       encaje:v.id.length===1?'Familia '+m.familia:'20 mm · Anclaje recto',familia:v.id.length===1?m.familia:null,
       id:v.id,variantes:[{nombre:v.nombre,id:v.id,hex:v.hex,src,src480:src}],imagenes:{frente:{src,src480:src}}})

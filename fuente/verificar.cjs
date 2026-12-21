@@ -57,3 +57,21 @@ for(const url of ['index.html',...colecciones,...new Set(all.map(m=>m.categoria+
   }
 }
 console.log('52 páginas, 45 referencias y '+all.reduce((s,p)=>s+p.variantes.length,0)+' variantes. Todas las rutas locales resuelven.');
+const bolsos=all.filter(m=>m.categoria==='bolsos');
+for(const linea of ['Diario','Viaje'])assert.equal(bolsos.filter(m=>m.linea===linea).length,5);
+const vistas=new Set();
+for(const m of all) {
+ const ficha=fs.readFileSync(m.url,'utf8');
+ assert(!/media\/(?:pulsos|productos)\//.test(ficha));
+ assert.equal(new Set(m.variantes.map(v=>v.src)).size,m.variantes.length);
+ if(m.categoria==='relojes')continue;
+ assert(ficha.includes('data-activate'));
+ for(const v of m.variantes)for(const foto of [v,v.reverso]){
+  assert(foto.src.startsWith('media/estudio/'+m.sku+'-'+v.id+'-'));
+  vistas.add(foto.src)
+ }
+}
+assert.equal(vistas.size,180);
+assert.equal((home.match(/class="club-visual"/g)||[]).length,3);
+assert.equal((home.match(/class="club-slide" data-current/g)||[]).length,1);
+console.log('180 vistas de accesorios, 90 configuraciones de reloj y dos líneas de bolsos comprobadas.');

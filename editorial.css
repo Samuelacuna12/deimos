@@ -211,3 +211,42 @@ body.home #topbar.cinema-nav.amber-film{color:#111;--text:#111;--glass:rgba(255,
 #mecanismo[data-model]:empty::before,#mecanismo.objects:not(.loaded):not(.sinwebgl) .modelpad::after{content:"Cargando vista 3D…";font-size:14px;letter-spacing:.01em}
 #mecanismo[data-model]:empty::before{color:white}
 #mecanismo.objects:not(.loaded):not(.sinwebgl) .modelpad::after{position:absolute;bottom:8%;left:0;width:100%;color:#222;text-align:center}
+
+/* Fotografías de estudio. La galería permanece independiente del visor técnico. */
+.item-img:not(.relojes) img{mix-blend-mode:multiply;object-fit:contain;padding:3.5%}
+.item-img:not(.relojes){isolation:isolate;background:#f6f5f3}
+.product .gallery:not(.relojes) #product-img{width:94%;height:94%;margin:auto;max-width:700px}
+.product .gallery:not(.relojes) .pov button{width:clamp(48px,5.1vw,78px);height:auto;aspect-ratio:1}
+.product .gallery:not(.relojes)+.buy .swatches button{aspect-ratio:1;width:min(23%,85px);max-width:85px}
+.product .gallery:not(.relojes)+.buy .swatches{gap:9px}
+.product .reverse-art img,.extra-img img[src*="/estudio/"],.hit img[src*="/estudio/"]{mix-blend-mode:multiply}
+.product .reverse-art{padding:4.5%}
+.product .technical:has(img[src*="/estudio/"]) .macro-area img{object-fit:contain;width:94%}
+.original-note{font-size:12px;position:absolute;bottom:9px;right:7px;color:#5d564f;background:#fffdf9eb;padding:6px 10px;z-index:1}
+.show-object{display:none}
+#mecanismo.studio-preview{height:auto;background:#f6f5f2}
+.studio-preview .interactive{height:clamp(490px,78svh,790px);position:relative;top:0}
+.studio-preview .modelpad{height:65%;top:14%;mix-blend-mode:multiply}
+.studio-preview .modelpad img{cursor:default}
+#mecanismo.studio-preview .modelpad:after,.studio-preview :is(canvas,.tools,.draghelp){display:none}
+.studio-preview .show-object{display:inline-flex;gap:12px;align-items:center;position:absolute;bottom:8%;padding:14px 24px;border-radius:2px;background:#161614;color:white;font:500 14px/1 var(--sans);z-index:1}
+.studio-preview .show-object svg{width:19px;height:19px}
+.studio-preview .show-object:hover{background:#46231d}
+.objects:not(.loaded) .modelpad{mix-blend-mode:multiply}
+.space-band .studio-orbit{display:grid;place-items:center}
+.studio-orbit:before{content:"";position:absolute;width:min(48vw,88%);top:50%;left:46%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:100%;background:radial-gradient(circle at 39% 36%,white 30%,#f6efe6 63%,#b8a69a 81%,#3e332b 100%);box-shadow:0 0 90px #deb49724;z-index:1}
+.space-band .studio-orbit img:last-child{position:absolute;inset:0 auto 0 46%;transform:translateX(-50%);margin:auto;width:min(38vw,68%);height:100%;object-fit:contain;mix-blend-mode:multiply;z-index:2;filter:none}
+.space-band .studio-orbit img:first-child{width:108%;left:-4%;top:68%}
+@media(max-width:760px){
+ .product .gallery:not(.relojes) .pov button{width:clamp(37px,11vw,54px)}
+ .product .gallery:not(.relojes)+.buy .swatches button{width:20%;max-width:73px}
+ .product .gallery:not(.relojes) #product-img{width:99%;height:98%}
+ .original-note{font-size:10px;bottom:0;right:5px}
+ .studio-preview .interactive{height:clamp(430px,70svh,600px)}
+ .studio-preview .modelpad{top:18%;height:60%}
+ .studio-orbit:before{left:50%;width:70vw}
+ .space-band .studio-orbit img:last-child{left:50%;width:54vw}
+ .club-slide[href^="bolsos"] img{object-position:67% center}
+}
+/* Unifica el blanco del estudio con el fondo de la ficha. */
+.item-img:not(.relojes) img,.gallery:not(.relojes) img[src*="/estudio/"],.product .swatches img[src*="/estudio/"],.studio-preview .modelpad img{filter:brightness(1.024)}

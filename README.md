@@ -4,7 +4,15 @@
 
 Esta presentación previa reúne 15 relojes automáticos, 10 pares de lentes, 10 bolsos y 10 carteras. Las 45 fichas disponen de una dirección propia. Cada una incluye variantes, opciones de compra de dos o tres piezas, complementos, vista tridimensional, detalles de construcción y preguntas frecuentes.
 
-[Luxury](https://yosoysamuelacuna.com/deimos/relojes/luxury/) agrupa los cinco modelos de gama alta. [Esenciales](https://yosoysamuelacuna.com/deimos/relojes/esenciales/) reúne los otros diez. El menú, la portada, el buscador y las sugerencias distinguen las dos colecciones. Las direcciones individuales se conservan.\n\nLa portada sigue a Ónix desde la esfera hasta el mecanismo y continúa con el universo ecuestre de la colección. Los movimientos de cámara responden al desplazamiento de la página.
+[Luxury](https://yosoysamuelacuna.com/deimos/relojes/luxury/) agrupa los cinco modelos de gama alta. [Esenciales](https://yosoysamuelacuna.com/deimos/relojes/esenciales/) reúne los otros diez. El menú, la portada, el buscador y las sugerencias distinguen las dos colecciones. Las direcciones individuales se conservan.
+
+La portada sigue a Ónix desde la esfera hasta el mecanismo y continúa con el universo ecuestre de la colección. Los movimientos de cámara responden al desplazamiento de la página.
+
+## Vistas de producto
+
+Los bolsos se dividen en cinco modelos de diario y cinco de viaje. Cada versión de bolsos, carteras y lentes tiene una vista frontal y otra posterior en `media/estudio/`. Se muestran imágenes de concepto generadas con IA. Para ver el despiece se debe activar «Explorar en 3D». El visor es una aproximación interactiva.
+
+Las configuraciones de correa usan la esfera del reloj con una presentación de estudio en `media/configurados/`. Las vistas de detalle muestran la correa de origen.
 
 ## Promociones de prueba
 

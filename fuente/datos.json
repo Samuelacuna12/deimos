@@ -1662,15 +1662,16 @@
           "titulo": "Apoyos",
           "texto": "Cuatro pies metálicos elevan la base."
         }
-      ]
+      ],
+      "linea": "Viaje"
     },
     {
       "sku": "DB-02",
       "slug": "correo-db-02",
       "nombre": "Correo",
       "categoria": "bolsos",
-      "tipo": "Bandolera de silla",
-      "descripcion": "El borde redondeado y la lengüeta central toman la curva de una silla de montar. La solapa cubre todo el ancho.",
+      "tipo": "Bandolera de cuero",
+      "descripcion": "Una solapa de borde redondeado cubre el frente de la bandolera. La lengüeta central termina en un broche metálico.",
       "precioObjetivoCOP": 690000,
       "material": "Cuero granulado con ribetes lisos y metal dorado",
       "medidas": "27 × 21 × 8 cm",
@@ -1715,7 +1716,8 @@
           "titulo": "Lengüeta",
           "texto": "Un refuerzo central recibe el broche metálico."
         }
-      ]
+      ],
+      "linea": "Diario"
     },
     {
       "sku": "DB-03",
@@ -1768,7 +1770,8 @@
           "titulo": "Soportes",
           "texto": "Las asas terminan en cuatro apliques con remaches."
         }
-      ]
+      ],
+      "linea": "Diario"
     },
     {
       "sku": "DB-04",
@@ -1776,9 +1779,9 @@
       "nombre": "Pabellón",
       "categoria": "bolsos",
       "tipo": "Mochila urbana",
-      "descripcion": "Una bóveda de cuero corona dos volúmenes escalonados. Una cinta de club distingue el bolsillo delantero.",
+      "descripcion": "La cremallera sigue la curva superior del morral. El bolsillo delantero sobresale del cuerpo de cuero granulado.",
       "precioObjetivoCOP": 990000,
-      "material": "Cuero granulado y cinta tejida",
+      "material": "Cuero granulado",
       "medidas": "31 × 42 × 15 cm",
       "colores": [
         {
@@ -1801,7 +1804,7 @@
         },
         {
           "titulo": "Acceso rápido",
-          "texto": "Un bolsillo exterior separa los objetos pequeños del equipaje."
+          "texto": "El bolsillo exterior separa las llaves y la billetera de los documentos."
         },
         {
           "titulo": "De paso",
@@ -1821,17 +1824,18 @@
           "titulo": "Espalda",
           "texto": "Los tirantes se ensanchan sobre los hombros."
         }
-      ]
+      ],
+      "linea": "Diario"
     },
     {
       "sku": "DB-05",
       "slug": "tribuna-db-05",
       "nombre": "Tribuna",
       "categoria": "bolsos",
-      "tipo": "Bolso abierto de hombro",
-      "descripcion": "Lona marfil entre tiras largas de cuero. La base recogida se abre hacia una boca ancha, como en las bolsas de cancha.",
+      "tipo": "Tote de cuero",
+      "descripcion": "Un bolso abierto con dos asas largas y base estrecha. El cuero de las asas, los costados y el frente lleva el mismo tono.",
       "precioObjetivoCOP": 790000,
-      "material": "Lona de algodón y cuero de grano natural",
+      "material": "Cuero de grano natural",
       "medidas": "38 × 36 × 14 cm",
       "colores": [
         {
@@ -1849,42 +1853,43 @@
       ],
       "detalles": [
         {
-          "titulo": "Día de partido",
-          "texto": "La boca abierta permite sacar y guardar prendas entre juegos."
+          "titulo": "De diario",
+          "texto": "La abertura ancha deja espacio para sacar la agenda o guardar un saco."
         },
         {
           "titulo": "Al hombro",
           "texto": "Las asas altas dejan espacio para llevarlo sobre una chaqueta."
         },
         {
-          "titulo": "Contraste",
-          "texto": "La lona clara resalta el tono elegido para el cuero."
+          "titulo": "Un solo tono",
+          "texto": "El color elegido se extiende desde la base hasta las asas."
         }
       ],
       "partes": [
         {
-          "titulo": "Zócalo",
-          "texto": "La pieza inferior de cuero recoge la base."
+          "titulo": "Base",
+          "texto": "Los costados se estrechan hacia la base de cuero."
         },
         {
-          "titulo": "Tirantes",
-          "texto": "Las tiras verticales continúan el trazado de las asas."
+          "titulo": "Asas",
+          "texto": "Dos tiras largas de cuero se elevan por encima de la abertura."
         },
         {
-          "titulo": "Boca",
-          "texto": "Un ribete de cuero remata el borde superior."
+          "titulo": "Borde",
+          "texto": "Un ribete del mismo cuero remata la parte superior."
         }
-      ]
+      ],
+      "linea": "Diario"
     },
     {
       "sku": "DB-06",
       "slug": "relevo-db-06",
       "nombre": "Relevo",
       "categoria": "bolsos",
-      "tipo": "Bolso cilíndrico de club",
-      "descripcion": "Un cuerpo de barril con extremos circulares y cintas de carreras. El contraste de los vivos recupera el color de los vestuarios de club.",
+      "tipo": "Bolso cilíndrico de viaje",
+      "descripcion": "Dos piezas circulares de cuero dan forma a los extremos del bolso. La cremallera recorre el cuerpo de un extremo al otro, entre las asas cortas.",
       "precioObjetivoCOP": 890000,
-      "material": "Cuero flexible, cinta tejida y metal en tono acero",
+      "material": "Cuero flexible de grano natural",
       "medidas": "45 × 25 × 25 cm",
       "colores": [
         {
@@ -1902,43 +1907,44 @@
       ],
       "detalles": [
         {
-          "titulo": "Entrenamiento",
-          "texto": "La sección circular recibe ropa enrollada y una toalla."
+          "titulo": "Viaje corto",
+          "texto": "La forma cilíndrica deja espacio para llevar las prendas enrolladas."
         },
         {
           "titulo": "De mano",
-          "texto": "Dos asas cortas equilibran el bulto."
+          "texto": "Las dos asas cortas se reúnen por encima del cierre."
         },
         {
-          "titulo": "Identidad",
-          "texto": "Dos cintas a rayas destacan sobre el cuero."
+          "titulo": "Acceso superior",
+          "texto": "La abertura longitudinal permite ver el interior al poner el bolso sobre una mesa."
         }
       ],
       "partes": [
         {
-          "titulo": "Testeros",
-          "texto": "Dos piezas circulares cierran el barril."
+          "titulo": "Costados",
+          "texto": "Dos círculos de cuero cierran los extremos del cilindro."
         },
         {
-          "titulo": "Bordes",
-          "texto": "Un vivo claro recorre el contorno de cada extremo."
+          "titulo": "Cuerpo",
+          "texto": "El cuero se curva desde la cremallera hasta la base."
         },
         {
-          "titulo": "Apertura",
-          "texto": "La cremallera ocupa el eje superior del cilindro."
+          "titulo": "Asas",
+          "texto": "Las asas de cuero conservan el tono del cuerpo."
         }
-      ]
+      ],
+      "linea": "Viaje"
     },
     {
       "sku": "DB-07",
-      "slug": "fairway-db-07",
-      "nombre": "Fairway",
+      "slug": "travesia-db-07",
+      "nombre": "Travesía",
       "categoria": "bolsos",
-      "tipo": "Bolsa de golf de paseo",
-      "descripcion": "Un formato estrecho para salir al campo con una selección de palos. El cuello abierto y la base reforzada enmarcan el bolsillo alargado.",
+      "tipo": "Mochila de viaje",
+      "descripcion": "Una mochila rectangular de cuero con dos tirantes traseros y un asa superior. La cremallera rodea el panel frontal, donde se abre un bolsillo ancho con cierre propio.",
       "precioObjetivoCOP": 1680000,
-      "material": "Cuero granulado y refuerzos en contraste",
-      "medidas": "21 × 88 × 19 cm",
+      "material": "Cuero granulado",
+      "medidas": "32 × 45 × 17 cm",
       "colores": [
         {
           "nombre": "Verde inglés",
@@ -1955,43 +1961,44 @@
       ],
       "detalles": [
         {
-          "titulo": "Media vuelta",
-          "texto": "El perfil estrecho está pensado para un juego reducido de palos."
+          "titulo": "Al empacar",
+          "texto": "La apertura perimetral deja a la vista las prendas dobladas."
         },
         {
-          "titulo": "Accesorios",
-          "texto": "El bolsillo frontal recoge bolas, guantes y tees."
+          "titulo": "En tránsito",
+          "texto": "El bolsillo frontal con cremallera mantiene los documentos separados de la ropa."
         },
         {
-          "titulo": "Transporte",
-          "texto": "Una correa lateral permite cargar la bolsa al hombro."
+          "titulo": "Dos formas de llevarla",
+          "texto": "Llévala a la espalda con los dos tirantes o tómala por el asa superior."
         }
       ],
       "partes": [
         {
-          "titulo": "Boca",
-          "texto": "Un divisor separa los grupos de palos."
-        },
-        {
           "titulo": "Cuerpo",
-          "texto": "Dos bandas rodean el tubo de cuero."
+          "texto": "Los laterales rectos dan a la mochila su perfil vertical."
         },
         {
-          "titulo": "Pie",
-          "texto": "Una base oscura protege el extremo apoyado en el suelo."
+          "titulo": "Cremallera perimetral",
+          "texto": "El cierre principal sigue el contorno del panel delantero."
+        },
+        {
+          "titulo": "Bolsillo frontal",
+          "texto": "Una segunda cremallera recorre el ancho del bolsillo exterior."
         }
-      ]
+      ],
+      "linea": "Viaje"
     },
     {
       "sku": "DB-08",
-      "slug": "reves-db-08",
-      "nombre": "Revés",
+      "slug": "cabina-db-08",
+      "nombre": "Cabina",
       "categoria": "bolsos",
-      "tipo": "Raquetero individual",
-      "descripcion": "La curva del marco continúa hacia la empuñadura en una funda integral con el perfil de una raqueta clásica.",
+      "tipo": "Bolso de cabina",
+      "descripcion": "Un bolso de viaje rectangular de cuero con dos asas cortas. Un bolsillo amplio con cremallera ocupa el frente y una cinta trasera lo sujeta al asa de la maleta.",
       "precioObjetivoCOP": 850000,
-      "material": "Cuero de grano fino y ribete contrastado",
-      "medidas": "32 × 72 × 5 cm",
+      "material": "Cuero de grano fino",
+      "medidas": "46 × 30 × 21 cm",
       "colores": [
         {
           "nombre": "Burdeos",
@@ -2008,32 +2015,33 @@
       ],
       "detalles": [
         {
-          "titulo": "Una raqueta",
-          "texto": "La silueta sigue la cabeza, el puente y la empuñadura."
+          "titulo": "En el aeropuerto",
+          "texto": "Pasa el asa telescópica de la maleta por la cinta trasera para llevar las dos piezas juntas."
         },
         {
-          "titulo": "En camino",
-          "texto": "Una cinta posterior permite llevar la funda al hombro."
+          "titulo": "A la mano",
+          "texto": "El bolsillo exterior permite sacar los documentos sin abrir el compartimento principal."
         },
         {
-          "titulo": "Cancha",
-          "texto": "Una franja deportiva señala el arranque de la garganta."
+          "titulo": "Antes de viajar",
+          "texto": "Compara las medidas del bolso con las permitidas por tu aerolínea y tu tarifa."
         }
       ],
       "partes": [
         {
-          "titulo": "Perfil",
-          "texto": "Un vivo claro acentúa el contorno curvo."
+          "titulo": "Asas",
+          "texto": "Las dos asas de cuero se encuentran sobre la abertura superior."
         },
         {
-          "titulo": "Cierre",
-          "texto": "La cremallera recorre el perímetro del cabezal."
+          "titulo": "Bolsillo frontal",
+          "texto": "Una cremallera horizontal cierra el bolsillo ancho del frente."
         },
         {
-          "titulo": "Cuello",
-          "texto": "Una pieza transversal refuerza la unión con el mango."
+          "titulo": "Cinta pasamaletas",
+          "texto": "La cinta cruza el dorso y deja libre el paso del asa telescópica."
         }
-      ]
+      ],
+      "linea": "Viaje"
     },
     {
       "sku": "DB-09",
@@ -2086,15 +2094,16 @@
           "titulo": "Tiradores",
           "texto": "Las lengüetas de cuero prolongan los cursores metálicos."
         }
-      ]
+      ],
+      "linea": "Diario"
     },
     {
       "sku": "DB-10",
       "slug": "botica-db-10",
       "nombre": "Botica",
       "categoria": "bolsos",
-      "tipo": "Maletín de bastidor",
-      "descripcion": "El cierre de boquilla de los antiguos maletines médicos reúne dos costados curvos bajo un asa única.",
+      "tipo": "Maletín de viaje con bastidor",
+      "descripcion": "El cierre de boquilla reúne dos costados curvos bajo un asa de cuero. Al abrir el maletín, el bastidor separa los bordes y deja a la vista el equipaje.",
       "precioObjetivoCOP": 1290000,
       "material": "Cuero de grano natural y marco en tono latón",
       "medidas": "37 × 25 × 18 cm",
@@ -2139,7 +2148,8 @@
           "titulo": "Suelo",
           "texto": "Los pies metálicos separan el cuero de la superficie."
         }
-      ]
+      ],
+      "linea": "Viaje"
     },
     {
       "sku": "DC-01",
@@ -2147,9 +2157,9 @@
       "nombre": "Salida",
       "categoria": "carteras",
       "tipo": "Tarjetero horizontal",
-      "descripcion": "Tres cortes escalonados dejan ver los cantos de las tarjetas. Una franja vertical de club marca el extremo izquierdo.",
+      "descripcion": "Tres ranuras escalonadas dejan ver los cantos de las tarjetas. Una costura fina recorre los lados y la base del tarjetero.",
       "precioObjetivoCOP": 169000,
-      "material": "Cuero fino con inserto de cinta tejida",
+      "material": "Cuero de grano fino",
       "medidas": "10,5 × 7,3 × 0,7 cm",
       "colores": [
         {
@@ -2175,8 +2185,8 @@
           "texto": "Los escalones ayudan a distinguir las tarjetas."
         },
         {
-          "titulo": "Orientación",
-          "texto": "La cinta lateral permite reconocer el frente."
+          "titulo": "Extracción",
+          "texto": "El borde curvo deja sitio para tomar la tarjeta con los dedos."
         }
       ],
       "partes": [
@@ -2359,9 +2369,9 @@
       "nombre": "Chukker",
       "categoria": "carteras",
       "tipo": "Tarjetero con elástico",
-      "descripcion": "Una cinta de polo a tres bandas cruza dos placas verticales de cuero y retiene billetes doblados por fuera.",
+      "descripcion": "Un elástico marrón liso rodea dos piezas verticales de cuero. Los billetes doblados quedan por fuera, separados de las tarjetas.",
       "precioObjetivoCOP": 155000,
-      "material": "Cuero de grano natural con cinta elástica tejida",
+      "material": "Cuero de grano natural y elástico marrón liso",
       "medidas": "7 × 10 × 1,1 cm",
       "colores": [
         {
@@ -2384,11 +2394,11 @@
         },
         {
           "titulo": "Billetes",
-          "texto": "La cinta exterior sujeta el papel doblado."
+          "texto": "El elástico exterior sujeta los billetes doblados."
         },
         {
-          "titulo": "Deportiva",
-          "texto": "Las franjas distinguen este formato de bolsillo."
+          "titulo": "Color",
+          "texto": "El elástico conserva el mismo tono marrón en los tres colores de cuero."
         }
       ],
       "partes": [
