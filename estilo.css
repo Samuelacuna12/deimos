@@ -41,7 +41,7 @@ p{text-wrap:pretty}
 #navbtn{display:none}
 #topbar nav,footer nav,.right,.actions{display:flex;gap:clamp(18px,2.15vw,44px);align-items:center}
 #topbar nav,.right,footer nav{font-size:13px;letter-spacing:.015em}
-#topbar nav a,.house,footer nav a,.mobilelinks a,.angles button,.switch button,.filters button{position:relative;width:fit-content;padding:6px 0}
+#topbar nav a,.house,footer nav a,.angles button,.switch button,.filters button{position:relative;width:fit-content;padding:6px 0}
 #topbar nav a:after,.house:after,footer nav a:after,.angles button:after,.filters button:after,.switch button:after{content:'';position:absolute;inset:auto 0 0;background:currentColor;height:1px;transform-origin:left;transform:scaleX(0);transition:transform .32s var(--ease)}
 #topbar nav a:is([aria-current],:hover):after,.house:hover:after,footer nav a:hover:after,.angles button:is([aria-pressed=true],:hover):after,.filters button[aria-pressed=true]:after,.switch button[aria-pressed=true]:after{transform:scaleX(1)}
 .brand{display:block;width:clamp(142px,12.2vw,212px)}
@@ -162,7 +162,6 @@ dialog::backdrop{background:#160f0b66;backdrop-filter:blur(3px)}
 .hit strong{font:26px var(--serif)}
 .hit small{color:var(--dim);font-size:12px;margin:3px 0 8px}
 .hit img{width:85px;aspect-ratio:1;background:var(--sand)}
-.mobilelinks,.mobilelinks button{font:32px var(--serif);display:grid;text-align:left;gap:12px}
 #zoom{max-width:96vw;max-height:94dvh;overscroll-behavior:contain}
 #zoom button{background:var(--paper);position:sticky;float:right;top:6px;right:6px;margin:6px 6px -52px 0;border-radius:50%;z-index:1}
 #zoom img{width:min(90vw,92dvh);max-width:none;cursor:zoom-in;background:var(--sand)}

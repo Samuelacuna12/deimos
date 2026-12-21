@@ -96,7 +96,6 @@ body:not(.home) #topbar nav,.subnav{font-size:11px;font-weight:500;text-transfor
 .edition h2{letter-spacing:-.05em}
 footer{background:#0e0e0e;color:#fff}
 .foot-note{color:#bbb}
-.mobilelinks,.mobilelinks button{font-size:28px;letter-spacing:-.045em}
 #drawer-title{font-size:34px}
 #drawer strong{font-size:20px;font-weight:600;letter-spacing:-.04em}
 .subnav{display:flex;align-items:center;justify-content:center;gap:20px;min-height:34px;font-size:10px;color:#222;background:#f6f6f7}
@@ -355,7 +354,6 @@ footer{background:#0e0e0e;color:#fff}
 }
 @media(max-width:900px){
  .serie-luxury #grid .item:last-child{grid-column:1/-1;width:calc((100% - 12px)/2);justify-self:center}
- .mobilelinks,.mobilelinks button{font-size:clamp(22px,6.6vw,30px)}
 }
 @media(max-width:760px){
  .line-choice{grid-template-columns:1fr}

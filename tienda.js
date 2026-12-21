@@ -28,7 +28,17 @@ for(let d of [fly,$('#zoom')]){
  $('[data-close]',d).onclick=()=>d.close();
  d.addEventListener('click',e=>{const b=d.getBoundingClientRect();if(e.target===d&&(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom))d.close()})
 }
-function open(title,body){$('#drawer-title').textContent=title;inner.innerHTML=body;if(!fly.open)fly.showModal()}
+const drawerTitle=$('#drawer-title'),backToMenu=$('#menu-back');
+function open(title,body){
+ const fromMenu=fly.open&&fly.hasAttribute('data-navigation');
+ fly.removeAttribute('data-navigation');
+ if(!fly.open)backToMenu.hidden=true;
+ else if(fromMenu)backToMenu.hidden=false;
+ drawerTitle.textContent=title;
+ inner.innerHTML=body;
+ if(!fly.open)fly.showModal();
+ if(fromMenu){fly.scrollTop=0;backToMenu.focus({preventScroll:true})}
+}
 const demoSwitch=$('[data-demo]');
 const parametro=new URLSearchParams(location.search).get('presentacion');
 let demo=parametro==='1';
@@ -77,13 +87,37 @@ document.addEventListener('click',e=>{
 showFav();
 $('[data-saved]').onclick=favorites;
 $('[data-credits]').onclick=()=>open('Créditos','<div class="credits"><h3>Deimos</h3><p>Dirección de colección, emblema y piezas de DEIMOS. Imágenes de concepto y escenas de campaña creadas con asistencia de inteligencia artificial. Los modelos 3D son representaciones de diseño.</p><h3>Marte</h3><p>Textura de <a href="https://www.solarsystemscope.com/textures/" target="_blank" rel="noopener">Solar System Scope</a>, bajo licencia <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>. Proyección esférica, luz y color adaptados para DEIMOS. Datos orbitales de <a href="https://science.nasa.gov/mars/moons/deimos/" target="_blank" rel="noopener">NASA Science</a>.</p><h3>Tecnología</h3><p>Modelado interactivo con Three.js. La bolsa, los favoritos y tus reseñas se guardan en este navegador.</p></div>');
-if(home)fly.addEventListener('close',()=>fly.removeAttribute('data-home-menu'));
-$('#navbtn').onclick=()=>{
- if(home)fly.setAttribute('data-home-menu','');
- open('Deimos','<nav class="mobilelinks">'+$('header nav').innerHTML+'<a href="index.html#casa">La casa</a><button id="favs">Favoritos</button><button id="search-menu">Buscar</button><button id="cart-menu">Mi bolsa</button></nav>');
+const horses=new Image(108,53);
+horses.alt='Menú de DEIMOS';
+horses.src='identidad/simbolo-dos-caballos.svg';
+fly.addEventListener('close',()=>{
+ if(fly.open)return;
+ fly.removeAttribute('data-menu-side');
+ fly.removeAttribute('data-navigation');
+ backToMenu.hidden=true;
+});
+function showMenu(){
+ fly.setAttribute('data-menu-side','');
+ fly.setAttribute('data-navigation','');
+ backToMenu.hidden=true;
+ drawerTitle.replaceChildren(horses);
+ inner.replaceChildren($('#menu-panel').content.cloneNode(true));
+ const here=new URL(location.href);
+ const path=here.pathname.replace(/index\.html$/,'');
+ for(const link of $$('a',inner)){
+  const target=new URL(link.href);
+  if(target.pathname.replace(/index\.html$/,'')===path&&target.hash===here.hash)link.setAttribute('aria-current','page');
+ }
  $('#favs').onclick=favorites;
  $('#search-menu').onclick=()=>$('[data-find]').click();
  $('#cart-menu').onclick=()=>{fly.close();$('[data-bolsa]').click()};
+ if(!fly.open)fly.showModal();
+ fly.scrollTop=0;
+}
+$('#navbtn').onclick=showMenu;
+backToMenu.onclick=()=>{
+ const previous=drawerTitle.textContent==='Buscar'?'#search-menu':'#favs';
+ showMenu();$(previous).focus()
 };
 inner.addEventListener('click',e=>{if(e.target.closest('a'))fly.close()});
 const normalize=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();

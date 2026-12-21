@@ -52,16 +52,38 @@ const lineFor=m=>lines.find(l=>l.name===m?.linea);
 const navlinks=c=>[...lines.map(l=>[l.id,l.path,'Relojes '+l.name]),['lentes',catLink('lentes'),'Lentes'],['bolsos',catLink('bolsos'),'Bolsos'],['carteras',catLink('carteras'),'Carteras']].map(([id,path,text])=>`<a href="${path}" ${id===c?'aria-current="page"':''}>${text}</a>`).join('');
 const buttons=`<div class="actions">${action('data-find','Buscar','search')}${action('data-saved','Favoritos','heart')}<button class="iconbtn" data-bolsa aria-label="Mi bolsa">${icon('bag')}<span data-count></span></button></div>`;
 const barra=`<div class="sale-nav"><span>COLOMBIA &nbsp; / &nbsp; COP</span><span>Compra 2 y ahorra 20 % &nbsp; · &nbsp; Compra 3 y ahorra 30 %</span><a href="index.html#casa">La casa DEIMOS</a></div>`;
-const menuButton=action('id="navbtn"','Abrir menú','menu');
+const menuButton=action('id="navbtn" aria-haspopup="dialog" aria-controls="drawer"','Abrir menú','menu');
+const menuLink=(path,name,label=name)=>`<a href="${path}" aria-label="${label}"><span>${name}</span>${arrow}</a>`;
+const menuPanel=`<template id="menu-panel">
+ <nav class="house-menu" aria-label="Colecciones">
+  <div class="house-links">
+   <section aria-labelledby="menu-watches"><h3 id="menu-watches">Relojes</h3>
+    ${lines.map(l=>menuLink(l.path,l.name,'Relojes '+l.name)).join('')}
+   </section>
+   <section aria-labelledby="menu-accessories"><h3 id="menu-accessories">Accesorios</h3>
+    ${['lentes','bolsos','carteras'].map(k=>menuLink(catLink(k),categories[k])).join('')}
+   </section>
+   <div class="house-stories"><a href="index.html#casa">La casa</a><a href="index.html#universo">Universo</a></div>
+  </div>
+  <a class="house-cover" href="${get('DM-C13').url}" aria-label="Ónix, ver el reloj">
+   <img src="media/escenas/onix.jpg" alt=""><span>Ónix</span><small>Ver el reloj ${arrow}</small>
+  </a>
+ </nav>
+ <div class="house-tools">
+  <button id="search-menu">${icon('search')}Buscar</button>
+  <button id="favs">${icon('heart')}Favoritos</button>
+  <button id="cart-menu">${icon('bag')}Mi bolsa</button>
+ </div>
+</template>`;
 const header=c=>c?`${barra}<header id="topbar">${menuButton}${brand}<nav>${navlinks(c)}<a href="index.html#universo">Universo</a></nav><div class="right">${buttons}</div></header>`:`<header id="topbar" class="home-nav">
- ${action('id="navbtn" aria-haspopup="dialog" aria-controls="drawer"','Abrir menú','menu')}
+ ${menuButton}
  ${brand}
  <button class="iconbtn" data-bolsa aria-label="Mi bolsa">${icon('bag')}<span data-count></span></button>
- <nav hidden>${navlinks()}<a href="${get('DM-C13').url}">Ónix</a><a href="index.html#universo">Universo</a></nav>
  <div hidden>${action('data-find','Buscar','search')}${action('data-saved','Favoritos','heart')}</div>
  </header>`;
 const footer=`<footer><div class="foot-row">${brand}<nav>${navlinks()}<a href="index.html#casa">La casa</a></nav>${action('data-top','Volver arriba','up')}</div><div class="foot-note"><span>© DEIMOS &nbsp; · &nbsp; Colombia &nbsp; / &nbsp; COP</span><button data-credits>Créditos</button><button data-demo>Modo presentación</button><span>Vista previa de colección. Precios y especificaciones sujetos a validación.</span></div></footer>
-<dialog id="drawer" aria-labelledby="drawer-title"><div class="drawerhead"><h2 id="drawer-title">Colecciones</h2>${action('data-close','Cerrar','x')}</div><div id="drawerbody"></div></dialog>
+${menuPanel}
+<dialog id="drawer" aria-labelledby="drawer-title"><div class="drawerhead">${action('id="menu-back" hidden','Volver al menú','back')}<h2 id="drawer-title">Colecciones</h2>${action('data-close','Cerrar','x')}</div><div id="drawerbody"></div></dialog>
 <dialog id="zoom" aria-label="Vista ampliada">${action('data-close','Cerrar','x')}<img alt=""></dialog>`;
 const heart=m=>action('data-heart="'+m.sku+'" aria-pressed="false"','Guardar '+m.nombre,'heart');
 const card=(m)=>`<article class="item" data-price="${m.precioObjetivoCOP}" data-line="${m.linea||m.tipo}" data-ref="${m.sku}">${heart(m)}<a href="${m.url}"><div class="item-img ${m.categoria}"><img loading="lazy" src="${(m.imagenes.angulo||m.imagenes.frente).src480}" alt="${(m.imagenes.angulo||m.imagenes.frente).alt}"><img loading="lazy" src="${m.categoria==='relojes'?m.imagenes.frente.src480:m.imagenes.reverso.src480}" alt=""></div><div class="item-caption"><h3>${m.nombre}</h3><span>${m.tipo}</span><span class="price">${cop(m.precioObjetivoCOP)}</span></div></a></article>`;
@@ -189,8 +211,8 @@ function page(url,title,desc,body,c='',sku='',line=lineFor(get(sku))){
  fs.writeFileSync(url,`<!DOCTYPE html>
 <html lang="es-CO"><head><meta charset="utf-8"><base href="${base}"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>${title}</title><meta property="og:title" content="${title}"><meta property="og:type" content="website"><meta property="og:image" content="https://yosoysamuelacuna.com/deimos/${sku?(get(sku).imagenes.angulo||get(sku).imagenes.frente).src:line?line.photo:c?'media/escenas/'+features[c]+'.jpg':'media/escenas/onix.jpg'}"><meta name="description" content="${desc.replaceAll('"','&quot;')}"><meta name="theme-color" content="#080808"><link rel="icon" href="identidad/simbolo-dos-caballos.svg" type="image/svg+xml">
-${styles.map(name=>'<link rel="stylesheet" href="'+name+'.css?v=9">').join('\n')}
-${scripts.map(name=>'<script defer src="'+name+'.js?v=10"></script>').join('\n')}</head>
+${styles.map(name=>'<link rel="stylesheet" href="'+name+'.css?v='+(['estilo','deimos','editorial'].includes(name)?11:9)+'">').join('\n')}
+${scripts.map(name=>'<script defer src="'+name+'.js?v='+(name==='tienda'?11:10)+'"></script>').join('\n')}</head>
 <body class="${sku?'product':c?'category':'home'}" data-sku="${sku}" data-serie="${line?.id||''}">${header(line?.id||c)}<main>${body}</main>${footer}</body></html>`)
 }
 page('index.html','DEIMOS · El umbral del mañana','Relojes automáticos, lentes de sol y marroquinería para hombre. Descubre la colección DEIMOS en Colombia.',home);

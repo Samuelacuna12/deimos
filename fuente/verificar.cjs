@@ -40,6 +40,7 @@ for(let m of all){
  for(let k of ['id="resenas"','id="mecanismo"','id="conjunto"','class="faqs"','data-sku="'+m.sku+'"'])assert.ok(page.includes(k));
 }
 const colecciones=['relojes/luxury/index.html','relojes/esenciales/index.html'];
+check('identidad/simbolo-dos-caballos.svg');
 const home=fs.readFileSync('index.html','utf8');
 assert(!home.includes('glass-nav')&&!home.includes('data-shot')&&home.includes('class="home-nav"'));
 for(const m of all.filter(m=>m.categoria==='relojes')){
@@ -56,6 +57,9 @@ for(const [ix,key] of ['Luxury','Esenciales'].entries()){
 }
 for(const url of ['index.html',...colecciones,...new Set(all.map(m=>m.categoria+'/index.html')),...all.map(m=>m.url)]){
   let html=fs.readFileSync(url,'utf8');
+  const menu=html.match(/<template id="menu-panel">([\s\S]*?)<\/template>/)?.[1];
+  assert(menu&&['menu-watches','menu-accessories','favs','search-menu','cart-menu'].every(id=>menu.includes('id="'+id+'"')),url);
+  assert(colecciones.every(path=>menu.includes('href="'+path+'"')),url);
   assert.ok(!html.includes('undefined')&&!html.includes('[object Object]'),url);
   for(const attr of html.matchAll(/(?:href|src)="([^"#?]+)(?:[^"]*)"/g)){
     if(!attr[1].startsWith('.')&&!attr[1].startsWith('http'))check(attr[1])
