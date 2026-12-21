@@ -19,29 +19,38 @@ body:not(.home) #topbar{border:none}
 .rail-top .shift button:hover{color:inherit;background:transparent}
 .rail-top .shift button .ic{width:28px;height:28px;stroke-width:1.1;transition:transform .2s}
 .rail-top .shift button:hover:not(:disabled) .ic{transform:scale(1.15)}
-/* Cabecera de la película */
-body.home #topbar.cinema-nav{display:grid;grid-template-columns:5.1vw minmax(0,1fr) 5.1vw;padding:0 2.05vw!important;gap:1.35vw;background:transparent;backdrop-filter:none;align-items:center;height:clamp(78px,7.25vw,124px);color:#fff;--text:#fff;--glass:rgba(95,92,89,.35);transition:background .32s,color .32s}
-body.home #topbar.cinema-nav.filled{color:#101010;--text:#101010;background:#fffffff2;--glass:transparent;backdrop-filter:blur(20px);height:var(--nav-h)}
-body.home #topbar.cinema-nav.light-film{color:#101010;--text:#101010;--glass:rgba(255,255,255,.64)}
-body.home #topbar.cinema-nav.amber-film{color:#111;--text:#111;--glass:rgba(255,244,227,.25)}
-.cinema-nav .marque{display:block;justify-self:center;width:100%;max-width:102px}
-.cinema-nav .marque img{width:100%;filter:brightness(0) invert(1)}
-.cinema-nav:is(.light-film,.amber-film,.filled) .marque img{filter:brightness(0)}
-.cinema-nav .glass-nav{background:var(--glass);height:clamp(44px,3.85vw,72px);display:grid;align-items:center;grid-template-columns:1fr 3.45fr 1fr;gap:3.2vw;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);padding:0 .66vw 0 2vw;transition:background .3s}
-.cinema-nav .brand{width:clamp(94px,7.4vw,153px);max-width:100%}
-.cinema-nav .brand img{filter:brightness(0) invert(1)}
-.cinema-nav:is(.light-film,.amber-film,.filled) .brand img{filter:brightness(0)}
-.chapters{display:flex;align-items:center;justify-content:space-between;gap:1.2vw;white-space:nowrap}
-.chapters a,.chapters button{display:flex;align-items:center;gap:clamp(6px,.93vw,21px);color:var(--text);font:500 clamp(10px,.78vw,16px)/1.2 var(--sans);letter-spacing:.015em;text-transform:uppercase;height:42px;transition:opacity .32s}
-.chapters i{opacity:.64;font:400 .87em/1 var(--sans);letter-spacing:.08em;font-variant-numeric:tabular-nums}
-@media(hover:hover){.chapters:has(:is(button,a):hover) :is(button,a):not(:hover){opacity:.52}}
-.cinema-nav .headcta{display:inline-flex;align-items:center;justify-content:center;min-width:clamp(102px,9.2vw,190px);align-self:center;height:72%;justify-self:end;background:#ef844c;color:#130d09;font-size:clamp(12px,.94vw,18px);font-weight:500;gap:1.33vw;padding:0 1vw;white-space:nowrap;transition:background .25s ease}
-.cinema-nav.amber-film .headcta,.cinema-nav .headcta:hover{background:white}
-.cinema-nav.light-film .headcta:hover,.cinema-nav.filled .headcta:hover{color:#fff;background:#101010}
-.cinema-nav .headcta .ic{width:1.1em;stroke-width:1.4}
-.cinema-nav #navbtn{display:grid;place-items:center;grid-row:1;grid-column:3;justify-self:end;width:100%;min-height:44px}
-.cinema-nav #navbtn .ic{width:3.4vw;max-width:72px;height:auto;stroke-width:.46;stroke:currentColor}
-#topbar.cinema-nav nav[hidden]{display:none}
+/* Navegación compacta de la portada */
+body.home #topbar.home-nav{
+  display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:0;
+  height:clamp(56px,5.3vw,70px);padding:0 clamp(12px,2.4vw,50px)!important;
+  color:white;border:0;background:linear-gradient(to bottom,#0007,transparent);
+  backdrop-filter:none;-webkit-backdrop-filter:none;
+  transition:transform .32s cubic-bezier(.23,1,.32,1),color .18s;
+}
+body.home #topbar.home-nav.nav-away{transform:translateY(-102%);pointer-events:none}
+body.home #topbar.home-nav:has(:focus-visible){transform:none;pointer-events:auto;transition:none}
+body.home #topbar.home-nav.light-film{background:linear-gradient(to bottom,#efefefed,#efefefa8 58%,transparent);color:#111}
+body.home #topbar.home-nav.amber-film{background:transparent;color:#111}
+body.home #topbar.home-nav.filled{background:#fff;color:#111;backdrop-filter:none}
+#topbar.home-nav #navbtn,#topbar.home-nav [data-bolsa]{display:grid;place-items:center;min-width:44px;height:44px;margin:0}
+#topbar.home-nav #navbtn{justify-self:start}
+#topbar.home-nav [data-bolsa]{justify-self:end}
+#topbar.home-nav #navbtn .ic{width:25px;height:25px;stroke-width:1.24}
+#topbar.home-nav [data-bolsa] .ic{width:21px;height:21px;stroke-width:1.4}
+#topbar.home-nav .brand{width:clamp(117px,10.4vw,157px);display:grid;align-items:center;min-height:44px;justify-self:center}
+#topbar.home-nav .brand img{filter:brightness(0) invert(1)}
+#topbar.home-nav:is(.light-film,.amber-film,.filled) .brand img{filter:brightness(0)}
+#topbar.home-nav nav[hidden]{display:none}
+body.home #drawer[data-home-menu]{inset-inline:0 auto;width:min(424px,100vw);animation-name:home-nav-in}
+@keyframes home-nav-in{from{opacity:.1;transform:translateX(-30px)}}
+body.home #drawer[data-home-menu] .mobilelinks{gap:3px;font-size:clamp(23px,3vw,28px);letter-spacing:-.04em}
+body.home #drawer[data-home-menu] .mobilelinks>*{display:flex;align-items:center;min-height:44px}
+body.home #drawer[data-home-menu] .mobilelinks button{font:400 16px/1.2 var(--sans);letter-spacing:-.02em}
+body.home #drawer[data-home-menu] .mobilelinks button:first-of-type{margin-top:14px}
+@media(prefers-reduced-motion:reduce){
+ body.home #topbar.home-nav{transition:none}
+ body.home #drawer[data-home-menu]{animation:none}
+}
 .hero-dial{top:0;left:0;width:100%;height:100%;object-position:50% 50%;object-fit:cover;transform:none;animation:reloj-entrada 1.55s cubic-bezier(.22,.75,.25,1) both;filter:none;transform-origin:50% 50%}
 @keyframes reloj-entrada{from{opacity:.5;transform:scale(1.1) rotate(-3deg)}to{opacity:1;transform:none}}
 .macro-crop:after{background:linear-gradient(0deg,#000 0%,#000e 9%,#0002 34%,transparent 70%,#0004),radial-gradient(ellipse 37% 23% at 50% 50%,#0006,transparent)}
@@ -54,17 +63,7 @@ body.home #topbar.cinema-nav.amber-film{color:#111;--text:#111;--glass:rgba(255,
 .hero-meta>*{font-size:clamp(10px,.78vw,16px);text-transform:uppercase;min-height:32px;letter-spacing:.045em;color:#e9e9e9;font-weight:450}
 .hero-meta>*:nth-child(2){justify-self:center}
 .hero-meta>*:last-child{justify-self:end}
-@media(max-width:1050px){
- .cinema-nav .glass-nav{gap:2vw;grid-template-columns:1fr 4fr 1fr}
- .chapters i{display:none}
-}
 @media(max-width:760px){
- body.home #topbar.cinema-nav{height:76px;grid-template-columns:12vw minmax(0,1fr) 10vw;gap:2.2vw;padding:0 3.8vw!important}
- .cinema-nav .glass-nav{display:flex;justify-content:space-between;height:42px;gap:5px;padding:0 6px 0 11px}
- .cinema-nav .chapters{display:none}
- .cinema-nav .brand{width:clamp(78px,22vw,112px)}
- .cinema-nav .headcta{min-width:76px;padding:0 10px;font-size:11px;height:30px;gap:6px}
- .cinema-nav #navbtn .ic{width:34px;stroke-width:.8}
  .hero-center h1{font-size:21vw}
  .hero-center button{top:calc(100% + 3.3vh)}
  .hero-info{bottom:16.4svh}
@@ -113,10 +112,6 @@ body.home #topbar.cinema-nav.amber-film{color:#111;--text:#111;--glass:rgba(255,
 .technical summary,.specs summary,.faqs summary{border:0}
 .technical summary:hover,.specs summary:hover,.faqs summary:hover{opacity:.67}
 .technical .tech-copy details summary{padding:15px 0}
-.theatre button{gap:12px;font-size:11px}
-.theatre:has(+.technical) img{object-position:50% 54%}
-.product[data-sku="DM-A01"] .theatre img{object-position:62% 85%;transform-origin:54% 78%;transform:scale(1.9)}
-.product[data-sku="DM-A01"] .theatre:hover img{transform:scale(2)}
 @media(min-width:1051px){
  .product-intro{width:min(86%,1680px);grid-template-columns:61.5% 29%;gap:7.7%;padding:clamp(32px,4vw,85px) 0;min-height:min(840px,calc(100svh - 134px))}
  .product-intro .gallery,.product-intro .gallery.relojes:has(#product-img){height:clamp(512px,45vw,850px);grid-template-columns:9% 91%}
@@ -176,7 +171,6 @@ body.home #topbar.cinema-nav.amber-film{color:#111;--text:#111;--glass:rgba(255,
 .review-photo img{width:100%;height:100%;object-fit:cover;aspect-ratio:4/3}
 .review-copy{padding:clamp(36px,5.6vw,140px)}
 .review-copy .label,.review-copy .review-who{font-size:clamp(13px,1vw,18px);font-weight:600}
-.review-tag{color:#5c5753;font-size:12px;margin:7px 0 24px}
 .review-score{font-size:18px;letter-spacing:.13em}
 .review-copy blockquote{margin:20px 0 24px;font-size:clamp(21px,2.15vw,43px);font-weight:400;line-height:1.22;letter-spacing:-.033em}
 #resenas .dmrv{grid-template-columns:1fr;padding-block:clamp(42px,5vw,85px)}
@@ -201,7 +195,6 @@ body.home #topbar.cinema-nav.amber-film{color:#111;--text:#111;--glass:rgba(255,
  .calibre-parts{margin:11px 0 4px;gap:27px}
  .calibre-info p.calibre-disclosure{margin:11px 0 18px}
  .review-photo img{max-height:445px}
- .review-tag{margin:4px 0 14px}
  .review-copy blockquote{margin:12px 0 17px}
 }
 
@@ -250,3 +243,25 @@ body.home #topbar.cinema-nav.amber-film{color:#111;--text:#111;--glass:rgba(255,
 }
 /* Unifica el blanco del estudio con el fondo de la ficha. */
 .item-img:not(.relojes) img,.gallery:not(.relojes) img[src*="/estudio/"],.product .swatches img[src*="/estudio/"],.studio-preview .modelpad img{filter:brightness(1.024)}
+
+/* Colección de relojes. La primera vista conserva el encuadre de la sesión. */
+.item-img.relojes img:first-child,.serie-luxury #grid .item-img.relojes img:first-child{
+ inset:0;width:100%;height:100%;object-fit:cover;object-position:center;padding:0;filter:none;mix-blend-mode:normal
+}
+.item:has(.item-img.relojes) [data-heart] .ic{filter:drop-shadow(0 1px 1px #fff8)}
+.serie-luxury .item:has(.item-img.relojes) [data-heart] .ic{filter:drop-shadow(0 1px 2px #000b)}
+.technical:has(.session-angle){background:#f8f7f5;min-height:clamp(600px,53vw,1080px)}
+.technical .macro-area.session-angle{right:0;top:0;height:100%;width:50%;mix-blend-mode:normal;mask-image:none}
+.technical .macro-area.session-angle img{width:100%;height:100%;object-fit:cover}
+.technical:has(.session-angle) .tech-copy{width:36%;margin:5vw 0 5vw 7%}
+.space-band .watch-space img:only-child{width:115%;height:auto;top:53%;left:-3%;right:auto;transform:translateY(-46%) rotate(160deg);filter:saturate(.8);object-fit:contain}
+@media(min-width:761px){
+ .gallery.relojes[data-angle="2"] #expand{background:#ffffffe0;color:#151515;border-radius:50%}
+}
+@media(max-width:760px){
+ .technical:has(.session-angle){min-height:0}
+ .technical .macro-area.session-angle{position:relative;width:100%;height:100vw;inset:auto}
+ .technical:has(.session-angle) .tech-copy{width:100%;margin:0;padding:42px 7vw 54px}
+ .space-band .watch-space{mask-image:linear-gradient(#000 68%,transparent)}
+ .space-band .watch-space img:only-child{top:61%;left:-2.5%;width:105%}
+}

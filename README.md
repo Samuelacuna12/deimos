@@ -12,7 +12,7 @@ La portada sigue a Ónix desde la esfera hasta el mecanismo y continúa con el u
 
 Los bolsos se dividen en cinco modelos de diario y cinco de viaje. Cada versión de bolsos, carteras y lentes tiene una vista frontal y otra posterior en `media/estudio/`. Se muestran imágenes de concepto generadas con IA. Para ver el despiece se debe activar «Explorar en 3D». El visor es una aproximación interactiva.
 
-Las configuraciones de correa usan la esfera del reloj con una presentación de estudio en `media/configurados/`. Las vistas de detalle muestran la correa de origen.
+Las dos colecciones presentan los 15 relojes en tres cuartos. Cada ficha ofrece seis configuraciones de correa. Los frentes originales y los reversos están en `media/relojes/`. Las vistas en ángulo y las 75 variantes adicionales se encuentran en `media/sesion/`. Son imágenes de concepto generadas con IA y algunos detalles pueden variar. La vista frontal y el detalle de la correa cambian con la selección. El ángulo y el reverso conservan la configuración de origen.
 
 ## Promociones de prueba
 

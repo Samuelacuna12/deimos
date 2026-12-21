@@ -47,7 +47,7 @@
     img.width = img.height = 480;
     img.loading = 'lazy';
     img.decoding = 'async';
-    img.src = producto.fotoSeleccion || (producto.categoria === 'relojes' ? 'media/enteros/'+producto.sku+'.webp' : '') || producto.imagenes.frente.src480 || producto.imagenes.frente.src;
+    img.src = producto.fotoSeleccion || producto.imagenes.frente.src480 || producto.imagenes.frente.src;
     return img;
   }
 

@@ -22,7 +22,7 @@ const check=f=>assert.ok(fs.existsSync(f)&&fs.statSync(f).isFile(),f);
 function inspect(o){if(!o||typeof o!=='object')return;for(const [k,v] of Object.entries(o))if(k==='src'||k==='src480')check(v);else inspect(v)}
 correasExtra.forEach(item=>inspect(item.imagenes));
 for(let m of all){
- if(m.categoria==='relojes')for(const suffix of ['','-alfa','-lado'])check('media/enteros/'+m.sku+suffix+'.webp');
+ if(m.categoria==='relojes')for(const v of m.variantes)check(v.pulso);
  assert.ok(m.precioObjetivoCOP>0);assert.equal(m.variantes.length,m.categoria==='relojes'?6:3);
  inspect(m);
  const page=fs.readFileSync(m.url,'utf8');
@@ -30,7 +30,7 @@ for(let m of all){
  for(const id of ['ficha','conjunto','complementos','tecnica','interior','mecanismo','beneficios','resenas','preguntas']){
   const next=page.indexOf('id="'+id+'"');assert(next>n,m.sku+' / '+id);n=next
  }
- assert(page.includes('Opinión y foto ficticias')&&page.includes('class="review-demo" hidden'));
+ assert(page.includes('Reseñas de ejemplo')&&!page.includes('review-tag')&&!page.includes('data-play')&&page.includes('class="review-demo" hidden'));
  check(page.match(/data-delivery="([^"]+)"/)[1]);
  if(m.categoria==='relojes') {
   check('media/calibres/'+m.sku+'.webp');
@@ -41,6 +41,11 @@ for(let m of all){
 }
 const colecciones=['relojes/luxury/index.html','relojes/esenciales/index.html'];
 const home=fs.readFileSync('index.html','utf8');
+assert(!home.includes('glass-nav')&&!home.includes('data-shot')&&home.includes('class="home-nav"'));
+for(const m of all.filter(m=>m.categoria==='relojes')){
+ assert(home.includes(m.imagenes.angulo.src480)&&m.imagenes.angulo.src480.startsWith('media/sesion/'));
+ assert(!/media\/(?:enteros|configurados|opciones)\//.test(fs.readFileSync(m.url,'utf8')));
+}
 for(const [ix,key] of ['Luxury','Esenciales'].entries()){
  const list=all.filter(m=>m.linea===key);
  assert.equal(list.length,[5,10][ix]);

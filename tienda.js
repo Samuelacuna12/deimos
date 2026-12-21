@@ -13,7 +13,7 @@ function script(name){
    const s=document.createElement('script');
    s.onload=resolve;
    s.onerror=()=>{s.remove();if(!retry){setTimeout(()=>load(true),320);return}delete cache[name];reject(new Error('No se pudo cargar '+name))};
-   s.src=name+'.js?v=8'+(retry?'&retry=1':'');
+   s.src=name+'.js?v=9'+(retry?'&retry=1':'');
    document.head.append(s)
   }
   load(false)
@@ -77,7 +77,9 @@ document.addEventListener('click',e=>{
 showFav();
 $('[data-saved]').onclick=favorites;
 $('[data-credits]').onclick=()=>open('Créditos','<div class="credits"><h3>Deimos</h3><p>Dirección de colección, emblema y piezas de DEIMOS. Imágenes de concepto y escenas de campaña creadas con asistencia de inteligencia artificial. Los modelos 3D son representaciones de diseño.</p><h3>Marte</h3><p>Textura de <a href="https://www.solarsystemscope.com/textures/" target="_blank" rel="noopener">Solar System Scope</a>, bajo licencia <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>. Proyección esférica, luz y color adaptados para DEIMOS. Datos orbitales de <a href="https://science.nasa.gov/mars/moons/deimos/" target="_blank" rel="noopener">NASA Science</a>.</p><h3>Tecnología</h3><p>Modelado interactivo con Three.js. La bolsa, los favoritos y tus reseñas se guardan en este navegador.</p></div>');
+if(home)fly.addEventListener('close',()=>fly.removeAttribute('data-home-menu'));
 $('#navbtn').onclick=()=>{
+ if(home)fly.setAttribute('data-home-menu','');
  open('Deimos','<nav class="mobilelinks">'+$('header nav').innerHTML+'<a href="index.html#casa">La casa</a><button id="favs">Favoritos</button><button id="search-menu">Buscar</button><button id="cart-menu">Mi bolsa</button></nav>');
  $('#favs').onclick=favorites;
  $('#search-menu').onclick=()=>$('[data-find]').click();
@@ -115,14 +117,30 @@ if(home){
    slide.toggleAttribute('data-current',i===active);
   });
  }
+ let navAnchor=Math.max(0,scrollY);
+ function navDirection(y){
+  y=Math.max(0,y);
+  // La tolerancia descarta los rebotes de un gesto táctil al terminar.
+  if(y<=20||navAnchor-y>=5){
+   header.classList.remove('nav-away');
+   navAnchor=y;
+  }else if(y-navAnchor>=12){
+   if(y>36&&!header.querySelector(':focus-visible'))header.classList.add('nav-away');
+   navAnchor=y;
+  }
+ }
+ header.addEventListener('focusin',()=>{
+  navAnchor=Math.max(0,scrollY);
+  header.classList.remove('nav-away');
+ });
  const position=()=>{if(!cine)return;const h=innerHeight,sv=scrollY;
+ navDirection(sv);
  const first=Math.min(1,sv/(h*.59));
  const progress=sv/Math.max(1,cine.offsetHeight-$('.cine-scene',cine).offsetHeight);
  const after=sv>=(cine.classList.contains('cine-live')?cine.offsetHeight:$('.portada').offsetHeight)-55;
  header.classList.toggle('filled',after);
  header.classList.toggle('light-film',!after&&cine.classList.contains('cine-live')&&((progress>.10&&progress<.665)||progress>.936));
  header.classList.toggle('amber-film',!after&&cine.classList.contains('cine-live')&&progress>.06&&progress<.142);
- header.style.setProperty('--position',Math.min(1,progress));
  if(!reduced&&sv<=h) dial.style.setProperty('--scale',1+first*.3);
  updateClub();
  };
@@ -130,12 +148,6 @@ if(home){
  const frame=()=>{if(running)return;running=true;requestAnimationFrame(()=>{running=false;position()})};
  addEventListener('scroll',frame,{passive:true});addEventListener('resize',frame);position();
  const initCine=script('cine').then(()=>{window.deimosCine(cine);position()}).catch(()=>cine.classList.add('cine-static'));
- for(const b of $$('[data-shot]'))b.onclick=async()=>{
-  await initCine;
-  if(!cine.classList.contains('cine-live')){location.href=get('DM-C13').url+(b.dataset.shot==='.50'?'#mecanismo':'#tecnica');return}
-  const top=cine.offsetTop+(cine.offsetHeight-$('.cine-scene',cine).offsetHeight)*Number(b.dataset.shot);
-  scrollTo({top,behavior:scrollStyle});
- };
  for(const b of $$('[data-cine]'))b.onclick=async()=>{await initCine;if(cine.offsetHeight>innerHeight*1.5)scrollTo({top:innerHeight*.8,behavior:scrollStyle});else go('coleccion')};
  quiet.addEventListener('change',frame);
  if(window.ResizeObserver)new ResizeObserver(frame).observe(club);
@@ -214,6 +226,10 @@ function present(){
  $('.gallery').dataset.angle=view;
  if(w){
   controls[0].firstElementChild.src=variant.src480;
+  controls[0].dataset.source=variant.src;
+  controls[3].firstElementChild.src=variant.pulso;
+  controls[3].dataset.source=variant.pulso;
+  controls[3].setAttribute('aria-label','Detalle de '+variant.nombre);
   $('.original-note').hidden=variant.id===m.correa.id||!(view===1||view===2);
   $('#band-spec').textContent=variant.material+'. '+variant.cierre+'. '+variant.anclaje+'.';
  }else {
@@ -245,26 +261,15 @@ function switchVariant(v){
  const combo=$('#conjunto');m.fotoSeleccion=v.src480;$('#complementos').dispatchEvent(new Event('actualizar'));const img=$('.combo-fila img',combo);if(img)img.src=m.fotoSeleccion
 }
 $$('[data-variant]').forEach(b=>b.onclick=()=>switchVariant(m.variantes.find(v=>v.id===b.dataset.variant)));
-let playingTimer,at=0;
-const stopFilm=()=>{clearInterval(playingTimer);playingTimer=null;model.classList.remove('playing')};
-model.addEventListener('pointerdown',stopFilm);
-model.addEventListener('keydown',stopFilm);
-new IntersectionObserver(([e])=>{if(!e.isIntersecting)stopFilm()}).observe(model);
-async function play(justBack){
-  stopFilm();activate3D();go('mecanismo');
-  const selector=w?'.dm3d-ready [data-dm-view=frente]':'#mecanismo.loaded [data-obj=spin]';
+$('[data-inspect]').onclick=async()=>{
+  activate3D();go('mecanismo');
+  const selector=w?'[data-dm-view=atras]':'[data-obj=explode]';
   for(let i=0;i<130&&!$(selector,model)&&!model.classList.contains('sinwebgl');i++)await new Promise(res=>setTimeout(res,100));
   if(!$(selector,model))return;
   await new Promise(res=>setTimeout(res,reduced?70:620));
-  if(justBack){if(!w)$('[data-obj=reset]',model)?.click();$(w?'[data-dm-view=atras]':'[data-obj=explode]',model)?.click();return}
-  if(!w){$('[data-obj=reset]',model)?.click();$('[data-obj=spin]',model)?.click();return}
-  at=0;
-  const seq=['frente','despiece','motor','atras','correa'];
-  const next=()=>{if(at===seq.length||model.getBoundingClientRect().top>innerHeight||model.getBoundingClientRect().bottom<0){stopFilm();return}
-  $('[data-dm-view="'+seq[at++]+'"]',model)?.click()};
-  next();if(!reduced){model.classList.add('playing');playingTimer=setInterval(next,3400)}
-}
-$('[data-play]').onclick=()=>play(false);$('[data-inspect]').onclick=()=>play(true);
+  if(!w)$('[data-obj=reset]',model)?.click();
+  $(selector,model)?.click()
+};
 const swipe=$('#hero-media');let start;
 swipe.addEventListener('touchstart',e=>{start=e.touches[0]},{passive:true});
 swipe.addEventListener('touchend',e=>{if(!start)return;const end=e.changedTouches[0],d=end.clientX-start.clientX;

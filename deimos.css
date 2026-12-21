@@ -47,7 +47,6 @@ body:not(.home) #topbar nav,.subnav{font-size:11px;font-weight:500;text-transfor
 .rail-top h2{margin-top:12px}
 .rail-track{grid-auto-columns:calc((100% - 54px)/4)}
 .item-img,.item-img.relojes{background:#f6f6f6;aspect-ratio:1}
-.item-img.relojes img:first-child{mix-blend-mode:multiply;object-fit:contain;padding:6%}
 .item-img:not(.relojes) img{padding:5%}
 .item-img img+img{object-fit:cover}
 .item-caption{margin-top:15px;gap:4px}
@@ -142,12 +141,6 @@ footer{background:#0e0e0e;color:#fff}
 .product .buy>.fine{color:#696969;font-size:11px;margin-top:14px}
 
 
-.theatre{display:grid;width:100%;height:clamp(420px,43vw,83svh);background:black;isolation:isolate;place-items:center;position:relative;overflow:hidden}
-.theatre img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.66;filter:saturate(.72);z-index:-1;transition:transform 1s var(--ease)}
-.theatre:hover img{transform:scale(1.045)}
-.theatre button{display:flex;align-items:center;justify-content:center;gap:14px;color:white;border:1px solid white;font-weight:500;text-transform:uppercase;font-size:12px;letter-spacing:.05em;min-height:52px;padding:11px 25px;background:#1515153d;transition:color .3s,background .3s}
-.theatre button:hover{background:white;color:#111}
-.theatre button span{font-size:21px;line-height:1}
 .technical{display:flex;align-items:center;position:relative;overflow:hidden;min-height:clamp(670px,65vw,1150px);background:linear-gradient(105deg,white 25%,#ebebec 75%,#ddd);isolation:isolate}
 .tech-copy{width:28%;margin:6.9vw 0 6.9vw 10%}
 .tech-copy h2,.space-band h2,.specs h2,.faqs h2,.parts h2,#resenas .dmrv-heading{font:700 clamp(32px,3.5vw,70px)/.97 var(--sans);letter-spacing:-.045em;text-transform:uppercase;overflow-wrap:break-word}
@@ -170,7 +163,6 @@ footer{background:#0e0e0e;color:#fff}
 .orbital-item{position:absolute;left:43%;height:100%;width:64%;top:0;z-index:-1;isolation:isolate}
 .orbital-item img:first-child{position:absolute;width:112%;max-width:none;left:-4%;top:48%;transform:translateY(-49%) rotate(168deg);filter:saturate(.8)}
 .orbital-item img:last-child{position:absolute;top:-11%;right:15%;height:123%;width:70%;object-fit:contain;transform:rotate(-28deg);filter:drop-shadow(0 20px 26px #0009)}
-.orbital-item.watch-space img:last-child{display:none}
 .orbital-item.watch-space img:first-child{width:145%;left:-10%}
 .orbital-item.watch-space{background:#000}
 .specs{background:white}
@@ -267,8 +259,6 @@ footer{background:#0e0e0e;color:#fff}
  .buyline .solid{min-height:47px}
  .pair button,.moreitems{font-size:13px}
  .pair small{font-size:11px}
- .theatre{height:69vw;min-height:288px}
- .theatre button{min-height:42px;font-size:10px;padding:8px 17px}
  .technical{display:flex;flex-direction:column;min-height:0}
  .macro-area{width:100%;height:80vw;position:relative;top:0;right:auto;overflow:hidden;mask-image:linear-gradient(black 75%,transparent)}
  .macro-area img{height:125%;object-position:center 50%}
@@ -314,7 +304,6 @@ footer{background:#0e0e0e;color:#fff}
 .rail{scroll-margin-top:var(--nav-h)}
 .serie-luxury{background:#100e0e;color:#fff9f0;--ink:#fff8f2;--dim:#c9c0b7;--rule:#393330;--paper:#100e0e;--sand:#1b1919;color-scheme:dark}
 .serie-luxury .item-img.relojes{background:radial-gradient(ellipse at 52% 45%,#443c36 0,#252120 55%,#191616 100%)}
-.serie-luxury .item-img.relojes img:first-child{mix-blend-mode:normal;filter:drop-shadow(0 10px 9px #050303aa)}
 .serie-luxury .item-caption span:not(.price),.serie-luxury .rail-top .label,.serie-luxury .filters #quantity{color:#cdb79e}
 .serie-luxury .filters{border-color:transparent}
 .serie-luxury .item button{color:#fff}
@@ -357,8 +346,7 @@ footer{background:#0e0e0e;color:#fff}
  .serie-luxury #grid{grid-template-columns:repeat(6,minmax(0,1fr))}
  .serie-luxury #grid .item{grid-column:span 2}
  .serie-luxury #grid .item:nth-child(4){grid-column:2/span 2}
- .serie-luxury #grid .item-img{aspect-ratio:1.15}
- .serie-luxury #grid .item-img.relojes img:first-child{padding:3%}
+ .serie-luxury #grid .item-img{aspect-ratio:1}
 }
 @media(min-width:901px) and (max-width:1160px){
  #topbar nav{gap:15px}
