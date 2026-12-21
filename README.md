@@ -24,7 +24,7 @@ Abre `index.html` en un navegador moderno. Para conservar la bolsa y los favorit
 
 ## Alcance de esta presentación
 
-Los modelos y las dimensiones son ilustrativos. Los precios, calibres, materiales, ajustes de las correas y propiedades técnicas están pendientes de validación. La bolsa guarda y comparte una selección. No procesa pedidos ni pagos. Los favoritos, las reseñas y las fotos adjuntas se guardan únicamente en el navegador. Las imágenes de entrega son escenas generadas con IA, identificadas en cada ficha.
+Los modelos y las dimensiones son ilustrativos. Los precios, calibres, materiales, ajustes de las correas y propiedades técnicas están pendientes de validación. La bolsa guarda y comparte una selección. No procesa pedidos ni pagos. Los favoritos, las reseñas y las fotos adjuntas se guardan únicamente en el navegador. Con el modo de presentación activado se muestran 45 reseñas ficticias, una por referencia, y cinco escenas de entrega creadas con IA por familia, siempre identificadas como ejemplos. Este modo se activa con el botón en el pie de página o con `?presentacion=1` y se desactiva con el mismo botón o con `?presentacion=0`. Se conserva durante la sesión de esa pestaña. Las vistas de calibre muestran el movimiento aislado, aparte del reverso de cada modelo.
 
 En la migración a Shopify se deben conservar los identificadores por referencia y variante, validar precios, inventario y condiciones de venta, y conectar la bolsa y las reseñas a servicios reales.
 

@@ -26,6 +26,17 @@ for(let m of all){
  assert.ok(m.precioObjetivoCOP>0);assert.equal(m.variantes.length,m.categoria==='relojes'?6:3);
  inspect(m);
  const page=fs.readFileSync(m.url,'utf8');
+ let n=-1;
+ for(const id of ['ficha','conjunto','complementos','tecnica','interior','mecanismo','beneficios','resenas','preguntas']){
+  const next=page.indexOf('id="'+id+'"');assert(next>n,m.sku+' / '+id);n=next
+ }
+ assert(page.includes('Opinión y foto ficticias')&&page.includes('class="review-demo" hidden'));
+ check(page.match(/data-delivery="([^"]+)"/)[1]);
+ if(m.categoria==='relojes') {
+  check('media/calibres/'+m.sku+'.webp');
+  assert(page.includes('data-view="1" data-source="'+m.imagenes.reverso.src+'"'));
+  assert(page.includes('Movimiento fuera de la caja'));
+ }
  for(let k of ['id="resenas"','id="mecanismo"','id="conjunto"','class="faqs"','data-sku="'+m.sku+'"'])assert.ok(page.includes(k));
 }
 const colecciones=['relojes/luxury/index.html','relojes/esenciales/index.html'];

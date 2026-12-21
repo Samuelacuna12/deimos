@@ -1,13 +1,7 @@
 ﻿;(() => {
   'use strict'
   const mounted = new WeakMap()
-  const scenes = {
-    esenciales: 'Un hombre se prueba un reloj junto al estuche de DEIMOS.',
-    luxury: 'Una mujer abre el estuche de un reloj DEIMOS.',
-    lentes: 'Un hombre se prueba unos lentes de sol.',
-    bolsos: 'Una pareja examina un bolso de viaje recién desembalado.',
-    carteras: 'Un hombre observa una cartera junto a su caja abierta.'
-  }
+
   const hints = {
     relojes: '¿Qué detalle del reloj te llamó la atención?',
     lentes: '¿Cómo se sienten los lentes al llevarlos puestos?',
@@ -64,15 +58,11 @@
     const token = 'dmrv-'+ ++seq
     const key = 'deimos.resena.v1.'+m.sku
     const type = m.categoria || 'relojes'
-    const choice = type === 'relojes' ? String(m.linea || '').toLowerCase() : type
-    const scene = Object.prototype.hasOwnProperty.call(scenes,choice) ? choice : 'esenciales'
+
     const box = document.createElement('div')
     box.className = 'dmrv'
     box.innerHTML = `
-      <figure class="dmrv-figure">
-        <img class="dmrv-scene" alt="" width="1152" height="864" loading="lazy" decoding="async">
-        <figcaption>Entrega recreada con IA</figcaption>
-      </figure>
+
       <div class="dmrv-column">
         <p class="dmrv-kicker">Reseñas <span aria-hidden="true">/</span> <span data-name></span></p>
         <h2 class="dmrv-heading" id="${token}-heading" tabindex="-1">Tu experiencia</h2>
@@ -123,9 +113,7 @@
         <p class="dmrv-privacy" id="${token}-notice">Tu reseña y tu foto se guardan solo en este navegador. No se envían ni se publican.</p>
       </div>`
     const $ = s=>box.querySelector(s)
-    const picture=$('.dmrv-scene')
-    picture.alt=scenes[scene]
-    picture.src='media/escenas/entrega-'+scene+'.jpg'
+
     $('[data-name]').textContent=m.nombre || m.sku
     root.append(box)
     const heading=$('.dmrv-heading'), form=$('form'), body=$('textarea'), saved=$('.dmrv-saved')

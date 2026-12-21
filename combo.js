@@ -60,11 +60,11 @@
     return datos;
   }
 
-  // Dos sugerencias de la misma línea, con familias y acabados variados si los hay.
+  // Proponer hasta tres modelos adicionales de la misma línea.
   function proponer(principal, opciones) {
     const piezas = [principal];
     const orden = opciones.slice();
-    for (let i = 0; i < 2 && orden.length; i++) {
+    for (let i = 0; i < 3 && orden.length; i++) {
       function puntos(p) {
         let valor = principal.linea && p.linea === principal.linea ? 8 : 0;
         if (p.familia && !piezas.some(x => x.familia === p.familia)) valor += 4;
@@ -89,7 +89,7 @@
     if (opciones.length < 2) return;
     const recomendadas = proponer(m, opciones);
     const seleccion = recomendadas.slice(0, 2);
-    let tercera = recomendadas[2];
+    const recordadas = recomendadas.slice();
     const uid = 'combo-' + (++instancia);
     const maximo = Math.min(4, opciones.length + 1);
 
@@ -131,10 +131,10 @@
       if (evento.target === dialogo) dialogo.close();
     });
     const size=crear('div','size');
-    for(const num of [2,3]){
+    for(let num=2;num<=maximo;num++){
       const porcentaje = num === 2 ? 20 : 30;
       const b=boton('cantidad-btn',num+' piezas con '+porcentaje+' % de descuento',()=>elegir(num));
-      b.append(icono('activo'), document.createTextNode(num+' piezas · −'+porcentaje+' %'));
+      b.append(icono('activo'), crear('span','unidades',num+' piezas'),crear('span','tasa','−'+porcentaje+' %'));
       b.dataset.unidades=num;
       size.append(b);
     }
@@ -143,12 +143,12 @@
     cabecera.append(titulo, size);
     root.append(cabecera, fila, pie, dialogo);
     function grupo(num){
-      const unicas=new Map([...seleccion.filter(Boolean),tercera,...recomendadas,...opciones].map(p=>[p.sku,p]));
+      const unicas=new Map([...seleccion.filter(Boolean),...recordadas,...recomendadas,...opciones].map(p=>[p.sku,p]));
       return Array.from(unicas.values()).slice(0,num)
     }
     function elegir(num){
-      if (num !== 2 && num !== 3) return;
-      if (seleccion[2]) tercera = seleccion[2];
+      if (!Number.isInteger(num) || num < 2 || num > maximo) return;
+      seleccion.forEach((p,i)=>{if(p) recordadas[i]=p;});
       seleccion.splice(0,seleccion.length,...grupo(num));pintar();
     }
     root.addEventListener('oferta',e=>elegir(Number(e.detail)));
@@ -188,8 +188,8 @@
     function pintar(foco) {
       const elegidas = seleccion.filter(Boolean);
       const cantidad = elegidas.length;
-      const nivel = cantidad >= 3 ? 3 : 2;
-      titulo.textContent = nivel === 3 ? 'Compra 3 y ahorra 30 %' : 'Compra 2 y ahorra 20 %';
+      const nivel = Math.max(cantidad, 2);
+      titulo.textContent = 'Compra ' + nivel + ' y ahorra ' + (nivel >= 3 ? 30 : 20) + ' %';
       anadir.hidden = cantidad < 2 || cantidad >= maximo;
       const extra = cantidad === 2 ? 'Elegir una tercera pieza' : 'Añadir una cuarta pieza';
       anadir.querySelector('.combo-enlace').textContent=extra;

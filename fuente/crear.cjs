@@ -1,6 +1,8 @@
 const fs=require('node:fs'),path=require('node:path');
 process.chdir(path.resolve(__dirname,'..'));
 const {watches,straps,lens,piel}=require('./datos.json');
+const usos=require('./uso.cjs');
+const opiniones=require('./opiniones-demo.json');
 const categories={relojes:'Relojes',lentes:'Lentes de sol',bolsos:'Bolsos',carteras:'Carteras'};
 const features={relojes:'onix',lentes:'lentes',bolsos:'bolsos',carteras:'carteras'};
 const colors={negro:'#211e1c',grano:'#80462a',caucho:'#38393b',textil:'#21484e',liso:'#6a211f'};
@@ -52,7 +54,7 @@ const header=c=>c?`${barra}<header id="topbar">${menuButton}${brand}<nav>${navli
  </div><a class="headcta" href="${get('DM-C13').url}">${icon('plus')} Ver Ónix</a></div>${menuButton}
  <nav hidden>${navlinks()}<a href="index.html#universo">Universo</a></nav><div hidden>${buttons}</div>
  </header>`;
-const footer=`<footer><div class="foot-row">${brand}<nav>${navlinks()}<a href="index.html#casa">La casa</a></nav>${action('data-top','Volver arriba','up')}</div><div class="foot-note"><span>© DEIMOS &nbsp; · &nbsp; Colombia &nbsp; / &nbsp; COP</span><button data-credits>Créditos</button><span>Vista previa de colección. Precios y especificaciones sujetos a validación.</span></div></footer>
+const footer=`<footer><div class="foot-row">${brand}<nav>${navlinks()}<a href="index.html#casa">La casa</a></nav>${action('data-top','Volver arriba','up')}</div><div class="foot-note"><span>© DEIMOS &nbsp; · &nbsp; Colombia &nbsp; / &nbsp; COP</span><button data-credits>Créditos</button><button data-demo>Modo presentación</button><span>Vista previa de colección. Precios y especificaciones sujetos a validación.</span></div></footer>
 <dialog id="drawer" aria-labelledby="drawer-title"><div class="drawerhead"><h2 id="drawer-title">Colecciones</h2>${action('data-close','Cerrar','x')}</div><div id="drawerbody"></div></dialog>
 <dialog id="zoom" aria-label="Vista ampliada">${action('data-close','Cerrar','x')}<img alt=""></dialog>`;
 const heart=m=>action('data-heart="'+m.sku+'" aria-pressed="false"','Guardar '+m.nombre,'heart');
@@ -118,9 +120,28 @@ function product(m){
  ]),['¿Cómo funciona el descuento?','Al comprar dos piezas ahorras el 20 %. Al comprar tres o más, ahorras el 30 %. Puedes combinar relojes, lentes, bolsos y carteras. Las correas extra se cobran por separado.'],
  ['¿Ya puedo comprar?','Esta es una presentación previa de la colección. Puedes guardar tus favoritos y preparar una selección. Las ventas, los envíos y las garantías se habilitarán al abrir la tienda.']];
  const cover=w?m.empaque:cat;
- const views=[w?full(m):m.imagenes.frente.src,m.imagenes.reverso.src,w?m.imagenes.frente.src:'media/escenas/'+cover+'.jpg',w?side(m):'media/escenas/'+(gl?'tenis':cat==='bolsos'?'golf':'entrega-carteras')+'.jpg'];
+ const [utilidad,uso]=usos[m.sku];
+ const opinion=opiniones[m.sku];
+ const interior=w?`<section class="calibre-view" id="interior" aria-labelledby="interior-title">
+   <div class="calibre-close"><img src="media/calibres/${m.sku}.webp" alt="Modelo tridimensional del calibre ${k.id} aislado de la caja de ${m.nombre}" loading="lazy" width="1120" height="1120"></div>
+   <div class="calibre-info"><p class="label">Movimiento fuera de la caja</p>
+   <h2 id="interior-title">Calibre ${k.id}</h2>
+   <p>${k.id==='9075'?'Una aguja adicional da la vuelta a la esfera en 24 horas. La aguja local se ajusta por separado.':k.id==='82S5'?'La abertura de la esfera de Alba deja ver el volante. La aguja pequeña cuenta los segundos en su propio círculo.':k.id==='9039'?'Tres agujas centrales marcan horas, minutos y segundos. La esfera queda libre de ventanas de fecha.':k.id==='9015'?'El tren de ruedas mueve las tres agujas. El mecanismo de calendario permite corregir la fecha por separado.':'El movimiento acciona tres agujas centrales y un disco de fecha. Al avanzar el disco, cambia el número que ves en la ventana.'}</p>
+   <div class="calibre-parts" role="group" aria-label="Cómo funciona el calibre"><button data-engine="rotor" aria-pressed="true">Rotor</button><button data-engine="ruedas" aria-pressed="false">Engranajes</button><button data-engine="volante" aria-pressed="false">Volante</button></div>
+   <p id="engine-note" aria-live="polite">Al mover la muñeca, el rotor gira. Un mecanismo de carga transmite ese giro al muelle real, donde se almacena la energía.</p>
+   <p class="calibre-disclosure">Modelo 3D ilustrativo. ${c.fondo.tipo==='Visto'?'El fondo de '+m.nombre+' tiene una ventana al mecanismo.':'El fondo de '+m.nombre+' es cerrado. El movimiento queda oculto al llevar el reloj.'}</p>
+   <button class="rear-link" data-rear>Ver el reverso de ${m.nombre} ${arrow}</button></div>
+  </section>`:'';
+ const demo=`<article class="review-demo" hidden>
+  <div class="review-photo"><img loading="lazy" data-delivery="media/escenas/entrega-${cover}.jpg" alt="Imagen de ejemplo de la entrega de ${w?'un reloj':gl?'unos lentes':cat==='bolsos'?'un bolso':'una cartera'}"></div>
+  <div class="review-copy"><p class="label">Reseñas &nbsp; / &nbsp; ${m.nombre}</p>
+   <p class="review-tag">Presentación · Opinión y foto ficticias</p>
+   <span class="review-score" role="img" aria-label="${opinion.estrellas} de 5 estrellas">${'★'.repeat(opinion.estrellas)+'☆'.repeat(5-opinion.estrellas)}</span>
+   <blockquote>«${opinion.texto}»</blockquote><p class="review-who">${opinion.nombre}</p>
+  </div></article>`;
+ const views=[w?full(m):m.imagenes.frente.src,m.imagenes.reverso.src,w?m.imagenes.frente.src:'media/escenas/'+cover+'.jpg',w?side(m):'media/escenas/'+(gl?'tenis':cat==='bolsos'?'golf':'carteras')+'.jpg'];
  const activity=w?'polo':gl?'tenis':cat==='bolsos'?'golf':'carteras';
- return `<div class="subnav"><a href="${w?lineFor(m).path:catLink(cat)}">${w?m.linea:categories[cat]}</a><span>/</span><button data-jump="ficha">${m.nombre}</button><button data-jump="tecnica">Detalles</button><button data-jump="mecanismo">Vista 3D</button></div>
+ return `<div class="subnav"><a href="${w?lineFor(m).path:catLink(cat)}">${w?m.linea:categories[cat]}</a><span>/</span><button data-jump="ficha">${m.nombre}</button><button data-jump="tecnica">Detalles</button><button data-jump="interior">${w?'Calibre':'Piezas'}</button><button data-jump="mecanismo">Vista 3D</button><button data-jump="resenas">Reseñas</button></div>
  <section id="ficha" class="product-intro">
   <div class="gallery ${w?'relojes':''}">
    <div class="pov">${views.map((src,i)=>`<button data-view="${i}" data-source="${src}" aria-label="${['Frente','Reverso',w?'Detalle de esfera':'Presentación',w?'Perfil':'En uso'][i]}" aria-pressed="${!i}"><img alt="" src="${w&&i===2?m.imagenes.frente.src480:w&&i===1?m.imagenes.reverso.src480:src}"></button>`).join('')}</div>
@@ -138,19 +159,19 @@ function product(m){
   </div>
  </section>
  <div class="purchase-extras"><section id="conjunto"></section><section id="complementos"></section></div>
- <section class="theatre">${img(m.sku==='DM-A01'?'entrega-esenciales':activity,'Campaña DEIMOS · '+categories[cat])}<button data-play><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path fill="currentColor" d="M3 1l7 5-7 5z"/></svg> Ver en movimiento</button></section>
- <section class="technical" id="tecnica"><div class="macro-area"><img src="${w?side(m):m.imagenes.reverso.src}" loading="lazy" alt="${w?'Perfil de la caja de ':'Construcción de '}${m.nombre}"></div>
- <div class="tech-copy"><div class="label">${m.sku} &nbsp; / &nbsp; Detalles</div><h2>${w?m.nombre+'<br>'+c.anchoMm+' mm':m.tipo}</h2><p>${m.descripcion}</p>
+ <section class="theatre">${img(activity,'Campaña DEIMOS · '+categories[cat])}<button data-play><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path fill="currentColor" d="M3 1l7 5-7 5z"/></svg> Ver en movimiento</button></section>
+ <section class="technical" id="tecnica" aria-label="Beneficios de ${m.nombre}"><div class="macro-area"><img src="${w?side(m):m.imagenes.reverso.src}" loading="lazy" alt="${w?'Perfil de la caja de ':'Construcción de '}${m.nombre}"></div>
+ <div class="tech-copy"><div class="label">${m.sku} &nbsp; / &nbsp; Detalles</div><h2>${w?m.nombre+'<br>'+c.anchoMm+' mm':m.tipo}</h2><p>${w?m.descripcion+' El movimiento se carga al llevarlo puesto, sin necesidad de pila.':m.detalles[0].texto+' '+m.detalles[1].texto}</p>
  ${faq(basics.map(t=>[t.titulo,t.texto]))}
  <div class="mini-specs"><span>${w?c.material:m.material}</span><span>${w?c.cristal:m.medidas}</span>${w?'<span>Calibre '+k.id+'</span>':''}</div></div></section>
 
- ${w?`<section id="mecanismo" data-model="${m.sku}" aria-label="Despiece y reloj en 3D"></section>`:
- `<section class="parts"><div class="reverse-art"><img loading="lazy" src="${m.imagenes.reverso.src}" alt="${m.imagenes.reverso.alt}"></div><div><p class="label">Anatomía &nbsp; / &nbsp; ${m.sku}</p><h2>La construcción</h2>${facts(m.partes)}</div></section>
+ ${interior}${w?`<section id="mecanismo" data-model="${m.sku}" aria-label="Despiece y reloj en 3D"></section>`:
+ `<section class="parts" id="interior"><div class="reverse-art"><img loading="lazy" src="${m.imagenes.reverso.src}" alt="${m.imagenes.reverso.alt}"></div><div><p class="label">Anatomía &nbsp; / &nbsp; ${m.sku}</p><h2>La construcción</h2>${facts(m.partes)}</div></section>
  <section class="objects" id="mecanismo" aria-label="Modelo interactivo"><div class="interactive"><div class="modelpad"><img src="${m.imagenes.frente.src480}" loading="lazy" alt="${m.nombre}"><canvas aria-label="Gira ${m.nombre} con el dedo o las flechas del teclado" tabindex="0"></canvas></div><div class="modelname"><p class="label">Despiece &nbsp; / &nbsp; 3D</p><h2>${m.nombre}</h2></div><p class="draghelp">Arrastra para girar</p><p class="offline">La vista 3D requiere WebGL.</p><div class="tools"><button data-obj="explode">Separar</button><button data-obj="spin">Girar</button>${action('data-obj="minus"','Alejar','minus')}<output>100 %</output>${action('data-obj="plus"','Acercar','plus')}${action('data-obj="reset"','Restablecer vista','reset')}</div></div></section>`}
- <section class="space-band"><div><p class="label">DEIMOS &nbsp; / &nbsp; ${m.sku}</p><h2>${w?'El reverso':gl?'La montura':'Los acabados'}</h2><p>${w?c.fondo.descripcion:m.partes[1].texto}</p><button class="ghost" data-inspect>${w?'Ver el reverso en 3D':'Separar las piezas'} ${arrow}</button></div><div class="orbital-item"><img src="media/horizonte.png" alt="" loading="lazy"><img loading="lazy" src="${w?'media/enteros/'+m.sku+'-alfa.webp':m.imagenes.frente.src}" alt="${m.nombre}"></div></section>
+ <section class="space-band" id="beneficios" aria-label="Beneficios de uso"><div><p class="label">${m.nombre} &nbsp; / &nbsp; ${m.sku}</p><h2>${utilidad}</h2><p>${uso}</p><button class="ghost" data-inspect>${w?'Ver el reverso en 3D':'Separar las piezas'} ${arrow}</button></div><div class="orbital-item"><img src="media/horizonte.png" alt="" loading="lazy"><img loading="lazy" src="${w?'media/enteros/'+m.sku+'-alfa.webp':m.imagenes.frente.src}" alt="${m.nombre}"></div></section>
  <section class="specs"><div><p class="label">${m.sku} &nbsp; / &nbsp; DEIMOS</p><h2>Especificaciones</h2>${faq(info)}<p class="fine">Medidas y materiales de diseño. El modelo 3D es ilustrativo.</p></div>${img(cover,'Presentación de la línea '+(w?m.linea:categories[cat]))}</section>
- <section id="resenas"></section>
- <section class="faqs"><h2>Preguntas frecuentes</h2><div>${faq(qs)}</div></section>
+ <section id="resenas" aria-label="Reseñas">${demo}</section>
+ <section class="faqs" id="preguntas"><h2>Preguntas frecuentes</h2><div>${faq(qs)}</div></section>
  <div id="quickbuy" inert><span>${m.nombre} <small>${cop(m.precioObjetivoCOP)}</small></span><button class="solid" data-add>Agregar a la bolsa ${icon('bag')}</button></div>`;
 }
 
@@ -162,8 +183,8 @@ function page(url,title,desc,body,c='',sku='',line=lineFor(get(sku))){
  fs.writeFileSync(url,`<!DOCTYPE html>
 <html lang="es-CO"><head><meta charset="utf-8"><base href="${base}"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>${title}</title><meta property="og:title" content="${title}"><meta property="og:type" content="website"><meta property="og:image" content="https://yosoysamuelacuna.com/deimos/${sku?get(sku).imagenes.frente.src:line?line.photo:c?'media/escenas/'+features[c]+'.jpg':'media/escenas/onix.jpg'}"><meta name="description" content="${desc.replaceAll('"','&quot;')}"><meta name="theme-color" content="#080808"><link rel="icon" href="identidad/simbolo-dos-caballos.svg" type="image/svg+xml">
-${styles.map(name=>'<link rel="stylesheet" href="'+name+'.css?v=4">').join('\n')}
-${scripts.map(name=>'<script defer src="'+name+'.js?v=4"></script>').join('\n')}</head>
+${styles.map(name=>'<link rel="stylesheet" href="'+name+'.css?v=5">').join('\n')}
+${scripts.map(name=>'<script defer src="'+name+'.js?v=5"></script>').join('\n')}</head>
 <body class="${sku?'product':c?'category':'home'}" data-sku="${sku}" data-serie="${line?.id||''}">${header(line?.id||c)}<main>${body}</main>${footer}</body></html>`)
 }
 page('index.html','DEIMOS · El umbral del mañana','Relojes automáticos, lentes de sol y marroquinería para hombre. Descubre la colección DEIMOS en Colombia.',home);

@@ -7,7 +7,7 @@ const money=p=>'$'+p.toLocaleString('es-CO')+' COP';
 const go=id=>document.getElementById(id)?.scrollIntoView({behavior:scrollStyle});
 const once=(node,fn,margin='280px')=>{if(!node)return;let observer=new IntersectionObserver(entries=>{if(entries[0]?.isIntersecting){observer.disconnect();fn()}},{rootMargin:margin});observer.observe(node)};
 const cache={};
-function script(name){return cache[name]||=(new Promise((resolve,reject)=>{const s=document.createElement('script');s.onload=resolve;s.onerror=()=>{delete cache[name];reject()};s.src=name+'.js?v=4';document.head.append(s)}))}
+function script(name){return cache[name]||=(new Promise((resolve,reject)=>{const s=document.createElement('script');s.onload=resolve;s.onerror=()=>{delete cache[name];reject()};s.src=name+'.js?v=5';document.head.append(s)}))}
 const header=$('#topbar'),fly=$('#drawer'),inner=$('#drawerbody'),sticky=$('#quickbuy');
 const jump=()=>{if(!home)header.classList.add('filled');if(sticky){const show=scrollY>450&&$('#complementos').getBoundingClientRect().bottom<90&&$('footer').getBoundingClientRect().top>innerHeight;sticky.toggleAttribute('inert',!show);sticky.classList.toggle('shown',show)}};
 addEventListener('scroll',jump,{passive:true});jump();
@@ -18,6 +18,31 @@ for(let d of [fly,$('#zoom')]){
  d.addEventListener('click',e=>{const b=d.getBoundingClientRect();if(e.target===d&&(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom))d.close()})
 }
 function open(title,body){$('#drawer-title').textContent=title;inner.innerHTML=body;if(!fly.open)fly.showModal()}
+const demoSwitch=$('[data-demo]');
+const parametro=new URLSearchParams(location.search).get('presentacion');
+let demo=parametro==='1';
+try{
+ if(parametro===null)demo=sessionStorage.getItem('deimos:presentacion')==='1';
+ else sessionStorage.setItem('deimos:presentacion',demo?'1':'0');
+}catch{}
+function mostrarPresentacion(){
+ demoSwitch.textContent=demo?'Salir de la presentación':'Modo presentación';
+ demoSwitch.setAttribute('aria-pressed',String(demo));
+ const item=$('.review-demo');
+ if(item){
+  item.hidden=!demo;
+  if(demo){const photo=$('[data-delivery]',item);photo.src=photo.dataset.delivery}
+ }
+}
+mostrarPresentacion();
+demoSwitch.onclick=()=>{
+ demo=!demo;
+ try{sessionStorage.setItem('deimos:presentacion',demo?'1':'0')}catch{}
+ if(location.protocol!=='file:'){
+  const u=new URL(location.href);u.searchParams.set('presentacion',demo?'1':'0');history.replaceState(null,'',u.href)
+ }
+ mostrarPresentacion();if(current)go('resenas')
+};
 let saved=[];
 try{saved=JSON.parse(localStorage.getItem('deimos:fav')||'[]').filter(k=>get(k))}catch{}
 function orderedResults(list){
@@ -109,6 +134,22 @@ if($('#grid')){
  if($('#typefilter'))$('#typefilter').onchange=e=>{type=e.target.value;update()};sort.onchange=update;
 }
 const model=$('#mecanismo');
+if($('#interior .calibre-info')){
+ const notes={
+  rotor:$('#engine-note').textContent,
+  ruedas:'A medida que el muelle se desenrolla, transmite energía por el tren de ruedas. Sus distintas relaciones de giro hacen que cada aguja avance a su velocidad.',
+  volante:'El volante oscila de un lado a otro. A cada paso, el escape deja avanzar el tren de ruedas una pequeña distancia.'
+ };
+ for(const button of $$('[data-engine]'))button.onclick=()=>{
+   for(const option of $$('[data-engine]'))option.setAttribute('aria-pressed',String(button===option));
+   $('#engine-note').textContent=notes[button.dataset.engine]
+ };
+ $('[data-rear]').onclick=()=>{
+  const dialog=$('#zoom'),photo=$('img',dialog);
+  photo.classList.remove('large');photo.src=current.imagenes.reverso.src;photo.alt='Reverso original de '+current.nombre;
+  dialog.showModal()
+ };
+}
 let variant=current?.variantes[0],view=0,mini;
 const send=(el,detail,type='deimos:correa')=>el.dispatchEvent(new CustomEvent(type,{detail}));
 if(model){
@@ -186,6 +227,7 @@ $('#product-img').onclick=()=>$('#expand').click();
 
 $$('[data-view]').forEach(b=>b.onclick=()=>{view=+b.dataset.view;present()});
 $('#expand').onclick=()=>{let z=$('#zoom');$('img',z).src=pic.src;$('img',z).alt=pic.alt;z.showModal()};
+$('#zoom').addEventListener('close',()=>$('#zoom img').classList.remove('large'));
 $('#zoom img').onclick=e=>e.target.classList.toggle('large');
 $$('[data-add]').forEach(b=>b.onclick=()=>deimosBolsa([{sku:m.sku,variante:variant.id}]));
 deimosCombo($('#conjunto'),m,catalogo.filter(q=>q.categoria===m.categoria&&(!w||q.linea===m.linea)),keys=>deimosBolsa(keys.map(sku=>({sku,variante:sku===m.sku?variant.id:get(sku).variantes[0].id}))));

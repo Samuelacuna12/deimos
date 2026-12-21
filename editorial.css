@@ -155,3 +155,52 @@ body.home #topbar.cinema-nav.amber-film{color:#111;--text:#111;--glass:rgba(255,
 #cine.cine-fallback .portada{position:relative;transition:none}
 #cine .cine-scene,#cine .portada,#cine .cine-stop{transition:none}
 @media(prefers-reduced-motion:reduce){#cine,#cine *{transition:none!important;animation:none!important}}
+/* Movimiento aislado y uso */
+.calibre-view{isolation:isolate;overflow:hidden;position:relative;display:grid;grid-template-columns:54% 46%;align-items:center;background:#171616;color:#f9f8f5;min-height:clamp(555px,51vw,900px)}
+.calibre-close{position:relative;align-self:stretch;min-height:490px;overflow:hidden}
+.calibre-close img{position:absolute;width:120%;max-width:none;height:122%;top:-10%;left:-21%;object-fit:contain;transform:rotate(-22deg);filter:drop-shadow(12px 14px 22px #000b) saturate(.76) contrast(1.08)}
+.calibre-info{padding:clamp(48px,6vw,120px) 8vw clamp(48px,6vw,120px) 5vw}
+.calibre-info h2{font-size:clamp(38px,4.3vw,92px);font-weight:500;line-height:1;margin:15px 0 27px}
+.calibre-info p:not(.label){font-size:clamp(14px,1.07vw,20px);line-height:1.5;max-width:44ch;color:#e5e5e5}
+.calibre-info .label{color:#dbbda5;letter-spacing:.12em}
+.calibre-parts{display:flex;align-items:center;gap:clamp(20px,2.5vw,54px);margin:1.9vw 0 .6vw}
+.calibre-parts button{color:#bbb6b0;font-weight:450;font-size:clamp(14px,1.07vw,20px);min-height:42px}
+.calibre-parts button:is([aria-pressed=true],:hover){color:#fba269}
+#engine-note{min-height:6em}
+.calibre-info p.calibre-disclosure{font-size:12px;color:#bdb8b7;margin:18px 0}
+.rear-link{display:inline-flex;align-items:center;gap:20px;min-height:45px;padding:0 18px;font-size:13px;color:#141414;background:#fcf8f2}
+.rear-link:hover{background:#ef844c}
+.review-demo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;background:#f7f6f4}
+.review-demo[hidden]{display:none}
+.review-photo{overflow:hidden;align-self:stretch}
+.review-photo img{width:100%;height:100%;object-fit:cover;aspect-ratio:4/3}
+.review-copy{padding:clamp(36px,5.6vw,140px)}
+.review-copy .label,.review-copy .review-who{font-size:clamp(13px,1vw,18px);font-weight:600}
+.review-tag{color:#5c5753;font-size:12px;margin:7px 0 24px}
+.review-score{font-size:18px;letter-spacing:.13em}
+.review-copy blockquote{margin:20px 0 24px;font-size:clamp(21px,2.15vw,43px);font-weight:400;line-height:1.22;letter-spacing:-.033em}
+#resenas .dmrv{grid-template-columns:1fr;padding-block:clamp(42px,5vw,85px)}
+#resenas .dmrv-column{max-width:720px}
+#resenas .dmrv-heading{font-size:clamp(29px,2.4vw,65px)}
+.foot-note button[data-demo]{min-height:38px;text-align:left}
+@media(max-width:900px){
+ .calibre-view{grid-template-columns:47% 53%}
+ .calibre-info{padding-inline:6vw}
+ .calibre-close img{height:100%;top:0;width:154%;left:-52%}
+ .review-copy{padding:5.5vw}
+}
+@media(max-width:760px){
+ .product .subnav{gap:clamp(8px,2.4vw,16px);font-size:clamp(8px,2.05vw,10px)}
+ .product .subnav [data-jump=ficha],.product .subnav>span{display:none}
+ .product .subnav button,.product .subnav a{padding-block:12px}
+ .calibre-view,.review-demo{grid-template-columns:1fr}
+ .calibre-close{min-height:0;height:min(78vw,410px)}
+ .calibre-close img{width:100%;height:131%;left:0;top:-28%}
+ .calibre-info,.review-copy{padding:28px 7vw 46px}
+ .calibre-info h2{margin:10px 0 16px}
+ .calibre-parts{margin:11px 0 4px;gap:27px}
+ .calibre-info p.calibre-disclosure{margin:11px 0 18px}
+ .review-photo img{max-height:445px}
+ .review-tag{margin:4px 0 14px}
+ .review-copy blockquote{margin:12px 0 17px}
+}

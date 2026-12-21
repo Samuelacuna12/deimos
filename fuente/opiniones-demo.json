@@ -1,0 +1,227 @@
+{
+  "DM-A01": {
+    "nombre": "Andrés M.",
+    "estrellas": 5,
+    "texto": "Me lo puse para mi grado con un traje azul oscuro. Mi papá fue el primero en pillar que las agujas también eran azules."
+  },
+  "DM-A02": {
+    "nombre": "Felipe",
+    "estrellas": 4,
+    "texto": "El segundero granate sobre el gris me encantó. Para ir a la oficina le pondría una correa negra."
+  },
+  "DM-A03": {
+    "nombre": "Julián R.",
+    "estrellas": 5,
+    "texto": "Lo escogí por el azul y terminé mostrándoselo a todo el mundo al revés. Me encanta ver cómo gira el rotor."
+  },
+  "DM-B04": {
+    "nombre": "Sebastián",
+    "estrellas": 5,
+    "texto": "Tengo debilidad por los relojes negros. Lo que más les muestro a mis amigos es el grabado del mar rompiendo contra las rocas."
+  },
+  "DM-B05": {
+    "nombre": "Camilo T.",
+    "estrellas": 4,
+    "texto": "Al principio me enredé con las dos coronas. Ya sé que la de arriba es la del aro de minutos. Ese verde sí es una belleza."
+  },
+  "DM-B06": {
+    "nombre": "Santiago",
+    "estrellas": 5,
+    "texto": "Casi siempre salgo de camiseta negra y jeans. El cobre con esa correa de caucho era justo el toque de color que quería."
+  },
+  "DM-C07": {
+    "nombre": "Nicolás P.",
+    "estrellas": 5,
+    "texto": "Tengo la muñeca delgada y me gusta cómo se ven los 37 mm. De cerca, el plateado parece un pedacito de lino."
+  },
+  "DM-C08": {
+    "nombre": "Martín",
+    "estrellas": 4,
+    "texto": "Por fin me animé con un reloj alargado. El azul me fascina, aunque todavía me estoy acostumbrando a la correa vinotinto."
+  },
+  "DM-D09": {
+    "nombre": "Diego V.",
+    "estrellas": 5,
+    "texto": "Los números grandes sobre ese fondo arena me recuerdan el reloj que mi abuelo se ponía para ir a la finca."
+  },
+  "DM-D10": {
+    "nombre": "Mateo",
+    "estrellas": 4,
+    "texto": "Me gustó el triángulo de las doce sobre el gris. Yo le bajaría un poquito el tamaño a la corona."
+  },
+  "DM-A11": {
+    "nombre": "Catalina S.",
+    "estrellas": 5,
+    "texto": "Mi hermana me lo regaló de cumpleaños. Ella sabe que me encanta el vinotinto y nunca se me habría ocurrido combinarlo con azul petróleo."
+  },
+  "DM-B12": {
+    "nombre": "Laura",
+    "estrellas": 5,
+    "texto": "Mi hijo vive en Madrid. Apenas abrí el regalo le pedí que me ayudara a poner la aguja roja en su hora."
+  },
+  "DM-C13": {
+    "nombre": "Mariana G.",
+    "estrellas": 5,
+    "texto": "Al abrir el estuche vi primero las agujas en oro rosa. Esa noche cambié los aretes que tenía puestos para que hicieran juego."
+  },
+  "DM-A14": {
+    "nombre": "Natalia",
+    "estrellas": 5,
+    "texto": "Era mi regalo de grado. Mi mamá y yo nos quedamos un buen rato mirando cómo se movía la ruedita al lado de los números romanos."
+  },
+  "DM-D15": {
+    "nombre": "Valentina C.",
+    "estrellas": 4,
+    "texto": "El azul clarito fue la sorpresa del regalo. Yo suelo usar relojes más pequeños, pero con la manga recogida me gusta cómo se ve."
+  },
+  "DL-01": {
+    "nombre": "Juan Pablo",
+    "estrellas": 5,
+    "texto": "Los aviadores en oro viejo me recuerdan las fotos de mi papá en los ochenta. Hasta el puente doble es parecido."
+  },
+  "DL-02": {
+    "nombre": "Ana M.",
+    "estrellas": 5,
+    "texto": "Siempre terminaba con gafas negras. Esta vez escogí el granate y me encanta cómo se ve con el pelo recogido."
+  },
+  "DL-03": {
+    "nombre": "David",
+    "estrellas": 4,
+    "texto": "Me gusta la forma bajita y rectangular. La parte de arriba en carbón me marca bastante las cejas, así que probaría también el ámbar."
+  },
+  "DL-04": {
+    "nombre": "Luisa F.",
+    "estrellas": 5,
+    "texto": "Buscaba unas gafas bien redondas para usar con mis argollas pequeñas. Me quedé con el aro finito en champaña."
+  },
+  "DL-05": {
+    "nombre": "Carolina",
+    "estrellas": 5,
+    "texto": "¡Qué lindas esas puntas levantadas! Me puse las de color ciruela con un vestido blanco para un almuerzo en Cartagena."
+  },
+  "DL-06": {
+    "nombre": "Tomás L.",
+    "estrellas": 4,
+    "texto": "De lejos parecen redondas y de cerca se ven los ocho lados. Me gusta ese detalle, aunque preferiría el puente un poco más bajo."
+  },
+  "DL-07": {
+    "nombre": "Daniela",
+    "estrellas": 5,
+    "texto": "Soy de gafas grandes, de las que se llevan todo el protagonismo. Las cuadradas en tono coñac me encantan con ropa de lino."
+  },
+  "DL-08": {
+    "nombre": "Gabriel A.",
+    "estrellas": 5,
+    "texto": "Me quedé con las de ébano. Me gusta cómo se ve la línea gruesa de arriba con ese bordecito de metal abajo."
+  },
+  "DL-09": {
+    "nombre": "Ricardo",
+    "estrellas": 4,
+    "texto": "Me gusta el doble puente con los cristales rectangulares. Para mi gusto, el grafito va mejor con canas que el cobre."
+  },
+  "DL-10": {
+    "nombre": "Manuela O.",
+    "estrellas": 5,
+    "texto": "Mi hermana dice que con estas gafas parezco salida de una foto de los noventa. Eso era lo que buscaba con el óvalo bajito."
+  },
+  "DB-01": {
+    "nombre": "Esteban",
+    "estrellas": 5,
+    "texto": "Para una escapada de fin de semana me gusta poder abrir la maleta de lado a lado. Escogí la tabaco por las dos bandas de cuero."
+  },
+  "DB-02": {
+    "nombre": "Isabel T.",
+    "estrellas": 5,
+    "texto": "Monto a caballo desde niña y reconocí de una la curva de la silla en la solapa. En coñac me parece preciosa."
+  },
+  "DB-03": {
+    "nombre": "Mauricio",
+    "estrellas": 4,
+    "texto": "El azul noche me gustó para llevar a reuniones. Soy más de colgarme el maletín al hombro, pero las asas cortas se ven muy bien."
+  },
+  "DB-04": {
+    "nombre": "Sara D.",
+    "estrellas": 5,
+    "texto": "Andaba buscando un morral para la oficina. La franja del bolsillo sobre el verde inglés me recordó el uniforme de mi colegio."
+  },
+  "DB-05": {
+    "nombre": "Paula",
+    "estrellas": 4,
+    "texto": "Me encanta la lona marfil con las tiras castañas para los domingos de tenis. Para moverme en bus sí preferiría un bolso con cierre."
+  },
+  "DB-06": {
+    "nombre": "Simón E.",
+    "estrellas": 5,
+    "texto": "La forma de barril y las franjas me hicieron pensar en la maleta de natación que tenía de niño. Me fui por la azul petróleo."
+  },
+  "DB-07": {
+    "nombre": "Alejandro",
+    "estrellas": 4,
+    "texto": "Para caminar nueve hoyos suelo sacar apenas unos palos y me gusta este formato angosto. Le pondría otro bolsillo para las bolas."
+  },
+  "DB-08": {
+    "nombre": "Lucía R.",
+    "estrellas": 5,
+    "texto": "A clase llevo una sola raqueta. Me gustó que la funda siguiera toda la silueta hasta el mango, sobre todo en burdeos."
+  },
+  "DB-09": {
+    "nombre": "Miguel",
+    "estrellas": 5,
+    "texto": "En los conciertos siempre termino buscando el celular entre las llaves. Por eso escogí el cruzado con dos compartimentos separados."
+  },
+  "DB-10": {
+    "nombre": "Adriana B.",
+    "estrellas": 5,
+    "texto": "Mi abuelo era médico y tenía un maletín con esa misma boquilla. Apenas vi el castaño me acordé de él."
+  },
+  "DC-01": {
+    "nombre": "Iván",
+    "estrellas": 5,
+    "texto": "Siempre cargo las mismas tres tarjetas. Me gustó cómo se asoman en escalera al lado de la franja del tarjetero verde."
+  },
+  "DC-02": {
+    "nombre": "Diana P.",
+    "estrellas": 4,
+    "texto": "Me encanta el pespunte alrededor del broche. Habría escogido un tono más claro, pero el tabaco combina con mi bolso de diario."
+  },
+  "DC-03": {
+    "nombre": "Andrés Felipe",
+    "estrellas": 5,
+    "texto": "Soy de los que todavía imprimen el pasabordo. Me gustó la idea de llevarlo en el bolsillo diagonal, junto al pasaporte."
+  },
+  "DC-04": {
+    "nombre": "Claudia J.",
+    "estrellas": 5,
+    "texto": "La tirita para la muñeca fue lo que me decidió. En el aeropuerto siempre voy con un café en una mano y la maleta en la otra."
+  },
+  "DC-05": {
+    "nombre": "Daniel",
+    "estrellas": 4,
+    "texto": "Casi nunca uso efectivo, salvo para el parqueadero. Me gusta la cinta para llevar un billete doblado, aunque la preferiría de un solo color."
+  },
+  "DC-06": {
+    "nombre": "María José A.",
+    "estrellas": 5,
+    "texto": "Tres ranuras a cada lado, tal como me gusta. En una mitad pongo las tarjetas del trabajo y en la otra las personales."
+  },
+  "DC-07": {
+    "nombre": "Beatriz",
+    "estrellas": 5,
+    "texto": "Desde que vi el monedero redondo en color arcilla pensé en las monedas que siempre dejo sueltas en el fondo del bolso."
+  },
+  "DC-08": {
+    "nombre": "Juliana N.",
+    "estrellas": 5,
+    "texto": "Parece un sobre de los que guardo con cartas de mi mamá. Me encantó el botoncito justo en la punta del pliegue."
+  },
+  "DC-09": {
+    "nombre": "Óscar",
+    "estrellas": 4,
+    "texto": "Lo que más me gusta es ver salir las tarjetas en escalera. Yo dejaría un poquito más de metal a la vista."
+  },
+  "DC-10": {
+    "nombre": "Verónica H.",
+    "estrellas": 5,
+    "texto": "Siempre termino pidiendo un esfero prestado para llenar formularios de viaje. Ese espacio en la mitad fue lo primero que le mostré a mi esposo."
+  }
+}
